@@ -22,7 +22,7 @@ export function GET() {
   // Derived from content so a change to the offer or a new case study can't
   // leave this file — the primary AI-crawler surface — stale.
   const { panel, context } = review;
-  // rich-text markers off the hero title ("*handle next.*")
+  // rich-text markers off the hero title ("*startup pragmatism*")
   const positioning = hero.title.replace(/\*/g, "");
   const formats = engagements.items
     .map((item) => `${item.title} (${item.when.toLowerCase()})`)

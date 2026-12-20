@@ -35,29 +35,41 @@ export type PageHero = {
   metaDescription: string;
 };
 
-/** The home hero's profile aside; the portrait is `site.portrait`, the name `site.name`. */
-export type HeroProfile = {
-  /** aria-label of the aside ("About Dragos"). */
+/**
+ * The home hero's inline disclosure: the lede's closing sentence carries a
+ * term ("I also work on [AI Reliability].") that opens a short note under
+ * the lede.
+ */
+export type HeroNote = {
+  /** The closing sentence around the term. */
+  before: string;
+  term: string;
+  after: string;
+  /** Rich text: the note itself. */
+  text: string;
+};
+
+/** A row of the home hero's technical-profile rail: a mono key over two lines. */
+export type HeroProfileRow = {
   label: string;
-  /** Under the name ("Software engineer & architect"). */
-  role: string;
-  bio: string;
-  /** The personal line ("I run every review myself…"). */
-  commitment: string;
-  /** Foot line ("Cluj-Napoca, Romania · Remote"). */
-  location: string;
-  /** Foot links: a section of this site, or a profile (opens in a new tab). */
-  links: NavItem[];
+  /** The bold line ("TypeScript · AWS · GCP"). */
+  primary: string;
+  /** The lighter line under it. */
+  secondary: string;
 };
 
 export type Hero = {
+  /** "·"-separated; each segment wraps as a unit. */
   eyebrow: string;
   /** Rich text. */
   title: string;
+  /** The lede up to the note's sentence, which closes the same paragraph. */
   lede: string;
-  /** The one call to action; leads to the booking section. */
-  cta: NavItem;
-  profile: HeroProfile;
+  note: HeroNote;
+  /** The ink pill and the ghost link beside it. */
+  actions: { primary: NavItem; secondary: NavItem };
+  /** The rail beside the text; `label` names the aside and its phone toggle. */
+  profile: { label: string; rows: HeroProfileRow[] };
 };
 
 export type WorkItem = {

@@ -1,16 +1,25 @@
 // Content contract of the home page: the numbered sections run in page
-// order and the links written inside rich text lead somewhere. Imports the
-// TS modules directly — Node strips types natively.
+// order, the meta description is the hero's lede, and the links written
+// inside rich text lead somewhere. Imports the TS modules directly — Node
+// strips types natively.
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import matter from "gray-matter";
 import {
   collaborationBand,
   engagements,
+  hero,
   review,
+  site,
   testimonials,
   work,
   writing,
 } from "../src/content/site.ts";
+
+const POSTS_DIR = fileURLToPath(new URL("../src/content/posts", import.meta.url));
 
 /** The ids of the home page's sections (each component sets its own). */
 const HOME_SECTIONS = new Set(["engage", "work", "testimonials", "writing", "review", "contact"]);
@@ -25,14 +34,35 @@ test("the numbered sections run 01 to 05 in page order", () => {
   );
 });
 
+test("the site description is the hero's lede in one piece", () => {
+  const { note } = hero;
+  assert.equal(site.description, `${hero.lede} ${note.before}${note.term}${note.after}`);
+});
+
 test("section links on the home page target sections it renders", () => {
   const hrefs = [
+    hero.actions.primary.href,
+    hero.actions.secondary.href,
     ...engagements.items.flatMap((item) => richLinks(item.body)),
   ];
   for (const href of hrefs) {
     assert.ok(href.startsWith("/#"), `${href} is not a home section link`);
     assert.ok(HOME_SECTIONS.has(href.slice(2)), `no home section with id "${href.slice(2)}"`);
   }
+});
+
+test("the hero note's blog link filters by a tag that posts carry", () => {
+  const [href] = richLinks(hero.note.text);
+  assert.ok(href, "the note lost its blog link");
+  const url = new URL(href, site.url);
+  assert.equal(url.pathname, "/blog");
+  const tag = url.searchParams.get("tag");
+  const tags = new Set(
+    readdirSync(POSTS_DIR)
+      .filter((file) => file.endsWith(".md"))
+      .flatMap((file) => matter(readFileSync(path.join(POSTS_DIR, file), "utf8")).data.tags ?? []),
+  );
+  assert.ok(tags.has(tag), `no post is tagged "${tag}": /blog would show every article`);
 });
 
 test("the booking band has an invitation and names its event", () => {

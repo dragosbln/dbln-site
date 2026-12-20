@@ -27,16 +27,18 @@ export const site = {
   company: "Luckylabs Software SRL",
   /** Short brand form, e.g. the header's "/ Luckylabs". */
   companyShort: "Luckylabs",
-  role: "Independent AI Reliability Reviews · Software Architect",
-  title: "Dragos Bilaniuc · AI reliability & system design",
+  role: "Senior Software Engineer & Architect · Independent Consultant",
+  // DRAFT, composed for production: the design reference carried no page
+  // title. The description is the home hero's lede, in one piece.
+  title: "Dragos Bilaniuc · Senior Software Engineer & Architect",
   description:
-    "Independent reviews of AI workflows, grounded in agent behaviour and system design. Evidence, priorities and runnable checks for your next rollout.",
+    "Since 2019, I’ve been taking greenfield products from zero to launch and growth, and modernizing systems inside large enterprise platforms. I also work on AI Reliability.",
   email: "dragos@dbln.me",
   location: "Cluj-Napoca, Romania",
   /** Structured halves of `location`, for the Person schema's PostalAddress. */
   locality: "Cluj-Napoca",
   countryCode: "RO",
-  /** The portrait in public/: the home hero and the review page's reviewer card. */
+  /** The portrait in public/: the reviewer cards of the two review pages. */
   portrait: "/images/dragos-640.jpg",
   socials: {
     devto: "https://dev.to/dragosbln",
@@ -67,21 +69,44 @@ export const nav: { links: NavItem[]; cta: NavItem } = {
   cta: { label: "Book a call", href: "/#contact" },
 };
 
-/** The home hero (design: the approved homepage of 2026-11-02): one CTA, the profile aside. */
+/**
+ * The home hero (design: the landing reference of 2026-12-17): the lede ends
+ * on a term that opens a short note, two actions, and the technical-profile
+ * rail beside the text.
+ */
 export const hero: Hero = {
-  eyebrow: "AI reliability & system design",
-  title: "I help teams establish what their AI is ready to *handle next.*",
-  lede: "Independent reviews for teams preparing to release or expand AI workflows. I examine agent behaviour and system design to establish what needs to change and how to verify it.",
-  cta: { label: "Let's discuss your next rollout", href: "/#contact" },
+  eyebrow: site.role,
+  title:
+    "I bring *startup pragmatism* to enterprise projects and *enterprise rigor* to early-stage products.",
+  lede: "Since 2019, I’ve been taking greenfield products from zero to launch and growth, and modernizing systems inside large enterprise platforms.",
+  note: {
+    before: "I also work on ",
+    term: "AI Reliability",
+    after: ".",
+    text: "My AI work focuses on two questions. How can we ship AI-assisted code reliably? And when an agent acts inside a product, how do we know it took the right action? Read about it on [my blog](/blog?tag=ai).",
+  },
+  actions: {
+    primary: { label: "Let’s talk", href: "/#contact" },
+    secondary: { label: "See selected work", href: "/#work" },
+  },
   profile: {
-    label: "About Dragos",
-    role: "Software engineer & architect",
-    bio: "Over nine years in software delivery, across engineering, architecture and technical leadership.",
-    commitment: "I run every review myself, from the first conversation to the handoff.",
-    location: "Cluj-Napoca, Romania · Remote",
-    links: [
-      { label: "Selected work", href: "/#work" },
-      { label: "LinkedIn", href: site.socials.linkedin },
+    label: "Technical profile",
+    rows: [
+      {
+        label: "Core stack",
+        primary: "TypeScript · AWS · GCP",
+        secondary: "Node.js · Next.js · Postgres",
+      },
+      {
+        label: "Architecture depth",
+        primary: "Microservices · Auth · Observability",
+        secondary: "DDD · Security · Event-Driven",
+      },
+      {
+        label: "AI Engineering",
+        primary: "AI Agents · Tool Design · MCP",
+        secondary: "Agent Tracing · RAG · Evals",
+      },
     ],
   },
 };

@@ -1,33 +1,42 @@
-import { Fragment } from "react";
-import Image from "next/image";
+import { Children, Fragment, type ReactNode } from "react";
 import ArrowIcon from "@/components/ArrowIcon";
+import ChevronIcon from "@/components/ChevronIcon";
 import HashLink from "@/components/HashLink";
-import { hero, site } from "@/content/site";
-import type { NavItem } from "@/content/types";
-import { hrefKind } from "@/lib/hrefKind";
+import { hero } from "@/content/site";
 import { richText } from "@/lib/richText";
+import Disclosure from "./Disclosure";
 import styles from "./Hero.module.css";
 
-/** A profile-foot link: a section of this site through HashLink, a profile in a new tab. */
-function ProfileLink({ item }: { item: NavItem }) {
-  if (hrefKind(item.href) === "internal") {
-    return <HashLink href={item.href}>{item.label}</HashLink>;
-  }
-  return (
-    <a href={item.href} target="_blank" rel="noopener noreferrer">
-      {item.label}
-    </a>
+const NOTE_ID = "hero-note";
+const PROFILE_ID = "hero-profile";
+
+/** Wraps hyphenated compounds ("early-stage") so a line never breaks at the hyphen. */
+function keepCompounds(nodes: ReactNode): ReactNode {
+  return Children.map(nodes, (node) =>
+    typeof node === "string"
+      ? node.split(/(\w+(?:-\w+)+)/).map((part, index) =>
+          index % 2 === 1 ? (
+            <span key={index} className={styles.compound}>
+              {part}
+            </span>
+          ) : (
+            part
+          ),
+        )
+      : node,
   );
 }
 
 /**
- * The home hero: eyebrow, title, lede and the one call to action on the
- * left; the profile aside (portrait, role, bio, the personal commitment,
- * location and links) on the right, under the text below 800px. No Reveal:
- * it is above the fold.
+ * The home hero (design: the landing reference of 2026-12-17): eyebrow,
+ * title, the lede with its inline note and the actions on the left; the
+ * technical-profile rail on the right, folded behind its toggle once the
+ * hero is one column. The note and the rail's rows are always in the HTML;
+ * the two `Disclosure` buttons only flip `aria-expanded`. No Reveal: it is
+ * above the fold.
  */
 export default function Hero() {
-  const { profile } = hero;
+  const { note, actions, profile } = hero;
   // "·"-separated eyebrow segments each wrap as a unit; lines may break
   // only after a separator (the space between the nowrap spans).
   const eyebrowSegments = hero.eyebrow.split(" · ");
@@ -52,40 +61,42 @@ export default function Hero() {
         <div className={styles.grid}>
           <div>
             <h1 id="hero-title" className={styles.title}>
-              {richText(hero.title)}
+              {keepCompounds(richText(hero.title))}
             </h1>
-            <p className={styles.lede}>{hero.lede}</p>
+            <p className={styles.lede}>
+              {hero.lede} {note.before}
+              <Disclosure className={styles.noteToggle} controls={NOTE_ID}>
+                {note.term}
+              </Disclosure>
+              {note.after}
+            </p>
+            <p id={NOTE_ID} className={styles.note} role="note">
+              {richText(note.text)}
+            </p>
             <div className={styles.actions}>
-              <HashLink className={styles.primary} href={hero.cta.href}>
-                {hero.cta.label} <ArrowIcon size={15} />
+              <HashLink className={styles.primary} href={actions.primary.href}>
+                {actions.primary.label} <ArrowIcon size={15} />
+              </HashLink>
+              <HashLink className={styles.ghost} href={actions.secondary.href}>
+                {actions.secondary.label} <ArrowIcon size={13} />
               </HashLink>
             </div>
           </div>
-          <aside className={styles.profile} aria-label={profile.label}>
-            <div className={styles.identity}>
-              <Image
-                className={styles.portrait}
-                src={site.portrait}
-                alt={site.name}
-                width={68}
-                height={68}
-                sizes="68px"
-              />
-              <div>
-                <h2 className={styles.name}>{site.name}</h2>
-                <p className={styles.role}>{profile.role}</p>
-              </div>
-            </div>
-            <p className={styles.bio}>{profile.bio}</p>
-            <p className={styles.commitment}>{profile.commitment}</p>
-            <div className={styles.foot}>
-              <p>{profile.location}</p>
-              <div className={styles.links}>
-                {profile.links.map((item) => (
-                  <ProfileLink key={item.href} item={item} />
-                ))}
-              </div>
-            </div>
+          <aside className={styles.rail} aria-label={profile.label}>
+            <Disclosure className={styles.railToggle} controls={PROFILE_ID}>
+              {profile.label} <ChevronIcon />
+            </Disclosure>
+            <dl id={PROFILE_ID} className={styles.rows}>
+              {profile.rows.map((row) => (
+                <div className={styles.row} key={row.label}>
+                  <dt>{row.label}</dt>
+                  <dd>
+                    <span>{row.primary}</span>
+                    <span>{row.secondary}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </aside>
         </div>
       </div>

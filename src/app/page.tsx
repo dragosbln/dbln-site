@@ -36,9 +36,10 @@ export const metadata: Metadata = {
 };
 
 /**
- * The home page (design: the landing reference of 2026-12-17): the hero, how
- * I engage, selected work, testimonials, writing, the AI Reliability Review
- * at a glance, and the booking band with the click-to-load calendar.
+ * The home page (design: the landing reference of 2026-12-17): the hero with
+ * the technical-profile rail, how I engage, selected work, testimonials,
+ * writing, the AI Reliability Review at a glance, and the booking band with
+ * the click-to-load calendar.
  */
 export default function Home() {
   return (

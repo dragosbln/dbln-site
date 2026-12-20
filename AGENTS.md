@@ -174,8 +174,29 @@ as the spec; its copy is now `src/content/site.ts`). Sections, in order:
 `Hero`, `Engagements` (01, `src/components/pages/home/`), `Work` (02),
 `Testimonials` (03), `Writing` (04), `Review` (05: one intro line, the
 engagement panel on one rail and "Review in context"), then the shared
-`BookingBand` with `collaborationBand`.
+`BookingBand` with `collaborationBand`. The `<title>` and the meta
+description are drafts composed for production (`site.title`,
+`site.description`; the reference carried a design-reference title); the
+description is the hero's lede in one piece, which `test/home.test.mjs`
+pins.
 
+- **The hero fills the first screen** and leaves the head of section 01 in
+  view. Its height and top padding are worked out from the viewport and a
+  nominal content height (`--hero-core`, per breakpoint), never by centring,
+  so opening the note moves nothing above it or beside it: read the comment
+  at the top of `Hero.module.css` before touching either. The peek is
+  `Engagements`' own top padding (`--section-pad-top`) plus the head row;
+  the hero's `--hero-peek` counts on those values. The actions must stay on
+  one row in the two-column layout: a second row makes the hero taller and
+  pushes the peek off the screen (a third action wraps between 861 and
+  874px).
+- **The note and the technical-profile rows are always in the HTML.** The
+  hero's one client leaf is `Disclosure`, a button that holds only its own
+  `aria-expanded`; the stylesheet shows or hides what it controls from that
+  attribute (the note through `:has()`, the rail's rows only from 860px
+  down, where the rail folds behind its toggle).
+- One column from **860px** down, not the site's usual 800: with this title
+  the two-column hero runs to five lines at iPad portrait widths.
 - The context entries of section 05 link to their own page once it exists:
   Customer relations leads to `/customer-operations-review`; Finance leads
   to the booking section until its page exists (`TODO(finance)` in
@@ -183,6 +204,8 @@ engagement panel on one rail and "Review in context"), then the shared
 - The page's JSON-LD adds a `Service` node (`/#service`) described by
   `review.intro`; `/llms.txt` derives its lines from `hero`, `engagements`
   and `review`.
+- The home page's social card (`homeOgImage`) still shows the review
+  positioning of 2026-11; it has no source file here and needs a new PNG.
 
 ## The customer-operations review page (/customer-operations-review)
 
