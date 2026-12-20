@@ -1,4 +1,4 @@
-import type { CaseStudy, Contact, PageHero } from "./types";
+import type { CaseStudy, PageHero } from "./types";
 
 /**
  * /work page content. Case studies follow a fixed spine:
@@ -14,12 +14,6 @@ export const workHero: PageHero = {
   lede: "Previous engagements across insurance, fintech, gaming, healthtech and field service. This is where I developed the architectural and engineering depth that I now apply to my AI reviews and solution design. The numbers are real.",
   metaDescription:
     "The background behind the AI Reliability Reviews: eight years of architecture decisions across insurance, fintech, gaming and healthtech, in depth.",
-};
-
-export const workCta: Contact = {
-  label: "Book a call",
-  title: "Want an *in-depth* review for your AI Product?",
-  body: "Pick your situation, pick a time. The intro call is 30 minutes.",
 };
 
 export const caseStudies: CaseStudy[] = [

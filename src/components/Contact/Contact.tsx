@@ -6,7 +6,7 @@ import { richText } from "@/lib/richText";
 import styles from "./Contact.module.css";
 
 type ContactProps = {
-  /** Alternate copy for inner pages (e.g. workCta); defaults to the landing copy. */
+  /** Alternate copy for a page with its own invitation; defaults to `contact` in site.ts. */
   content?: ContactContent;
 };
 

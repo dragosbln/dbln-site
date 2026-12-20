@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import BookingBand from "@/components/BookingBand";
 import CaseArticle from "@/components/CaseArticle";
 import CaseNav from "@/components/CaseNav";
-import Contact from "@/components/Contact";
 import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
-import { site } from "@/content/site";
-import { caseStudies, workCta, workHero } from "@/content/work";
+import { collaborationBand, site } from "@/content/site";
+import { caseStudies, workHero } from "@/content/work";
 import { workBreadcrumbSchema } from "@/lib/schema";
 import { siteOgImage } from "@/lib/urls";
 
@@ -44,7 +44,7 @@ export default function WorkPage() {
           <CaseArticle key={caseStudy.id} caseStudy={caseStudy} index={index} />
         ))}
       </div>
-      <Contact content={workCta} />
+      <BookingBand content={collaborationBand} namespace="work" />
       <JsonLd data={workBreadcrumbSchema} />
     </main>
   );

@@ -196,16 +196,17 @@ export type Contact = {
 /**
  * A booking band without the situation picker (`BookingBand`): one button
  * loads Cal.com (click-to-load, AGENTS.md "Contact booking"). The home page
- * and the customer-operations review page each have one; the event itself
- * is `booking.event`.
+ * and /work share one; the customer-operations review page has its own. The
+ * event itself is `booking.event`.
  */
 export type BookingBandContent = {
   label: string;
   /** Rich text. */
   title: string;
-  body: string;
+  /** One paragraph per entry. */
+  body: string[];
   /** The small line under the body ("No preparation or system access needed."). */
-  prep: string;
+  prep?: string;
   /** Above the email link. */
   mailPrompt: string;
   card: {

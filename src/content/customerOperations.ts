@@ -1,6 +1,6 @@
 import {
+  bandCard,
   customerOperationsPath,
-  homeBooking,
   site,
   testimonials,
 } from "./site";
@@ -556,8 +556,14 @@ export const questions: QuestionsSection = {
   ],
 };
 
-/** The booking band: the home page's, with this page's invitation. */
+/** The booking band: this page's invitation over the shared card. */
 export const bookingBand: BookingBandContent = {
-  ...homeBooking,
-  body: "Let’s discuss your customer-service workflow, what your team is preparing to change, and where confidence is missing. We’ll work out whether a review would help and what it should focus on.",
+  label: "Let’s talk",
+  title: "What do you want your agent to *handle next?*",
+  body: [
+    "Let’s discuss your customer-service workflow, what your team is preparing to change, and where confidence is missing. We’ll work out whether a review would help and what it should focus on.",
+  ],
+  prep: "No preparation or system access needed.",
+  mailPrompt: "Prefer email? Send me a sentence about the workflow.",
+  card: { ...bandCard, title: "Discuss your AI workflow" },
 };

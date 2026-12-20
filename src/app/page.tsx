@@ -6,7 +6,7 @@ import Review from "@/components/Review";
 import Testimonials from "@/components/Testimonials";
 import Work from "@/components/Work";
 import Writing from "@/components/Writing";
-import { homeBooking, site } from "@/content/site";
+import { collaborationBand, site } from "@/content/site";
 import { homeServiceSchema } from "@/lib/schema";
 import { homeOgImage } from "@/lib/urls";
 
@@ -47,7 +47,7 @@ export default function Home() {
       <Work />
       <Testimonials />
       <Writing />
-      <BookingBand content={homeBooking} namespace="home" />
+      <BookingBand content={collaborationBand} namespace="home" />
       <JsonLd data={homeServiceSchema} />
     </main>
   );

@@ -1,10 +1,10 @@
 import type {
+  BookingBandContent,
   CodePeekContent,
   Contact,
   ContactBooking,
   DiscussionContent,
   Hero,
-  BookingBandContent,
   NavItem,
   NotFound,
   ReviewSection,
@@ -206,7 +206,7 @@ export const writing: WritingSection = {
   featuredCount: 3,
 };
 
-/** The booking band on /review and /work (`Contact` + `BookingFlow`). */
+/** The booking band on /review (`Contact` + `BookingFlow`). */
 export const contact: Contact = {
   label: "Book a call",
   title: "Ready to find out where your AI product *breaks?*",
@@ -214,29 +214,38 @@ export const contact: Contact = {
 };
 
 /**
- * The home page's booking band (`BookingBand`): one button loads the Cal.com
- * calendar; the event is `booking.event` below. The customer-operations
- * review page's band differs in its body only (customerOperations.ts).
+ * The booking card's own strings, the same in every `BookingBand`: one
+ * button loads the Cal.com calendar for the event `booking.event` below.
+ * Each band names the conversation itself (`card.title`).
  */
-export const homeBooking: BookingBandContent = {
+export const bandCard: Omit<BookingBandContent["card"], "title"> = {
+  meta: "30 min · Google Meet",
+  button: "Show available times",
+  note: "The calendar loads from Cal.com when you click.",
+  privacyLabel: "Privacy notice",
+  loading: "Loading available times…",
+  slow: "The calendar is taking longer than expected.",
+  failed: "The calendar couldn’t load.",
+  emailFallback: "Arrange a time by email.",
+  slotLabel: "Choose a time with Dragos",
+  iframeTitle: "Book a 30-minute conversation with Dragos",
+};
+
+/**
+ * The booking band that closes the home page and /work (`BookingBand`). The
+ * customer-operations review page has its own invitation over the same card
+ * (customerOperations.ts).
+ */
+export const collaborationBand: BookingBandContent = {
   label: "Let’s talk",
-  title: "What do you want your agent to *handle next?*",
-  body: "Let’s discuss your AI workflow, what your team is preparing to change, and where confidence is missing. We’ll work out whether a review would help and what it should focus on.",
-  prep: "No preparation or system access needed.",
-  mailPrompt: "Prefer email? Send me a sentence about the workflow.",
-  card: {
-    title: "Discuss your AI workflow",
-    meta: "30 min · Google Meet",
-    button: "Show available times",
-    note: "The calendar loads from Cal.com when you click.",
-    privacyLabel: "Privacy notice",
-    loading: "Loading available times…",
-    slow: "The calendar is taking longer than expected.",
-    failed: "The calendar couldn’t load.",
-    emailFallback: "Arrange a time by email.",
-    slotLabel: "Choose a time with Dragos",
-    iframeTitle: "Book a 30-minute conversation with Dragos",
-  },
+  title: "Interested in *collaborating?*",
+  body: [
+    "I’m open to remote engineering contracts (EU/US), either project-based or long-term engagements, where I can shape the architecture and build alongside your team.",
+    "I’m also available for technical product advisory and AI reliability reviews.",
+  ],
+  mailPrompt:
+    "Prefer email? Send me a few lines about the project or a link to the role. Expected weekly commitment would be helpful too.",
+  card: { ...bandCard, title: "Intro call" },
 };
 
 /**

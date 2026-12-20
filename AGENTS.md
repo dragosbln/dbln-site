@@ -114,7 +114,7 @@ shows it. Remove the guard when Next stops doing this.
 5. Structured data: add the matching schema.org object (e.g. `Article`,
    `BreadcrumbList`) in `src/lib/schema.ts`, rendered with `<JsonLd>` from
    that page.
-6. References: `/work` (PageHero + CaseNav + CaseArticle + Contact-with-content,
+6. References: `/work` (PageHero + CaseNav + CaseArticle + BookingBand,
    diagrams in the CaseDiagram registry) and `/blog` (posts pipeline below).
 
 ## Publishing an article
@@ -226,15 +226,17 @@ The contact section (design: 3a in `../claude_websie/directions/brief.html`)
 is a server shell (`Contact`) slotting the heading into one client leaf
 (`BookingFlow`): format picker + optional note on the left, a paper card with
 the Cal.com inline embed (`@calcom/embed-react`) on the right. It renders on
-/review and /work.
+/review.
 
-The home page and /customer-operations-review use `BookingBand`
+The home page, /work and /customer-operations-review use `BookingBand`
 (`src/components/BookingBand`: server shell + `CalendarGate` client leaf),
 with no situation picker: the "Show available times" button is the
 visitor's request that loads Cal — the same click-to-load boundary as
-below, and /privacy describes both. Each page passes its own Cal namespace
-(`home`, `customer-operations-review`; `BookingFlow` keeps `booking`, so
-none hears another's events; the `cal("on", …)` listeners are never
+below, and /privacy describes both. The home page and /work share one
+invitation (`collaborationBand` in `site.ts`); the customer-operations page
+has its own over the same card strings (`bandCard`). Each page passes its
+own Cal namespace (`home`, `work`, `customer-operations-review`;
+`BookingFlow` keeps `booking`, so none hears another's events; the `cal("on", …)` listeners are never
 removed, so a shared namespace would double-fire across a client-side
 navigation) and the band uses the shared theme in `src/lib/calTheme.ts`.
 Once the booker is up, Cal's own event details show (with the timezone
@@ -651,8 +653,8 @@ small under the copyright in the footer. The copy is **a description of what
 the code does**, not boilerplate: it states that the site sets no cookies,
 that the only device storage is the booking picker's `sessionStorage` key,
 that Plausible is cookieless and EU-hosted, and that Cal.com is contacted
-only after a format pick or the "Show available times" button (home page,
-/customer-operations-review). Change any of those behaviours and this copy is
+only after a format pick (/review) or the "Show available times" button
+(home page, /work, /customer-operations-review). Change any of those behaviours and this copy is
 wrong — which is a compliance problem, not a stale-doc problem. Identity
 values interpolate from `site.ts`; bump `privacy.updated` (drives both the
 rendered date and the sitemap's `lastModified`) when the substance changes.
