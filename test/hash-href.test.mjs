@@ -2,7 +2,7 @@
 // Node strips types natively.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { resolveHashHref } from "../src/lib/hashHref.ts";
+import { hashId, resolveHashHref } from "../src/lib/hashHref.ts";
 
 test("section of the current page becomes a relative hash", () => {
   assert.deepEqual(resolveHashHref("/#contact", "/"), {
@@ -43,4 +43,12 @@ test("hrefs without a section pass through", () => {
     id: null,
   });
   assert.deepEqual(resolveHashHref("/#", "/"), { href: "/#", id: null });
+});
+
+test("hashId names the section whatever page the href sits on", () => {
+  assert.equal(hashId("/#contact"), "contact");
+  assert.equal(hashId("/review#contact"), "contact");
+  assert.equal(hashId("#contact"), "contact");
+  assert.equal(hashId("/work"), null);
+  assert.equal(hashId("/#"), null);
 });

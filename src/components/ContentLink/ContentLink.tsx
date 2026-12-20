@@ -1,10 +1,12 @@
-import type { ReactNode } from "react";
+import type { AriaAttributes, ReactNode } from "react";
 import HashLink from "@/components/HashLink";
 import { hrefKind } from "@/lib/hrefKind";
 
 type ContentLinkProps = {
   href: string;
   className?: string;
+  /** Marks the link to the page the visitor is on (the header's `NavLink`). */
+  "aria-current"?: AriaAttributes["aria-current"];
   children: ReactNode;
 };
 
@@ -18,12 +20,13 @@ type ContentLinkProps = {
 export default function ContentLink({
   href,
   className,
+  "aria-current": ariaCurrent,
   children,
 }: ContentLinkProps) {
   switch (hrefKind(href)) {
     case "mailto":
       return (
-        <a className={className} href={href}>
+        <a className={className} href={href} aria-current={ariaCurrent}>
           {children}
         </a>
       );
@@ -35,13 +38,14 @@ export default function ContentLink({
           href={href}
           target="_blank"
           rel="noopener noreferrer"
+          aria-current={ariaCurrent}
         >
           {children}
         </a>
       );
     case "internal":
       return (
-        <HashLink className={className} href={href}>
+        <HashLink className={className} href={href} aria-current={ariaCurrent}>
           {children}
         </HashLink>
       );

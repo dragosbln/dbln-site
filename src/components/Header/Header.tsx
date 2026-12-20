@@ -1,6 +1,7 @@
 import HashLink from "@/components/HashLink";
 import Logo from "@/components/Logo";
 import { nav, site } from "@/content/site";
+import NavLink from "./NavLink";
 import styles from "./Header.module.css";
 
 export default function Header() {
@@ -16,11 +17,9 @@ export default function Header() {
         </HashLink>
         <nav className={styles.nav} aria-label="Main">
           {nav.links.map((link) => (
-            <HashLink key={link.href} className={styles.link} href={link.href}>
-              {link.label}
-            </HashLink>
+            <NavLink key={link.href} item={link} />
           ))}
-          <HashLink className={styles.cta} href={nav.cta.href}>
+          <HashLink className={styles.cta} href={nav.cta.href} preferOnPage>
             {nav.cta.label}
           </HashLink>
         </nav>

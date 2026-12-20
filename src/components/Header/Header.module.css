@@ -57,10 +57,17 @@
   font-size: 14px;
   color: var(--ink-soft);
   font-weight: 500;
+  white-space: nowrap;
   transition: color 0.2s;
 }
 
 .link:hover {
+  color: var(--teal);
+}
+
+/* The page the visitor is on (Work, and Writing on the blog and its
+   articles): `NavLink` sets aria-current, the highlight follows it. */
+.link[aria-current] {
   color: var(--teal);
 }
 
@@ -81,7 +88,9 @@
   color: var(--paper);
 }
 
-@media (max-width: 760px) {
+/* 860px, where the home hero goes to one column: the links and the pill no
+   longer fit beside the brand below it. */
+@media (max-width: 860px) {
   .link {
     display: none;
   }

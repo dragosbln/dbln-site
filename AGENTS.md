@@ -67,8 +67,9 @@ server serves `/page.html`, the pathname never matches and every section
 link looks dead there.
 
 A href that is the page the visitor is already on gets the same treatment:
-the logo's `/` on the home page drops any hash and query from the address
-bar and scrolls to the top. A bare `Link` there fails the same way as above: on a page loaded at
+the logo's `/` on the home page (and "Work" on /work, "Writing" on /blog)
+drops any hash and query from the address bar and scrolls to the top. A
+bare `Link` there fails the same way as above: on a page loaded at
 `/#review` the router rewrites the URL to `/` and leaves the scroll where it
 was. So the logo is a `HashLink`, never a `Link`.
 
@@ -85,6 +86,12 @@ with `history.replaceState`. It is a layout effect, so the URL is right
 before any page effect reads it (`PostList`'s `?tag=`). To reproduce the bug,
 load a page with a hash directly; clicking around from a clean landing never
 shows it. Remove the guard when Next stops doing this.
+
+The header's call to action passes `preferOnPage`: its href is `/#contact`,
+and on a page that has its own `#contact` section (/work, /review,
+/customer-operations-review) the click scrolls to that one instead of
+leaving for the home page. Use it only for a link that means "the section of
+this name, wherever the visitor is".
 
 ## Adding a section to a page
 
@@ -197,6 +204,15 @@ pins.
   down, where the rail folds behind its toggle).
 - One column from **860px** down, not the site's usual 800: with this title
   the two-column hero runs to five lines at iPad portrait widths.
+- **The header** (`nav` in `site.ts`): Work and Writing lead to /work and
+  /blog, "AI Reliability Review" to section 05 of this page, and the CV is
+  the last link before the button ("Let’s talk", the same label as the
+  hero's pill). The button reaches the current page's own booking section
+  (`preferOnPage`, see "In-page links"). A page link is highlighted on its
+  own page and on the pages under it (Writing on an article): `NavLink`, a
+  client leaf, sets `aria-current` from `currentPage`
+  (`src/lib/currentPage.ts`) and the stylesheet colours the link by that
+  attribute, so the two can't disagree.
 - The context entries of section 05 link to their own page once it exists:
   Customer relations leads to `/customer-operations-review`; Finance leads
   to the booking section until its page exists (`TODO(finance)` in
@@ -210,7 +226,7 @@ pins.
 ## The CV
 
 `public/dragos-bilaniuc-cv.pdf`, exposed as `site.cv` and linked from the
-/review reviewer card.
+header (the last link before the button) and from the /review reviewer card.
 `hrefKind` calls it a `file`, so `ContentLink` opens it in a new tab with no
 `download` attribute: the browser's own viewer shows it and offers the
 download, under the file's name.

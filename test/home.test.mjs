@@ -12,6 +12,7 @@ import {
   collaborationBand,
   engagements,
   hero,
+  nav,
   review,
   site,
   testimonials,
@@ -48,8 +49,17 @@ test("the CV is a PDF in public/ and renders as a file link", () => {
   assert.equal(readFileSync(file).subarray(0, 5).toString("latin1"), "%PDF-");
 });
 
+test("the header leads to the pages, the review section and the CV, in that order", () => {
+  assert.deepEqual(
+    nav.links.map((link) => link.href),
+    ["/work", "/blog", "/#review", site.cv],
+  );
+});
+
 test("section links on the home page target sections it renders", () => {
   const hrefs = [
+    ...nav.links.map((link) => link.href).filter((href) => href.startsWith("/#")),
+    nav.cta.href,
     hero.actions.primary.href,
     hero.actions.secondary.href,
     ...engagements.items.flatMap((item) => richLinks(item.body)),

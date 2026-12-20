@@ -20,3 +20,14 @@ export function resolveHashHref(
   if (path !== pathname) return { href, id: null };
   return { href: `#${id}`, id };
 }
+
+/**
+ * The section id a href names, whatever page it sits on: `contact` for
+ * `/#contact`, `/review#contact` and `#contact`; null without a hash or with
+ * an empty one. For `HashLink`'s `preferOnPage`.
+ */
+export function hashId(href: string): string | null {
+  const hashAt = href.indexOf("#");
+  if (hashAt === -1) return null;
+  return href.slice(hashAt + 1) || null;
+}

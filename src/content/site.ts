@@ -62,16 +62,21 @@ export const socialLinks: NavItem[] = [
 ];
 
 /**
- * Hrefs are "/#…" (not "#…") so they work from non-home pages too. Render
- * them with `HashLink`, which relativizes them on the page they target.
+ * The header. Work and Writing lead to their own pages, the review to its
+ * section of the home page, and the CV (last, before the button) opens the
+ * PDF. Section hrefs are "/#…" (not "#…") so they work from every page;
+ * `ContentLink` renders each link by its kind.
  */
 export const nav: { links: NavItem[]; cta: NavItem } = {
   links: [
-    { label: "The review", href: "/#review" },
-    { label: "Work", href: "/#work" },
-    { label: "Writing", href: "/#writing" },
+    { label: "Work", href: "/work" },
+    { label: "Writing", href: "/blog" },
+    { label: "AI Reliability Review", href: "/#review" },
+    { label: "CV", href: site.cv },
   ],
-  cta: { label: "Book a call", href: "/#contact" },
+  // The header reaches the current page's own booking section when it has
+  // one (HashLink `preferOnPage`), and the home page's from everywhere else.
+  cta: { label: "Let’s talk", href: "/#contact" },
 };
 
 /**
