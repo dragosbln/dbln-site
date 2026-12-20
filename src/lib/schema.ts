@@ -1,4 +1,4 @@
-import { hero, review, site } from "@/content/site";
+import { review, site } from "@/content/site";
 import type { Post, Question, ReviewLanding } from "@/content/types";
 import { coverOgImage, postUrl } from "@/lib/urls";
 
@@ -201,7 +201,7 @@ export function techArticleSchema(post: Post) {
 }
 
 /**
- * The offer as the home page presents it (section 01). Its own node: the
+ * The offer as the home page presents it (section 05). Its own node: the
  * /review page describes the full engagement under `/review#service`, and
  * the two must not claim one @id with two descriptions.
  */
@@ -210,7 +210,7 @@ export const homeServiceSchema = {
   "@type": "Service",
   "@id": `${site.url}/#service`,
   name: review.title,
-  description: hero.lede,
+  description: review.intro,
   url: `${site.url}/#review`,
   provider: { "@id": `${site.url}/#person` },
   serviceType: "AI reliability review",

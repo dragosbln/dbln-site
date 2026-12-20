@@ -70,6 +70,17 @@ export type WorkItem = {
   tags: string[];
 };
 
+/** One of the three ways of working together (home section 01). */
+export type Engagement = {
+  /** Single-letter index ("A"). */
+  id: string;
+  title: string;
+  /** Rich text: a card may close on a link to the section it summarises. */
+  body: string;
+  /** The foot line: who or what the format is for. */
+  when: string;
+};
+
 /** The home review section's engagement panel: three steps on one rail. */
 export type EngagementPanel = {
   title: string;
@@ -174,7 +185,10 @@ export type CaseStudy = {
 };
 
 export type WorkSection = SectionIntro & { items: WorkItem[]; cta?: NavItem };
+export type EngagementsSection = SectionIntro & { items: Engagement[] };
 export type ReviewSection = SectionIntro & {
+  /** One paragraph under the head: what the review is and who it is for. */
+  intro: string;
   panel: EngagementPanel;
   context: { label: string; items: ReviewContextItem[] };
 };

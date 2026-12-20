@@ -4,6 +4,7 @@ import type {
   Contact,
   ContactBooking,
   DiscussionContent,
+  EngagementsSection,
   Hero,
   NavItem,
   NotFound,
@@ -85,33 +86,104 @@ export const hero: Hero = {
   },
 };
 
+/** Landing section 01: the three formats of working together. */
+export const engagements: EngagementsSection = {
+  num: "01",
+  title: "How I engage",
+  aside: "Three formats for working together.",
+  items: [
+    {
+      id: "A",
+      title: "Hands-on engineering & architecture",
+      body: "I join your team to build a new product or feature, or modernize an existing system. I can lead the project or own a piece of it alongside your engineers, from the first design decisions through rollout.",
+      when: "For a single project or a long-term engagement",
+    },
+    {
+      id: "B",
+      title: "Technical product advisory",
+      body: "I help you weigh the engineering trade-offs behind a product idea, decide what belongs in the next release, and turn those decisions into a development brief or roadmap your team can use.",
+      when: "For founders and product leads deciding what to build next",
+    },
+    {
+      id: "C",
+      title: "Fixed-scope AI reliability review",
+      body: "I review one AI workflow before you launch it or give it more autonomy. You get findings, recommended changes, and checks your team can rerun. [See what the review covers](/#review).",
+      when: "For teams building agents that take action",
+    },
+  ],
+};
+
 export const work: WorkSection = {
   num: "02",
   title: "Selected work",
-  aside: "Experience in architecture and delivery.",
-  asideLink: { label: "Explore the case studies", href: "/work" },
-  cta: { label: "Explore the case studies", href: "/work" },
+  asideLink: { label: "Full case studies", href: "/work" },
+  cta: { label: "Read all six case studies, in depth", href: "/work" },
   items: [
     {
       period: "2025–26",
-      title: "Authentication re-architecture",
-      role: "Senior Software Engineer · Pie Insurance",
-      body: "Owned the authentication track of a unified frontend re-architecture for a Partner Portal backed by **100+ microservices**. Wrote the architecture decisions and migrated the legacy Amplify/SRP flow to OAuth on Cognito Managed Login.",
-      tags: ["Cognito", "OAuth", "Managed Login", "ADRs", "Multi-pool"],
+      title: "Auth system re-architecture",
+      role: "Lead Architect & Engineer · Pie Insurance",
+      body: "Owned the authentication track of a unified frontend re-architecture across a Partner Portal with **7 micro-frontends** and **50+ backend microservices and BFFs**. Wrote the ADRs (framework, token storage, OAuth, multi-pool Cognito) and migrated the legacy Amplify/SRP auth to a modern OAuth flow on Cognito Managed Login.",
+      tags: [
+        "AWS",
+        "OAuth2",
+        "Cognito",
+        "Security",
+        "TypeScript",
+        "Node.js",
+        "Next.js",
+        "Vercel",
+        "Modernization",
+      ],
+    },
+    {
+      period: "2025",
+      title: "Notifications & self-serve documents",
+      role: "System Design · Pie Insurance",
+      body: "Designed a generic notification system that works with **50+ services**, and applied it to ship a self-serve document-generation feature that cut manual support requests for document tracking by **roughly 80%** for over **20,000 insurance agents**.",
+      tags: [
+        "AWS",
+        "Lambda",
+        "CDK",
+        "SNS",
+        "SQS",
+        "Microservices",
+        "BFFs",
+        "DynamoDB",
+        "TypeScript",
+        "Node.js",
+        "Next.js",
+      ],
     },
     {
       period: "2024–25",
-      title: "Backend architecture for two new products",
-      role: "Lead Backend Architect & Developer · Bullseye Web3 Studio",
-      body: "Architected and led the backend for two products, including A1X, a platform for creating and running AI agents. The work supported **150,000+ registered users**, with GCP costs under **$500/month** across 10+ services.",
-      tags: ["AI agents", "Microservices", "GCP", "Cost efficiency"],
+      title: "Event-driven microservices backend",
+      role: "Lead Backend Architect · Bullseye Web3 Studio",
+      body: "Architected and led the event-driven microservices backend for a greenfield gaming project with an in-game economy, real-time interactions and social features, from zero to **150,000+ registered users**. GCP stayed **under $500/month** across 10+ services, mostly by deciding what not to build before product-market fit.",
+      tags: [
+        "GCP",
+        "Cloud Run",
+        "Pub/Sub",
+        "MongoDB",
+        "Microservices",
+        "Modular Monoliths",
+        "AI integrations",
+        "Blockchain",
+      ],
     },
     {
       period: "2020–25",
-      title: "Technical leadership from idea to production",
+      title: "Healthtech, zero to one",
       role: "Fractional CTO · Parentool",
-      body: "Owned architecture and delivery for a health-tech product, including a production LLM chatbot. The product reached **10,000+ users** and peaked at **#3 in App Store Health & Fitness**.",
-      tags: ["LLM chatbot", "OpenAI", "Fractional CTO", "0→1"],
+      body: "Acted as fractional CTO of a health-tech startup. Over 4 years, we took the product from idea to **12,000+ users** and **4,000 paid in-app conversations** across 50+ specialists, fully organic. Peaked at **#3 in App Store Health & Fitness**. Owned stack, team and delivery end to end.",
+      tags: [
+        "GCP",
+        "Firebase",
+        "TypeScript",
+        "React Native",
+        "Node.js",
+        "Project Management",
+      ],
     },
   ],
 };
@@ -120,13 +192,15 @@ export const work: WorkSection = {
 export const customerOperationsPath = "/customer-operations-review";
 
 /**
- * Landing section 01: the engagement at a glance, beside the contexts the
+ * Landing section 05: the engagement at a glance, beside the contexts the
  * review is read in. Each context links to its own page once that page
  * exists; until then it leads to the booking section, as Finance does.
  */
 export const review: ReviewSection = {
-  num: "01",
+  num: "05",
   title: "The AI Reliability Review",
+  intro:
+    "An independent review for teams preparing to release or expand AI agents or workflows. I examine agent behaviour and system design to establish what needs to change and how to verify it.",
   panel: {
     title: "The engagement, at a glance",
     bring: {
@@ -169,6 +243,10 @@ export const testimonials: TestimonialsSection = {
   num: "03",
   title: "What teams say",
   aside: "From the people I’ve worked with.",
+  asideLink: {
+    label: "More on LinkedIn",
+    href: `${site.socials.linkedin}/details/recommendations/`,
+  },
   items: [
     {
       quote:
@@ -202,7 +280,7 @@ export const writing: WritingSection = {
   num: "04",
   title: "Writing",
   asideLink: { label: "Read the blog", href: "/blog" },
-  intro: "Research and practical work on AI reliability and system design.",
+  intro: "Research and practical work on software architecture and AI reliability.",
   featuredCount: 3,
 };
 

@@ -30,12 +30,14 @@
   font-size: 13px;
   color: var(--ink-faint);
   padding-top: 6px;
+  white-space: nowrap;
 }
 
 .itemTitle {
   font-family: var(--serif);
   font-size: 25px;
   font-weight: 500;
+  line-height: 1.25;
   letter-spacing: -0.01em;
   margin-bottom: 6px;
 }
@@ -97,5 +99,12 @@
   .row {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .allCta {
+    transition: none;
   }
 }

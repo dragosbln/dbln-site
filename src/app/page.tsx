@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import BookingBand from "@/components/BookingBand";
 import Hero from "@/components/Hero";
 import JsonLd from "@/components/JsonLd";
+import Engagements from "@/components/pages/home/Engagements";
 import Review from "@/components/Review";
 import Testimonials from "@/components/Testimonials";
 import Work from "@/components/Work";
@@ -35,18 +36,19 @@ export const metadata: Metadata = {
 };
 
 /**
- * The home page (design: the approved homepage of 2026-11-02): hero with the
- * profile aside, the engagement at a glance, selected work, testimonials,
- * writing, and the booking band with the click-to-load calendar.
+ * The home page (design: the landing reference of 2026-12-17): the hero, how
+ * I engage, selected work, testimonials, writing, the AI Reliability Review
+ * at a glance, and the booking band with the click-to-load calendar.
  */
 export default function Home() {
   return (
     <main id="main">
       <Hero />
-      <Review />
+      <Engagements />
       <Work />
       <Testimonials />
       <Writing />
+      <Review />
       <BookingBand content={collaborationBand} namespace="home" />
       <JsonLd data={homeServiceSchema} />
     </main>

@@ -8,7 +8,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 - **Static export.** `next.config.ts` sets `output: "export"`. Nothing may rely on a server at runtime: no dynamic route handlers, no `cookies()`/`headers()`, no middleware. Route handlers must be `force-static` GET.
 - **Components.** One folder per component: `src/components/<Name>/` containing `<Name>.tsx`, `<Name>.module.css` (if styled), and an `index.ts` barrel (`export { default } from "./<Name>";`). Import other components via `@/components/<Name>`; import a component's own CSS relatively (`./<Name>.module.css`). Top level is for shared pieces (primitives, chrome, anything two pages use); a section that belongs to one page lives in `src/components/pages/<page>/<Name>/` with the same folder shape (first used by `/review`). The `pages/` level is load-bearing: `src/components/review/` would be the same directory as the `Review` component on the case-insensitive macOS disk (git records whichever casing existed first), and the import then fails on the Linux CI runner. A section's client leaf is a second file in the section's folder, imported relatively. Top-level components never import from a page folder.
-- **Styling.** CSS Modules only — no inline `style={{}}`, no styled-jsx, no Tailwind. `src/app/globals.css` holds only design tokens, the reset, and the `.wrap` / `.section` / `.reveal` utilities. Everything else lives in the owning component's module. A section tightens `.section`'s padding by setting `--section-pad` / `--section-pad-phone` in its own module class (the home page runs at 78/54px), the same way `SectionHead` takes `--head-gap`: never a competing `padding` rule, which stylesheet order would settle. Two exceptions, both global because the markup is generated from markdown at build and can't carry hashed module classes: `src/styles/prose.css` (`.prose`, plus the `.prose--peek` compact variant) and `src/styles/diagram.css` (`dg-*`).
+- **Styling.** CSS Modules only — no inline `style={{}}`, no styled-jsx, no Tailwind. `src/app/globals.css` holds only design tokens, the reset, and the `.wrap` / `.section` / `.reveal` utilities. Everything else lives in the owning component's module. A section tightens `.section`'s padding by setting `--section-pad` / `--section-pad-phone` in its own module class (the home page runs at 78/54px), the same way `SectionHead` takes `--head-gap`: never a competing `padding` rule, which stylesheet order would settle. `--section-pad-top` / `--section-pad-top-phone` set the top alone (home section 01 sits right under the hero). Two exceptions, both global because the markup is generated from markdown at build and can't carry hashed module classes: `src/styles/prose.css` (`.prose`, plus the `.prose--peek` compact variant) and `src/styles/diagram.css` (`dg-*`).
 - **Content.** All copy, links, and identity data live in `src/content/site.ts`. Components render content; they don't contain it. Content strings marked rich text take `**bold**`, `*em*` and `[label](href)` (`src/lib/richText.tsx`); a link inside a sentence is written that way, never assembled in a component.
 - **Links from content.** Render an href that comes from content with `ContentLink` (`src/components/ContentLink`), which goes by `hrefKind`: a page or section of this site through `HashLink`, an external URL in a new tab, a mailto as a plain anchor, and a file in `public/` (a PDF, the CV) as a plain anchor in a new tab, which the router must never take. `PillLink` is its ink-pill form; `richText` and `SectionHead`'s aside link use it too. Don't write another internal-or-external switch.
 - **Server-first.** Components are React Server Components by default. Add `"use client"` only at interactive leaves (e.g. scroll reveal), never on whole sections.
@@ -168,16 +168,21 @@ To publish:
 
 ## The home page
 
-Design: the approved homepage of 2026-11-02 (a standalone HTML handed over
+Design: the landing reference of 2026-12-17
+(`../claude_websie/landing-design-reference/`, a standalone HTML handed over
 as the spec; its copy is now `src/content/site.ts`). Sections, in order:
-`Hero` (one CTA, the profile aside with `site.portrait`), `Review` (the
-engagement panel on one rail + "Review in context"), `Work`, `Testimonials`,
-`Writing`, then the shared `BookingBand`. The context entries link to their
-own page once it exists: Customer relations leads to
-`/customer-operations-review`; Finance leads to the booking section until
-its page exists (`TODO(finance)` in `site.ts`: flip the href, nothing else).
-The page's JSON-LD adds a `Service` node (`/#service`) built from the same
-content; `/llms.txt` derives its offer lines from `hero` and `review`.
+`Hero`, `Engagements` (01, `src/components/pages/home/`), `Work` (02),
+`Testimonials` (03), `Writing` (04), `Review` (05: one intro line, the
+engagement panel on one rail and "Review in context"), then the shared
+`BookingBand` with `collaborationBand`.
+
+- The context entries of section 05 link to their own page once it exists:
+  Customer relations leads to `/customer-operations-review`; Finance leads
+  to the booking section until its page exists (`TODO(finance)` in
+  `site.ts`: flip the href, nothing else).
+- The page's JSON-LD adds a `Service` node (`/#service`) described by
+  `review.intro`; `/llms.txt` derives its lines from `hero`, `engagements`
+  and `review`.
 
 ## The customer-operations review page (/customer-operations-review)
 

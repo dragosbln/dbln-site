@@ -4,7 +4,7 @@ import {
   questions as customerOperationsQuestions,
 } from "@/content/customerOperations";
 import { landing, questions, reviewPath } from "@/content/review";
-import { hero, review, site } from "@/content/site";
+import { engagements, hero, review, site } from "@/content/site";
 import { caseStudies } from "@/content/work";
 import { getPosts } from "@/lib/posts";
 import { postUrl } from "@/lib/urls";
@@ -24,6 +24,9 @@ export function GET() {
   const { panel, context } = review;
   // rich-text markers off the hero title ("*handle next.*")
   const positioning = hero.title.replace(/\*/g, "");
+  const formats = engagements.items
+    .map((item) => `${item.title} (${item.when.toLowerCase()})`)
+    .join("; ");
   const lenses = panel.lenses.items.join(" and ");
   const deliverables = panel.receive.items.join(", ");
   // a context with a page of its own links it; one without still leads to
@@ -44,14 +47,15 @@ export function GET() {
 
 - ${positioning} ${hero.lede}
 - Based in ${site.location}; works remotely across EU and US time zones.
-- Offer: ${review.title} — ${panel.scope.toLowerCase()}, ${panel.duration.toLowerCase()}. ${panel.bring.label}: ${panel.bring.text} ${panel.lenses.label}: ${lenses}. ${panel.receive.label}: ${deliverables}.
+- ${engagements.title}: ${formats}.
+- ${review.title} — ${panel.scope.toLowerCase()}, ${panel.duration.toLowerCase()}. ${review.intro} ${panel.bring.label}: ${panel.bring.text} ${panel.lenses.label}: ${lenses}. ${panel.receive.label}: ${deliverables}.
 - Review contexts: ${contexts}.
 - Engagements run through ${site.company}.
 - Contact: ${site.email}, or book a 30-minute call at ${site.url}/#contact
 
 ## Pages
 
-- [Home](${site.url}/): positioning, the engagement at a glance, selected work, testimonials, writing, booking
+- [Home](${site.url}/): positioning, how I engage, selected work, testimonials, writing, the AI Reliability Review at a glance, booking
 - [${customerOperationsHero.pageTitle}](${site.url}${customerOperationsPath}): the review for customer-service AI: a review in practice (a fictional refund scenario, real failure patterns), how it runs in three phases, the five deliverables with illustrative excerpts, who runs it, ${customerOperationsQuestions.items.length} questions answered, booking
 - [${landing.title}](${site.url}${reviewPath}): the offer page in full: when you need it, how it runs stop by stop with a worked example, the five deliverables as sample pages, who runs it, the free first read, ${questions.items.length} questions answered
 - [Work](${site.url}/work): ${caseStudies.length} case studies in depth (situation, the expensive-to-reverse decision, approach, outcomes) — ${caseNames}

@@ -16,6 +16,7 @@ export default function Testimonials() {
           title={testimonials.title}
           id="testimonials-title"
           aside={testimonials.aside}
+          asideLink={testimonials.asideLink}
           asideOnPhone
           className={styles.head}
         />
