@@ -58,7 +58,7 @@ export function GET() {
 - [Home](${site.url}/): positioning, how I engage, selected work, testimonials, writing, the AI Reliability Review at a glance, booking
 - [${customerOperationsHero.pageTitle}](${site.url}${customerOperationsPath}): the review for customer-service AI: a review in practice (a fictional refund scenario, real failure patterns), how it runs in three phases, the five deliverables with illustrative excerpts, who runs it, ${customerOperationsQuestions.items.length} questions answered, booking
 - [${landing.title}](${site.url}${reviewPath}): the offer page in full: when you need it, how it runs stop by stop with a worked example, the five deliverables as sample pages, who runs it, the free first read, ${questions.items.length} questions answered
-- [Work](${site.url}/work): ${caseStudies.length} case studies in depth (situation, the expensive-to-reverse decision, approach, outcomes) — ${caseNames}
+- [Work](${site.url}/work): the portfolio: ${caseStudies.length} engagements in depth (the role, highlights, the toughest challenge) — ${caseNames}
 - [Writing](${site.url}/blog): all articles; RSS at ${site.url}/feed.xml
 - [Privacy Notice](${site.url}/privacy): what the site collects (no cookies, cookieless analytics, Cal.com only on request)
 

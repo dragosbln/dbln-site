@@ -3,7 +3,7 @@ export default function Pie() {
     <svg
       viewBox="0 0 600 398"
       role="img"
-      aria-label="Pie auth re-architecture. Before, retired: the browser with the Amplify SDK spoke SRP directly to Cognito user pools, with tokens in non-httpOnly cookies, readable by any script. After: the unified Next.js app redirects sign-in to Cognito Managed Login, the OAuth 2.0 authorization-code flow returns tokens stored in httpOnly cookies, and an API Gateway authorizer reads the cookie and forwards the token to 100+ backend services."
+      aria-label="Pie auth re-architecture. Before, retired: the browser with the Amplify SDK spoke SRP directly to Cognito user pools, with tokens in non-httpOnly cookies, readable by any script. After: the unified Next.js app redirects sign-in to Cognito Managed Login, the OAuth 2.0 authorization-code flow returns tokens stored in httpOnly cookies, and an API Gateway authorizer reads the cookie and forwards the token to 50+ backend services."
     >
       <defs>
         <marker id="pie-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -34,7 +34,7 @@ export default function Pie() {
       <g className="dg-step"><circle cx="197.5" cy="224" r="8" /><text x="197.5" y="227">2</text></g>
       {/* authenticated calls into the platform */}
       <g className="dg-node key"><rect x="225" y="294" width="150" height="56" rx="8" /><text className="t" x="241" y="317">API Gateway</text><text className="s" x="241" y="335">token authorizer</text></g>
-      <g className="dg-node"><rect x="430" y="294" width="150" height="56" rx="8" /><text className="t" x="446" y="317">100+ services</text><text className="s" x="446" y="335">backend microservices</text></g>
+      <g className="dg-node"><rect x="430" y="294" width="150" height="56" rx="8" /><text className="t" x="446" y="317">50+ services</text><text className="s" x="446" y="335">backend microservices</text></g>
       <path className="dg-edge" d="M95 238 L95 322 L225 322" markerEnd="url(#pie-ah)" />
       <path className="dg-flow run" d="M95 238 L95 322 L225 322" />
       <path className="dg-edge" d="M375 322 L430 322" markerEnd="url(#pie-ah)" />

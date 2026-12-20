@@ -5,7 +5,7 @@ import CaseNav from "@/components/CaseNav";
 import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import { collaborationBand, site } from "@/content/site";
-import { caseStudies, workHero } from "@/content/work";
+import { caseNavLabel, caseStudies, workHero } from "@/content/work";
 import { workBreadcrumbSchema } from "@/lib/schema";
 import { siteOgImage } from "@/lib/urls";
 
@@ -28,11 +28,17 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * The portfolio (design: the work reference of 2026-12-18): the page hero,
+ * the sticky jump-nav, one entry per role, and the home page's booking band
+ * under its own Cal.com namespace (see `BookingBand`).
+ */
 export default function WorkPage() {
   return (
     <main id="main">
       <PageHero content={workHero} />
       <CaseNav
+        label={caseNavLabel}
         items={caseStudies.map((c) => ({
           id: c.id,
           // "Equinet — by Mustad" → "Equinet" for the chip label

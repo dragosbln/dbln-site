@@ -163,12 +163,6 @@ export type PostWithBody = Post & {
   body: string;
 };
 
-export type CaseOutcome = {
-  /** Short figure, e.g. "150k+" or "OAuth". */
-  stat: string;
-  label: string;
-};
-
 export type CaseStudy = {
   /** Anchor id, jump-nav target and diagram-registry key. */
   id: string;
@@ -178,14 +172,12 @@ export type CaseStudy = {
   period: string;
   role: string;
   engagement: string;
-  tagline: string;
-  /** Rich text. The spine is fixed: situation → decision → approach. */
-  situation: string;
-  /** Rich text. */
-  decision: string;
-  /** Rich text. */
-  approach: string;
-  outcomes: CaseOutcome[];
+  /** Rich text: the role in two to four sentences, its figures in **bold**. */
+  intro: string;
+  /** Rich text, one entry per bullet. */
+  highlights: string[];
+  /** Rich text: the hardest problem of the engagement, the one the diagram shows. */
+  challenge: string;
   proof: Testimonial | null;
   stack: string[];
   /**

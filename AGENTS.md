@@ -207,6 +207,20 @@ pins.
 - The home page's social card (`homeOgImage`) still shows the review
   positioning of 2026-11; it has no source file here and needs a new PNG.
 
+## The work page (/work)
+
+Design: the work reference of 2026-12-18
+(`../claude_websie/work-design-reference/`). The portfolio: `PageHero`,
+`CaseNav`, one `CaseArticle` per role, and the home page's `BookingBand`
+under the Cal namespace `work`. Content: `src/content/work.ts`. Each entry
+follows a fixed spine, which the component's labels name: intro (the role in
+two to four sentences, figures in bold, no numbers row), "Highlights", "The
+toughest challenge" (the one its diagram shows), the diagram, the
+testimonial. Entries follow the CV; when a figure changes there, change it
+here and in the diagram (`CaseDiagram/<Name>.tsx` carries its own labels).
+`test/work.test.mjs` checks the spine and that the home page's "all six"
+matches the number of entries.
+
 ## The customer-operations review page (/customer-operations-review)
 
 Design: the approved reference page `dbln-review-customer-operations.html`
