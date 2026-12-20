@@ -1,4 +1,4 @@
-// Contract for how content hrefs render (PillLink). Imports the TS module
+// Contract for how content hrefs render (ContentLink). Imports the TS module
 // directly — Node strips types natively.
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -22,4 +22,12 @@ test("pages and sections of this site are internal", () => {
   assert.equal(hrefKind("/work"), "internal");
   // A path that merely contains a scheme-like word stays internal.
   assert.equal(hrefKind("/blog/https-everywhere"), "internal");
+});
+
+test("a PDF of this site is a file, not a route", () => {
+  assert.equal(hrefKind("/dragos-bilaniuc-cv.pdf"), "file");
+  assert.equal(hrefKind("/files/One.PDF#page=2"), "file");
+  // An external PDF is still external; a page that mentions pdf is a page.
+  assert.equal(hrefKind("https://example.com/paper.pdf"), "external");
+  assert.equal(hrefKind("/blog/pdf-generation"), "internal");
 });

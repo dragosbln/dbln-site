@@ -3,7 +3,8 @@
  * of these so pages and components share a single contract.
  *
  * Strings marked "rich text" support the inline-markup subset rendered by
- * src/lib/richText.tsx: **text** -> <strong>, *text* -> <em>.
+ * src/lib/richText.tsx: **text** -> <strong>, *text* -> <em>,
+ * [label](href) -> a link.
  */
 
 export type NavItem = {

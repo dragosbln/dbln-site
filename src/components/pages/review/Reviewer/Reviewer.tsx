@@ -1,43 +1,12 @@
 import { Fragment } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import ContentLink from "@/components/ContentLink";
 import Reveal from "@/components/Reveal";
 import SectionHead from "@/components/SectionHead";
 import { anchors, reviewer } from "@/content/review";
 import { site, testimonials } from "@/content/site";
-import type { NavItem } from "@/content/types";
-import { hrefKind } from "@/lib/hrefKind";
 import ReviewSlider from "./ReviewSlider";
 import styles from "./Reviewer.module.css";
-
-/** A link of the presentation card: pages of this site, or a profile in a new tab. */
-function ProfileLink({ item }: { item: NavItem }) {
-  switch (hrefKind(item.href)) {
-    case "internal":
-      return (
-        <Link className={styles.link} href={item.href}>
-          {item.label}
-        </Link>
-      );
-    case "external":
-      return (
-        <a
-          className={styles.link}
-          href={item.href}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {item.label}
-        </a>
-      );
-    case "mailto":
-      return (
-        <a className={styles.link} href={item.href}>
-          {item.label}
-        </a>
-      );
-  }
-}
 
 /** 04 · Who runs it: the presentation card beside the testimonial slider. */
 export default function Reviewer() {
@@ -86,7 +55,12 @@ export default function Reviewer() {
                               ·
                             </span>
                           ) : null}
-                          <ProfileLink item={item} />
+                          <ContentLink
+                            className={styles.link}
+                            href={item.href}
+                          >
+                            {item.label}
+                          </ContentLink>
                         </Fragment>
                       ))}
                     </li>

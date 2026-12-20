@@ -16,7 +16,8 @@ import type {
 /**
  * Single source of truth for site-wide content and identity.
  * Components render this content; they must not contain copy of their own.
- * Inline emphasis: **text** -> <strong>, *text* -> <em> (src/lib/richText.tsx).
+ * Inline markup: **text** -> <strong>, *text* -> <em>, [label](href) -> a
+ * link (src/lib/richText.tsx).
  */
 
 export const site = {
