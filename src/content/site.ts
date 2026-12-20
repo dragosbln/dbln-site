@@ -67,7 +67,7 @@ export const socialLinks: NavItem[] = [
  * PDF. Section hrefs are "/#…" (not "#…") so they work from every page;
  * `ContentLink` renders each link by its kind.
  */
-export const nav: { links: NavItem[]; cta: NavItem } = {
+export const nav: { links: NavItem[]; cta: NavItem; menuLabel: string } = {
   links: [
     { label: "Work", href: "/work" },
     { label: "Writing", href: "/blog" },
@@ -77,12 +77,16 @@ export const nav: { links: NavItem[]; cta: NavItem } = {
   // The header reaches the current page's own booking section when it has
   // one (HashLink `preferOnPage`), and the home page's from everywhere else.
   cta: { label: "Let’s talk", href: "/#contact" },
+  // Names the button that opens the links from 860px down, where they
+  // leave the bar for the menu panel.
+  menuLabel: "Menu",
 };
 
 /**
  * The home hero (design: the landing reference of 2026-12-17): the lede ends
  * on a term that opens a short note, two actions, and the technical-profile
- * rail beside the text.
+ * rail beside the text. The CV link is the header's alone (in the bar, and
+ * in its menu from 860px down).
  */
 export const hero: Hero = {
   eyebrow: site.role,

@@ -281,7 +281,8 @@
 /* One column: the rail drops under a hairline and folds behind its toggle.
    860px, not the site's usual 800px: with this title the two-column hero
    runs to five lines between 800 and 860, which is where iPads sit in
-   portrait (810, 820, 834). */
+   portrait (810, 820, 834). The header's links move into its menu at the
+   same width. */
 @media (max-width: 860px) {
   .hero {
     --hero-core: 477px;

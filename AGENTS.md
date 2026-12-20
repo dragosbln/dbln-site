@@ -203,7 +203,9 @@ pins.
   attribute (the note through `:has()`, the rail's rows only from 860px
   down, where the rail folds behind its toggle).
 - One column from **860px** down, not the site's usual 800: with this title
-  the two-column hero runs to five lines at iPad portrait widths.
+  the two-column hero runs to five lines at iPad portrait widths. The
+  header's links move into its menu at the same width. The hero has no CV
+  link of its own (Dragos's call, 2026-12-20: the menu carries it).
 - **The header** (`nav` in `site.ts`): Work and Writing lead to /work and
   /blog, "AI Reliability Review" to section 05 of this page, and the CV is
   the last link before the button ("Let’s talk", the same label as the
@@ -213,6 +215,23 @@ pins.
   client leaf, sets `aria-current` from `currentPage`
   (`src/lib/currentPage.ts`) and the stylesheet colours the link by that
   attribute, so the two can't disagree.
+- **The menu** (`Header/Menu.tsx`, the header's other client leaf): from
+  860px down the links leave the bar and the bar shows brand, pill, menu
+  button, in that order. There is ONE set of links for both layouts,
+  always in the HTML: their wrapper is `display: contents` in the bar and
+  becomes the panel under it, shown from the button's `aria-expanded`
+  (the hero `Disclosure` pattern). Don't render a second copy for phones.
+  The button precedes the links in the document so Tab goes from it into
+  the open panel; `order` puts the pill before it on screen. The button is
+  a circle as tall as the pill: both read `--cta-font` and `--cta-pad` from
+  `.nav`, so change the pill's size there and the button follows
+  (`align-self: stretch` + `aspect-ratio` does not work: a flex item's
+  width is settled before it is stretched). It closes on
+  a link in the panel, on Escape (focus back on the button), on a press
+  outside, and when the links return to the bar; the open state is "the
+  pathname it was opened on", so a route change closes it without an
+  effect (an effect that sets state trips `react-hooks/set-state-in-effect`
+  here).
 - The context entries of section 05 link to their own page once it exists:
   Customer relations leads to `/customer-operations-review`; Finance leads
   to the booking section until its page exists (`TODO(finance)` in
@@ -226,7 +245,8 @@ pins.
 ## The CV
 
 `public/dragos-bilaniuc-cv.pdf`, exposed as `site.cv` and linked from the
-header (the last link before the button) and from the /review reviewer card.
+header (the last link before the button; in the menu from 860px down) and
+from the /review reviewer card.
 `hrefKind` calls it a `file`, so `ContentLink` opens it in a new tab with no
 `download` attribute: the browser's own viewer shows it and offers the
 download, under the file's name.

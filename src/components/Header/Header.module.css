@@ -47,10 +47,25 @@
   font-weight: 500;
 }
 
+/* The pill's two size values live here because the menu button reads them
+   too: it is a circle exactly as tall as the pill at each of its sizes. */
 .nav {
+  --cta-font: 14px;
+  --cta-pad: 8px;
   display: flex;
   gap: 30px;
   align-items: center;
+}
+
+/* The links' wrapper (`Menu`). In the bar it has no box of its own: the
+   links are the nav's own items. From 860px down it is the menu panel. */
+.links {
+  display: contents;
+}
+
+/* Rendered from 860px down only (see that block). */
+.menuButton {
+  display: none;
 }
 
 .link {
@@ -74,8 +89,8 @@
 .cta {
   border: 1px solid var(--ink);
   border-radius: 999px;
-  padding: 8px 18px;
-  font-size: 14px;
+  padding: var(--cta-pad) 18px;
+  font-size: var(--cta-font);
   font-weight: 600;
   white-space: nowrap;
   transition:
@@ -89,10 +104,72 @@
 }
 
 /* 860px, where the home hero goes to one column: the links and the pill no
-   longer fit beside the brand below it. */
+   longer fit beside the brand below it. The links move into a panel under
+   the bar, opened by the menu button, which sits to the right of the pill.
+   The button precedes the links in the document (Tab goes from it into the
+   panel), so `order` puts the pill first on screen. */
 @media (max-width: 860px) {
-  .link {
+  .nav {
+    gap: 10px;
+  }
+
+  .cta {
+    order: 1;
+  }
+
+  /* A circle the height of the pill: its line (the body's 1.6 line-height
+     on --cta-font), its two paddings and its two 1px borders. */
+  .menuButton {
+    --menu-size: calc(var(--cta-font) * 1.6 + 2 * var(--cta-pad) + 2px);
+    order: 2;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--menu-size);
+    height: var(--menu-size);
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .menuButton:hover,
+  .menuButton[aria-expanded="true"] {
+    border-color: var(--ink);
+  }
+
+  /* The panel hangs from the bar (sticky, so it positions it), starting
+     under the bar's own hairline, and runs the full width with the page
+     gutters. Solid paper: the bar itself is translucent. */
+  .links {
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 1px;
+    padding: 4px var(--gutter) 10px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 22px 34px -22px rgba(23, 25, 28, 0.28);
+  }
+
+  .menuButton[aria-expanded="true"] + .links {
+    display: block;
+  }
+
+  .link {
+    display: block;
+    padding: 15px 0;
+    font-size: 17px;
+    color: var(--ink);
+  }
+
+  .link + .link {
+    border-top: 1px solid var(--line);
   }
 }
 
@@ -101,8 +178,46 @@
     display: none;
   }
 
+  .nav {
+    --cta-font: 13px;
+    --cta-pad: 7px;
+  }
+
   .cta {
-    padding: 7px 14px;
-    font-size: 13px;
+    padding-inline: 14px;
+  }
+}
+
+/* Under 360px the brand, the pill and the menu button no longer fit side
+   by side at those sizes. */
+@media (max-width: 360px) {
+  .inner {
+    gap: 10px;
+  }
+
+  .nav {
+    --cta-font: 12px;
+    --cta-pad: 6px;
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .name {
+    font-size: 14px;
+  }
+
+  .cta {
+    padding-inline: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .cta,
+  .menuButton {
+    transition: none;
   }
 }
