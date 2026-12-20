@@ -4,6 +4,7 @@ import Analytics from "@/components/Analytics";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
+import LinkTargetGuard from "@/components/LinkTargetGuard";
 import { site } from "@/content/site";
 import { siteOgImage } from "@/lib/urls";
 import { personSchema, webSiteSchema } from "@/lib/schema";
@@ -99,6 +100,7 @@ export default function RootLayout({
         <JsonLd data={personSchema} />
         <JsonLd data={webSiteSchema} />
         <Analytics />
+        <LinkTargetGuard />
       </body>
     </html>
   );

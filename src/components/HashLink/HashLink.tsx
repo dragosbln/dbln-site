@@ -17,12 +17,20 @@ type HashLinkProps = {
 };
 
 /**
- * `Link` for hrefs that may point at a section (`/#contact`).
+ * `Link` for hrefs that may point at a section (`/#contact`) or at the page
+ * the visitor is already on (the logo's `/` on the home page).
  *
  * On the page the href targets, this renders it relative (`#contact`) and
  * handles the click itself: it pushes the hash onto the history and scrolls
  * the section into view. Everywhere else the full href is kept, `Link`
  * navigates and the new page lands on the section.
+ *
+ * A href that is the current page itself (`/` on `/`, `/work` on `/work`)
+ * means that page's top at its clean URL: the click drops whatever hash and
+ * query the address bar carries and scrolls to the top. Left to the router
+ * it is the same drift as below: on a page loaded at `/#review` the router
+ * takes `/` for a hash-only change, rewrites the URL and never scrolls, so
+ * the logo looks dead.
  *
  * Why not leave same-page clicks to the router: Next scrolls on a click only
  * when it sees a hash-only change against its own idea of the current URL,
@@ -57,14 +65,24 @@ export default function HashLink({
   const { href: resolved, id } = resolveHashHref(href, pathname);
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(event);
-    if (event.defaultPrevented || id === null || isModifiedClick(event)) return;
-    const target = document.getElementById(id);
-    if (!target) return;
-    event.preventDefault();
-    if (window.location.hash !== `#${id}`) {
-      window.history.pushState(null, "", `#${id}`);
+    if (event.defaultPrevented || isModifiedClick(event)) return;
+    if (id !== null) {
+      const target = document.getElementById(id);
+      if (!target) return;
+      event.preventDefault();
+      if (window.location.hash !== `#${id}`) {
+        window.history.pushState(null, "", `#${id}`);
+      }
+      target.scrollIntoView();
+      return;
     }
-    target.scrollIntoView();
+    if (href === pathname) {
+      event.preventDefault();
+      if (window.location.search !== "" || window.location.hash !== "") {
+        window.history.pushState(null, "", pathname);
+      }
+      window.scrollTo(0, 0);
+    }
   };
   return (
     <Link

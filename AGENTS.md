@@ -65,6 +65,26 @@ emulator (`dbln-site-hosting` launch entry, clean URLs): a plain static
 server serves `/page.html`, the pathname never matches and every section
 link looks dead there.
 
+A href that is the page the visitor is already on gets the same treatment:
+the logo's `/` on the home page drops any hash and query from the address
+bar and scrolls to the top. A bare `Link` there fails the same way as above: on a page loaded at
+`/#review` the router rewrites the URL to `/` and leaves the scroll where it
+was. So the logo is a `HashLink`, never a `Link`.
+
+**The landing URL sticks to its page (Next 16.2), and `LinkTargetGuard`
+undoes it.** Next seeds its route cache for the page a visit started on with
+that first URL in full, query and hash included, and for the cache's
+lifetime (five minutes) every link to that page lands on that full URL
+again: open the site at `/#review`, go to /work, press the logo, and the
+address bar reads `/#review`. Nothing public corrects the cache entry (a
+refresh keeps it), so `LinkTargetGuard` (root layout, renders nothing)
+remembers each plain click on a link of this site and, when the router lands
+on that link's page with another query or hash, puts the link's own back
+with `history.replaceState`. It is a layout effect, so the URL is right
+before any page effect reads it (`PostList`'s `?tag=`). To reproduce the bug,
+load a page with a hash directly; clicking around from a clean landing never
+shows it. Remove the guard when Next stops doing this.
+
 ## Adding a section to a page
 
 1. Add the copy to `src/content/site.ts`, typed with a shape from
