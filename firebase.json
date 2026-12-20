@@ -47,6 +47,12 @@
         ]
       },
       {
+        "source": "/*.pdf",
+        "headers": [
+          { "key": "X-Robots-Tag", "value": "noindex" }
+        ]
+      },
+      {
         "source": "/blog/**/*.@(svg|png|jpg|jpeg|webp|avif|ico)",
         "headers": [
           { "key": "Cache-Control", "value": "public, max-age=604800" }

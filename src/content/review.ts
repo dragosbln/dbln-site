@@ -911,8 +911,10 @@ export const reviewer: ReviewerSection = {
       { label: "work", href: "/work" },
       { label: "writing", href: "/blog" },
     ],
-    // TODO(cv): add { label: "CV", href: "/cv.pdf" } to the second row once the file exists (the design lists it).
-    [{ label: "LinkedIn", href: site.socials.linkedin }],
+    [
+      { label: "LinkedIn", href: site.socials.linkedin },
+      { label: "CV", href: site.cv },
+    ],
   ],
   bio: [
     "Software engineer, architect and fractional CTO for over nine years; working with startups, scale-ups and enterprise teams across finance, healthcare, insurance and real estate. Currently focusing on AI Reliability and System Design.",

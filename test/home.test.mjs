@@ -1,9 +1,9 @@
 // Content contract of the home page: the numbered sections run in page
-// order, the meta description is the hero's lede, and the links written
-// inside rich text lead somewhere. Imports the TS modules directly — Node
-// strips types natively.
+// order, the meta description is the hero's lede, the CV is a real PDF that
+// links render as a file, and the links written inside rich text lead
+// somewhere. Imports the TS modules directly — Node strips types natively.
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -18,7 +18,9 @@ import {
   work,
   writing,
 } from "../src/content/site.ts";
+import { hrefKind } from "../src/lib/hrefKind.ts";
 
+const PUBLIC = fileURLToPath(new URL("../public", import.meta.url));
 const POSTS_DIR = fileURLToPath(new URL("../src/content/posts", import.meta.url));
 
 /** The ids of the home page's sections (each component sets its own). */
@@ -37,6 +39,13 @@ test("the numbered sections run 01 to 05 in page order", () => {
 test("the site description is the hero's lede in one piece", () => {
   const { note } = hero;
   assert.equal(site.description, `${hero.lede} ${note.before}${note.term}${note.after}`);
+});
+
+test("the CV is a PDF in public/ and renders as a file link", () => {
+  assert.equal(hrefKind(site.cv), "file");
+  const file = path.join(PUBLIC, site.cv);
+  assert.ok(existsSync(file), `CV missing: public${site.cv}`);
+  assert.equal(readFileSync(file).subarray(0, 5).toString("latin1"), "%PDF-");
 });
 
 test("section links on the home page target sections it renders", () => {

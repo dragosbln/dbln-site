@@ -207,6 +207,29 @@ pins.
 - The home page's social card (`homeOgImage`) still shows the review
   positioning of 2026-11; it has no source file here and needs a new PNG.
 
+## The CV
+
+`public/dragos-bilaniuc-cv.pdf`, exposed as `site.cv` and linked from the
+/review reviewer card.
+`hrefKind` calls it a `file`, so `ContentLink` opens it in a new tab with no
+`download` attribute: the browser's own viewer shows it and offers the
+download, under the file's name.
+
+The public copy is not the CV sent to companies: it carries the site's
+address (`site.email`) in place of the personal one, and keeps the phone
+number (Dragos's call, 2026-12-20). It is exported from the CV editor
+(`../tools/cv-editor`, "Export PDF"); the editable copy it was exported from
+sits beside the other CVs as
+`../docs/CVs/Dragos_Bilaniuc_Resume_Dec(site).json` ("Document files → Open
+editable copy" loads it). To publish a new version, export with that
+address and replace the file here under the same name (the PDF's own Title
+metadata is what the tab shows).
+
+`firebase.json` serves every root-level PDF with `X-Robots-Tag: noindex`,
+and `/llms.txt` does not list it: the document carries a phone number, so it
+is reachable from the site but kept out of search indexes. Drop the header
+rule if that should change.
+
 ## The work page (/work)
 
 Design: the work reference of 2026-12-18
@@ -413,10 +436,10 @@ objects (breadcrumb, `Service`, `FAQPage`) built from the same content.
 - **Testimonials** reuse `testimonials.items` from `site.ts`; a
   `shortQuote` is a verbatim cut of `quote` for compact placements, never a
   paraphrase.
-- **Open items marked in content:** `TODO(cv)` (the design links `/cv.pdf`,
-  which doesn't exist) and `TODO(first-read)` (the guide sub-page
-  `/review/first-read` is designed separately). Both links are off until
-  the files exist; flip the content, nothing else.
+- **Open item marked in content:** `TODO(first-read)` (the guide sub-page
+  `/review/first-read` is designed separately). The link is off until the
+  page exists; flip the content, nothing else. The reviewer card's CV link
+  is on (`site.cv`, see "The CV").
 
 ## Analytics (Plausible)
 

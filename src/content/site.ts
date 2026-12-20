@@ -40,6 +40,11 @@ export const site = {
   countryCode: "RO",
   /** The portrait in public/: the reviewer cards of the two review pages. */
   portrait: "/images/dragos-640.jpg",
+  /**
+   * The CV, a PDF in public/. Links to it open the browser's own viewer in a
+   * new tab (`hrefKind` "file"); to publish a new version, replace the file.
+   */
+  cv: "/dragos-bilaniuc-cv.pdf",
   socials: {
     devto: "https://dev.to/dragosbln",
     github: "https://github.com/dragosbln",
