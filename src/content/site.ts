@@ -115,6 +115,7 @@ export const hero: Hero = {
     after: ".",
     text: "My AI work focuses on two questions. How can we ship AI-assisted code reliably? And when an agent acts inside a product, how do we know it took the right action? Read about it on [my blog](/blog?tag=ai).",
   },
+  location: "Based in Cluj-Napoca, Romania. Working remotely (EU/US).",
   actions: {
     primary: { label: "Let’s talk", href: "/#contact" },
     secondary: { label: "See selected work", href: "/#work" },

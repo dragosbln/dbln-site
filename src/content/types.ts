@@ -41,9 +41,10 @@ export type PageHero = {
  * the lede.
  */
 export type HeroNote = {
-  /** The closing sentence around the term. */
+  /** The sentence around the term. */
   before: string;
   term: string;
+  /** Closes that sentence and the paragraph. */
   after: string;
   /** Rich text: the note itself. */
   text: string;
@@ -66,6 +67,8 @@ export type Hero = {
   /** The lede up to the note's sentence, which closes the same paragraph. */
   lede: string;
   note: HeroNote;
+  /** A line of its own under the lede; the note opens between the two. */
+  location: string;
   /** The ink pill and the ghost link beside it. */
   actions: { primary: NavItem; secondary: NavItem };
   /** The rail beside the text; `label` names the aside and its phone toggle. */

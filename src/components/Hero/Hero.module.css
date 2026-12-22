@@ -1,6 +1,7 @@
 /* Design: the landing reference (2026-12-17), .hero-* rules. Desktop first:
-   980 (narrower rail), 860 (one column, the rail folded behind its toggle),
-   640 (phone sizes).
+   980 (narrower rail), 955 (the lede and the location line each wrap once
+   more, so only --hero-core changes), 860 (one column, the rail folded
+   behind its toggle), 640 (phone sizes).
 
    The first-screen fill: the hero is as tall as the screen minus the header
    and minus the peek, the strip where the head of section 01 shows (that
@@ -15,15 +16,19 @@
    rest, so the content keeps its place: the note opens into the room under
    the actions, and the hero only grows once that room is used up.
    --hero-core is a nominal figure per layout (on phones it follows the
-   width, since the text rewraps). If the copy changes length the hero sits a
-   little above or below centre, nothing else. */
+   width, since the text rewraps). A figure above the real height only lifts
+   the content a little above centre. One below it pushes the hero past its
+   box on a short screen and the head of section 01 off it, so when the copy
+   changes length, measure again and err on the high side. */
 
 .hero {
   --hero-peek: calc(30px + 1.6 * clamp(26px, 3.4vw, 38px));
   --hero-box: min(calc(100svh - var(--header-h) - var(--hero-peek)), 760px);
-  --hero-core: calc(251px + 4.24 * clamp(40px, 4.7vw, 58px));
+  --hero-core: calc(296px + 4.24 * clamp(40px, 4.7vw, 58px));
+  /* Between the lede, the note and the location line. */
+  --para-gap: 14px;
   min-height: var(--hero-box);
-  padding: max(62px, calc((var(--hero-box) - var(--hero-core)) / 2)) 0 48px;
+  padding: max(48px, calc((var(--hero-box) - var(--hero-core)) / 2)) 0 48px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -86,13 +91,24 @@
   white-space: nowrap;
 }
 
-.lede {
-  margin-top: 26px;
+.lede,
+.location {
   font-size: 20px;
   line-height: 1.55;
   color: var(--ink-soft);
   max-width: 52ch;
   text-wrap: pretty;
+}
+
+.lede {
+  margin-top: 26px;
+}
+
+/* The line under the lede ("Based in …"): a paragraph of its own in the
+   lede's type. The note opens between the two, at the same distance from
+   each. */
+.location {
+  margin-top: var(--para-gap);
 }
 
 /* ---------- The note: an inline disclosure inside the lede ---------- */
@@ -118,7 +134,7 @@
 .note {
   position: relative;
   max-width: 57ch;
-  margin-top: 12px;
+  margin-top: var(--para-gap);
   padding-left: 19px;
   font-size: 14px;
   line-height: 1.5;
@@ -264,10 +280,6 @@
 }
 
 @media (max-width: 980px) {
-  .hero {
-    --hero-core: calc(270px + 4.24 * clamp(40px, 4.7vw, 58px));
-  }
-
   .grid {
     grid-template-columns: minmax(0, 1fr) 310px;
     gap: 38px;
@@ -278,6 +290,14 @@
   }
 }
 
+/* Beside the narrower rail the lede runs to four lines and the location
+   line to two from here down (three and one above it, as on wider screens). */
+@media (max-width: 955px) {
+  .hero {
+    --hero-core: calc(358px + 4.24 * clamp(40px, 4.7vw, 58px));
+  }
+}
+
 /* One column: the rail drops under a hairline and folds behind its toggle.
    860px, not the site's usual 800px: with this title the two-column hero
    runs to five lines between 800 and 860, which is where iPads sit in
@@ -285,7 +305,7 @@
    same width. */
 @media (max-width: 860px) {
   .hero {
-    --hero-core: 477px;
+    --hero-core: 522px;
     padding-bottom: 40px;
   }
 
@@ -333,7 +353,7 @@
 @media (max-width: 640px) {
   .hero {
     --hero-peek: calc(24px + 1.6 * 26px);
-    --hero-core: calc(772px - 50vw);
+    --hero-core: calc(842px - 50vw);
     padding-top: max(54px, calc((var(--hero-box) - var(--hero-core)) / 2));
     padding-bottom: 32px;
   }
@@ -358,9 +378,13 @@
     line-height: 1.07;
   }
 
+  .lede,
+  .location {
+    font-size: 18px;
+  }
+
   .lede {
     margin-top: 23px;
-    font-size: 18px;
   }
 
   .actions {

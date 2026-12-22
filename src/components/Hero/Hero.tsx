@@ -1,8 +1,9 @@
-import { Children, Fragment, type ReactNode } from "react";
+import { Fragment } from "react";
 import ArrowIcon from "@/components/ArrowIcon";
 import ChevronIcon from "@/components/ChevronIcon";
 import HashLink from "@/components/HashLink";
 import { hero } from "@/content/site";
+import { keepCompounds } from "@/lib/keepCompounds";
 import { richText } from "@/lib/richText";
 import Disclosure from "./Disclosure";
 import styles from "./Hero.module.css";
@@ -10,26 +11,10 @@ import styles from "./Hero.module.css";
 const NOTE_ID = "hero-note";
 const PROFILE_ID = "hero-profile";
 
-/** Wraps hyphenated compounds ("early-stage") so a line never breaks at the hyphen. */
-function keepCompounds(nodes: ReactNode): ReactNode {
-  return Children.map(nodes, (node) =>
-    typeof node === "string"
-      ? node.split(/(\w+(?:-\w+)+)/).map((part, index) =>
-          index % 2 === 1 ? (
-            <span key={index} className={styles.compound}>
-              {part}
-            </span>
-          ) : (
-            part
-          ),
-        )
-      : node,
-  );
-}
-
 /**
  * The home hero (design: the landing reference of 2026-12-17): eyebrow,
- * title, the lede with its inline note and the actions on the left; the
+ * title, the lede with its inline note, the location line and the actions
+ * on the left (the note opens between the lede and that line); the
  * technical-profile rail on the right, folded behind its toggle once the
  * hero is one column. The note and the rail's rows are always in the HTML;
  * the two `Disclosure` buttons only flip `aria-expanded`. No Reveal: it is
@@ -61,17 +46,20 @@ export default function Hero() {
         <div className={styles.grid}>
           <div>
             <h1 id="hero-title" className={styles.title}>
-              {keepCompounds(richText(hero.title))}
+              {keepCompounds(richText(hero.title), styles.compound)}
             </h1>
             <p className={styles.lede}>
-              {hero.lede} {note.before}
+              {keepCompounds(hero.lede, styles.compound)} {note.before}
               <Disclosure className={styles.noteToggle} controls={NOTE_ID}>
                 {note.term}
               </Disclosure>
-              {note.after}
+              {keepCompounds(note.after, styles.compound)}
             </p>
             <p id={NOTE_ID} className={styles.note} role="note">
               {richText(note.text)}
+            </p>
+            <p className={styles.location}>
+              {keepCompounds(hero.location, styles.compound)}
             </p>
             <div className={styles.actions}>
               <HashLink className={styles.primary} href={actions.primary.href}>
