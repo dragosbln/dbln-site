@@ -1,4 +1,4 @@
-import { blogHero } from "@/content/blog";
+import { blogHero, blogUpdated } from "@/content/blog";
 import { site } from "@/content/site";
 import { getPosts } from "@/lib/posts";
 import { postUrl } from "@/lib/urls";
@@ -34,9 +34,11 @@ export function GET() {
     )
     .join("\n");
 
-  // lastBuildDate is the newest post's date, not the build clock — a fresh
-  // deploy without new writing must not signal feed readers to refetch.
-  const lastBuild = posts[0] ? `\n    <lastBuildDate>${pubDate(posts[0].date)}</lastBuildDate>` : "";
+  // RSS changes with the channel description or an article, never the build clock.
+  const lastBuild = posts.reduce<string>((latest, post) => {
+    const date = post.updated ?? post.date;
+    return date > latest ? date : latest;
+  }, blogUpdated);
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
@@ -44,7 +46,8 @@ export function GET() {
     <title>${escapeXml(site.name)} — Writing</title>
     <link>${site.url}/blog</link>
     <description>${escapeXml(blogHero.metaDescription)}</description>
-    <language>en</language>${lastBuild}
+    <language>en</language>
+    <lastBuildDate>${pubDate(lastBuild)}</lastBuildDate>
     <atom:link href="${site.url}/feed.xml" rel="self" type="application/rss+xml"/>
 ${items}
   </channel>
