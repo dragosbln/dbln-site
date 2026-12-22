@@ -8,7 +8,7 @@ import Testimonials from "@/components/Testimonials";
 import Work from "@/components/Work";
 import Writing from "@/components/Writing";
 import { collaborationBand, site } from "@/content/site";
-import { homeServiceSchema } from "@/lib/schema";
+import { homePageSchema } from "@/lib/schema";
 import { homeOgImage } from "@/lib/urls";
 
 // Title, description and robots (index, follow) come from the root layout:
@@ -51,7 +51,7 @@ export default function Home() {
       <Writing />
       <Review />
       <BookingBand content={collaborationBand} namespace="home" />
-      <JsonLd data={homeServiceSchema} />
+      <JsonLd data={homePageSchema} />
     </main>
   );
 }

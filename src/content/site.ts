@@ -22,6 +22,7 @@ import type {
 export const site = {
   url: "https://dbln.me",
   name: "Dragos Bilaniuc",
+  alternateName: "Dragoș Bilaniuc",
   company: "Luckylabs Software SRL",
   /** Short brand form, e.g. the header's "/ Luckylabs". */
   companyShort: "Luckylabs",
@@ -34,13 +35,14 @@ export const site = {
   /** Structured halves of `location`, for the Person schema's PostalAddress. */
   locality: "Cluj-Napoca",
   countryCode: "RO",
-  /** The portrait in public/: the reviewer cards of the two review pages. */
+  /** The portrait used on the review page, profile schema and home card. */
   portrait: "/images/dragos-640.jpg",
   /**
    * The CV, a PDF in public/. Links to it open the browser's own viewer in a
    * new tab (`hrefKind` "file"); to publish a new version, replace the file.
    */
   cv: "/dragos-bilaniuc-cv.pdf",
+  kept: "https://github.com/dragosbln/kept",
   socials: {
     devto: "https://dev.to/dragosbln",
     github: "https://github.com/dragosbln",
@@ -48,6 +50,24 @@ export const site = {
     x: "https://twitter.com/dragosbln",
   },
 } as const;
+
+/**
+ * Kept, the open-source agent the two agent articles are about, as /llms.txt
+ * lists it. The lines follow the repository's README (a working prototype
+ * over simulated orders and payments); keep them true to it.
+ */
+export const kept = {
+  label: "Kept",
+  href: site.kept,
+  summary:
+    "My open-source e-commerce support agent prototype uses simulated orders and payments. The model identifies the item and quantity. TypeScript enforces refund limits and approval rules.",
+  evaluations: {
+    label: "Kept evaluations",
+    href: `${site.kept}#evaluations-and-simulation`,
+    summary:
+      "Trace-based tests and fault injection check replies, tool calls, retrieved policies and refund ledger entries.",
+  },
+};
 
 /** Ordered social links for display (schema.ts reads site.socials directly). */
 export const socialLinks: NavItem[] = [

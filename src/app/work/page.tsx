@@ -6,7 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import { collaborationBand, site } from "@/content/site";
 import { caseNavLabel, caseStudies, workHero } from "@/content/work";
-import { workBreadcrumbSchema } from "@/lib/schema";
+import { workBreadcrumbSchema, workPageSchema } from "@/lib/schema";
 import { siteOgImage } from "@/lib/urls";
 
 export const metadata: Metadata = {
@@ -52,6 +52,7 @@ export default function WorkPage() {
       </div>
       <BookingBand content={collaborationBand} namespace="work" />
       <JsonLd data={workBreadcrumbSchema} />
+      <JsonLd data={workPageSchema} />
     </main>
   );
 }
