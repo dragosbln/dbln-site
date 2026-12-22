@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import BookingBand from "@/components/BookingBand";
 import Hero from "@/components/Hero";
 import JsonLd from "@/components/JsonLd";
@@ -8,32 +7,16 @@ import Testimonials from "@/components/Testimonials";
 import Work from "@/components/Work";
 import Writing from "@/components/Writing";
 import { collaborationBand, site } from "@/content/site";
+import { cards } from "@/content/social";
+import { pageMetadata } from "@/lib/metadata";
 import { homePageSchema } from "@/lib/schema";
-import { homeOgImage } from "@/lib/urls";
 
-// Title, description and robots (index, follow) come from the root layout:
-// the home page is the site's default page. The social card is this page's
-// own (homeOgImage), so og and twitter are set here in full: each block
-// replaces the layout's wholesale, and the layout keeps the site-wide card
-// for pages without one.
-export const metadata: Metadata = {
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    url: site.url,
-    siteName: site.name,
-    title: site.title,
-    description: site.description,
-    locale: "en_US",
-    images: [homeOgImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: [homeOgImage.url],
-  },
-};
+export const metadata = pageMetadata({
+  path: "/",
+  title: site.title,
+  description: site.description,
+  image: cards.home,
+});
 
 /**
  * The home page (design: the landing reference of 2026-12-17): the hero with

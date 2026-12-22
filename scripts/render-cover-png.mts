@@ -5,12 +5,14 @@
 //
 //   npm run build && node scripts/render-cover-png.mts [slug]
 //
+// Use --social for the non-article cards in public/images/social/.
 // The build must exist first: the wrapper page embeds the site's own built
 // Spline Sans Mono woff2 so the FIG label renders in the real face, not a
 // fallback. Requires Google Chrome (override the binary with CHROME_BIN).
 import { execFileSync } from "node:child_process";
 import {
   existsSync,
+  mkdirSync,
   mkdtempSync,
   readdirSync,
   readFileSync,
@@ -67,18 +69,24 @@ function findFontFiles(): { family: string; style: string; weight: string; file:
 
 const fontFiles = findFontFiles();
 const only = process.argv[2];
-const covers = readdirSync(coversDir).filter(
-  (f) => f.endsWith(".svg") && (!only || f === `${only}.svg`),
-);
+const covers: { file: string; svg: string }[] = only === "--social"
+  ? (await import("./social-art.mjs")).socialCards()
+  : readdirSync(coversDir)
+      .filter((name) => name.endsWith(".svg") && (!only || name === `${only}.svg`))
+      .map((name) => ({
+        file: path.join(coversDir, name.replace(/\.svg$/, ".png")),
+        svg: readFileSync(path.join(coversDir, name), "utf8"),
+      }));
 if (covers.length === 0) {
   throw new Error(`render-cover-png: no covers matched${only ? ` "${only}"` : ""}`);
 }
 
 const tmp = mkdtempSync(path.join(os.tmpdir(), "covers-"));
 try {
-  for (const cover of covers) {
-    const svg = readFileSync(path.join(coversDir, cover), "utf8");
-    const wrapper = path.join(tmp, cover.replace(/\.svg$/, ".html"));
+  for (const { file, svg } of covers) {
+    const png = path.resolve(file);
+    mkdirSync(path.dirname(png), { recursive: true });
+    const wrapper = path.join(tmp, path.basename(file, ".png") + ".html");
     const fontCss = fontFiles
       .map(
         (f) => `@font-face { font-family: '${f.family}'; font-style: ${f.style};
@@ -93,9 +101,12 @@ try {
         * { margin: 0 } svg { display: block }
       </style>${svg}`,
     );
-    const png = path.join(coversDir, cover.replace(/\.svg$/, ".png"));
     execFileSync(chrome, [
       "--headless=new",
+      `--user-data-dir=${path.join(tmp, "profile")}`,
+      "--disable-background-networking",
+      "--no-first-run",
+      "--no-default-browser-check",
       `--screenshot=${png}`,
       "--window-size=1200,630",
       "--hide-scrollbars",

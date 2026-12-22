@@ -1,32 +1,20 @@
-import type { Metadata } from "next";
 import BookingBand from "@/components/BookingBand";
 import CaseArticle from "@/components/CaseArticle";
 import CaseNav from "@/components/CaseNav";
 import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
-import { collaborationBand, site } from "@/content/site";
+import { collaborationBand } from "@/content/site";
 import { caseNavLabel, caseStudies, workHero } from "@/content/work";
+import { cards } from "@/content/social";
+import { pageMetadata } from "@/lib/metadata";
 import { workBreadcrumbSchema, workPageSchema } from "@/lib/schema";
-import { siteOgImage } from "@/lib/urls";
 
-export const metadata: Metadata = {
-  title: "Work",
+export const metadata = pageMetadata({
+  path: "/work",
+  title: "Software Engineering & Architecture Portfolio",
   description: workHero.metaDescription,
-  alternates: {
-    canonical: "/work",
-  },
-  // Set per page: openGraph merges shallowly with the layout, which would
-  // otherwise leave this page sharing the homepage's og:url and og:title.
-  openGraph: {
-    type: "website",
-    url: "/work",
-    siteName: site.name,
-    locale: "en_US",
-    images: [siteOgImage],
-    title: "Work",
-    description: workHero.metaDescription,
-  },
-};
+  image: cards.work,
+});
 
 /**
  * The portfolio (design: the work reference of 2026-12-18): the page hero,

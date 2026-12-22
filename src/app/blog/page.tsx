@@ -1,31 +1,18 @@
-import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import PostList from "@/components/PostList";
 import { blogHero } from "@/content/blog";
-import { site } from "@/content/site";
+import { cards } from "@/content/social";
+import { pageMetadata } from "@/lib/metadata";
 import { getPosts } from "@/lib/posts";
 import { blogBreadcrumbSchema } from "@/lib/schema";
-import { siteOgImage } from "@/lib/urls";
 
-export const metadata: Metadata = {
-  title: "Writing",
+export const metadata = pageMetadata({
+  path: "/blog",
+  title: "Software Architecture & AI Reliability",
   description: blogHero.metaDescription,
-  alternates: {
-    canonical: "/blog",
-  },
-  // Set per page: openGraph merges shallowly with the layout, which would
-  // otherwise leave this page sharing the homepage's og:url and og:title.
-  openGraph: {
-    type: "website",
-    url: "/blog",
-    siteName: site.name,
-    locale: "en_US",
-    images: [siteOgImage],
-    title: "Writing",
-    description: blogHero.metaDescription,
-  },
-};
+  image: cards.writing,
+});
 
 export default function BlogPage() {
   return (
