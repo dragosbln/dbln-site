@@ -7,13 +7,13 @@ This version has breaking changes — APIs, conventions, and file structure may 
 # Project conventions
 
 - **Static export.** `next.config.ts` sets `output: "export"`. Nothing may rely on a server at runtime: no dynamic route handlers, no `cookies()`/`headers()`, no middleware. Route handlers must be `force-static` GET.
-- **Components.** One folder per component: `src/components/<Name>/` containing `<Name>.tsx`, `<Name>.module.css` (if styled), and an `index.ts` barrel (`export { default } from "./<Name>";`). Import other components via `@/components/<Name>`; import a component's own CSS relatively (`./<Name>.module.css`). Top level is for shared pieces (primitives, chrome, anything two pages use); a section that belongs to one page lives in `src/components/pages/<page>/<Name>/` with the same folder shape (first used by `/review`). The `pages/` level is load-bearing: `src/components/review/` would be the same directory as the `Review` component on the case-insensitive macOS disk (git records whichever casing existed first), and the import then fails on the Linux CI runner. A section's client leaf is a second file in the section's folder, imported relatively. Top-level components never import from a page folder.
+- **Components.** One folder per component: `src/components/<Name>/` containing `<Name>.tsx`, `<Name>.module.css` (if styled), and an `index.ts` barrel (`export { default } from "./<Name>";`). Import other components via `@/components/<Name>`; import a component's own CSS relatively (`./<Name>.module.css`). Top level is for shared pieces (primitives, chrome, anything two pages use); a section that belongs to one page lives in `src/components/pages/<page>/<Name>/` with the same folder shape (first used by `/review`, a page since retired). The `pages/` level is load-bearing: `src/components/review/` would be the same directory as the `Review` component on the case-insensitive macOS disk (git records whichever casing existed first), and the import then fails on the Linux CI runner. A section's client leaf is a second file in the section's folder, imported relatively. Top-level components never import from a page folder.
 - **Styling.** CSS Modules only — no inline `style={{}}`, no styled-jsx, no Tailwind. `src/app/globals.css` holds only design tokens, the reset, and the `.wrap` / `.section` / `.reveal` utilities. Everything else lives in the owning component's module. A section tightens `.section`'s padding by setting `--section-pad` / `--section-pad-phone` in its own module class (the home page runs at 78/54px), the same way `SectionHead` takes `--head-gap`: never a competing `padding` rule, which stylesheet order would settle. `--section-pad-top` / `--section-pad-top-phone` set the top alone (home section 01 sits right under the hero). Two exceptions, both global because the markup is generated from markdown at build and can't carry hashed module classes: `src/styles/prose.css` (`.prose`, plus the `.prose--peek` compact variant) and `src/styles/diagram.css` (`dg-*`).
 - **Content.** All copy, links, and identity data live in `src/content/site.ts`. Components render content; they don't contain it. Content strings marked rich text take `**bold**`, `*em*` and `[label](href)` (`src/lib/richText.tsx`); a link inside a sentence is written that way, never assembled in a component.
 - **Links from content.** Render an href that comes from content with `ContentLink` (`src/components/ContentLink`), which goes by `hrefKind`: a page or section of this site through `HashLink`, an external URL in a new tab, a mailto as a plain anchor, and a file in `public/` (a PDF, the CV) as a plain anchor in a new tab, which the router must never take. `PillLink` is its ink-pill form; `richText` and `SectionHead`'s aside link use it too. Don't write another internal-or-external switch.
 - **Server-first.** Components are React Server Components by default. Add `"use client"` only at interactive leaves (e.g. scroll reveal), never on whole sections.
-- **SEO surfaces.** When adding a route, update `src/app/sitemap.ts` and the Pages list in `src/app/llms.txt/route.ts`, and give the page its own `metadata` export with a canonical. Keep JSON-LD in `src/lib/schema.ts` in sync with content changes.
-- **Social cards.** A page that exports its own `openGraph` replaces the layout's wholesale, so it must list `images: [siteOgImage]` (`src/lib/urls.ts`) or it ships no image. The home page is the one exception: it lists its own card, `homeOgImage` (`/images/home-card.png`, a finished PNG with no SVG source), in both `openGraph.images` and `twitter.images`; every other page keeps the site card. The card type is `summary_large_image` everywhere (layout; articles set it too): X builds no card at all for `summary` pages — verified in its composer on 2026-10-16, where the home page and /blog showed no preview while the articles did. Don't "simplify" the type back, and keep twitter images as plain URL strings (matching the article pages, which are known to render).
+- **SEO surfaces.** Every indexable page exports `metadata = pageMetadata({ path, title, description, image })` (`src/lib/metadata.ts`). It writes the title, the canonical and both share cards in one piece: Next replaces the Open Graph and X blocks wholesale and the layout sets neither, so a page that skips it ships no card. When adding a route, also add it to `src/app/sitemap.ts` and link it from `src/app/llms.txt/route.ts`. Keep JSON-LD in `src/lib/schema.ts` in sync with content changes. `npm run build` ends with `scripts/check-metadata.mts`, which reads the exported pages and fails the build when an indexable page lacks its tags or its card, or is missing from the sitemap or from `/llms.txt`. `/llms.txt` follows the llmstxt.org format: plain-text H2 headings, and under them only `- [name](url): notes` entries. Parsers of the format drop a row without a link and anything after a link that is not introduced by a colon, so rows without a link go above the first H2.
+- **Social cards.** The cards of the pages that are not articles are `cards` in `src/content/social.ts` (home, work, writing, customer-operations, and `site` for a page without one of its own), each a path and its alt text. They are drawn in `scripts/social-art.mjs` and rendered to `public/images/social/` with `npm run build && node scripts/render-cover-png.mts --social` (the build comes first: the renderer embeds the site's built fonts). Preview services cache by image URL, so a card that changes gets a new file name (`-v3`). An article's card is its cover PNG. The card type is `summary_large_image` everywhere: X builds no card at all for `summary` pages — verified in its composer on 2026-10-16, where the home page and /blog showed no preview while the articles did. Don't "simplify" the type back, and keep twitter images as plain URL strings (`pageMetadata` adds the image description through `other`).
 - **Copy voice.** Outward-facing copy is written by Dragos's rules: short declarative sentences, no em-dash asides, no "not X but Y" constructions, no overexplaining. Never invent or rewrite copy on your own — take it verbatim from `src/content/` or from the prototypes in `../claude_websie/`. Real testimonial quotes are verbatim, always.
 
 # Recipes
@@ -39,8 +39,8 @@ stays at `opacity: 0`: present in the DOM, correct styles, invisible.
 
 This bites when two branches of a conditional render `Reveal` at the same
 position with different classNames (React reconciles by type + position, so
-it updates rather than remounts). Give each branch a distinct `key` (see
-`BookingFlow`'s resting/confirmed fragments) so React mounts a fresh subtree.
+it updates rather than remounts). Give each branch a distinct `key` (a keyed
+`Fragment` around each branch does it) so React mounts a fresh subtree.
 Symptom to recognize: one Reveal lacks `in` while its siblings — whose
 className props didn't change — still have it.
 
@@ -88,7 +88,7 @@ load a page with a hash directly; clicking around from a clean landing never
 shows it. Remove the guard when Next stops doing this.
 
 The header's call to action passes `preferOnPage`: its href is `/#contact`,
-and on a page that has its own `#contact` section (/work, /review,
+and on a page that has its own `#contact` section (/work,
 /customer-operations-review) the click scrolls to that one instead of
 leaving for the home page. Use it only for a link that means "the section of
 this name, wherever the visitor is".
@@ -111,13 +111,17 @@ this name, wherever the visitor is".
 ## Adding a page
 
 1. Content: a new typed file in `src/content/`.
-2. Route: `src/app/<route>/page.tsx` exporting `metadata` with `title`,
-   `description`, and `alternates.canonical`. For per-slug pages use
-   `generateStaticParams` (static export requires it).
+2. Route: `src/app/<route>/page.tsx` exporting
+   `metadata = pageMetadata({ path, title, description, image })`
+   (`src/lib/metadata.ts`). `image` is one of `cards` in
+   `src/content/social.ts`: `cards.site` until the page has a card of its
+   own. For per-slug pages use `generateStaticParams` (static export
+   requires it).
 3. The page renders `<main id="main">` (skip-link target). Header/Footer come
    from the root layout — never re-add them.
-4. Register the route in `src/app/sitemap.ts` and in the Pages list of
-   `src/app/llms.txt/route.ts`.
+4. Register the route in `src/app/sitemap.ts` and link it from
+   `src/app/llms.txt/route.ts`. The build's metadata check fails until both
+   are done.
 5. Structured data: add the matching schema.org object (e.g. `Article`,
    `BreadcrumbList`) in `src/lib/schema.ts`, rendered with `<JsonLd>` from
    that page.
@@ -127,12 +131,13 @@ this name, wherever the visitor is".
 ## Publishing an article
 
 Articles are markdown files in `src/content/posts/<slug>.md` with frontmatter
-(`title`, `date`, `tags`, `excerpt`, `cover`, `coverAlt`, optional
-`syndication`).
+(`title`, `date`, `tags`, `excerpt`, `cover`, `coverAlt`; optional
+`metaTitle`, `cardTitle`, `metaDescription`, `syndication`).
 Everything downstream is automatic — the pages, the landing Writing cards,
 `sitemap.ts`, `llms.txt`, `/feed.xml`, and the raw-markdown twin at
-`/blog/<slug>.md` (copied to `public/blog/` by `scripts/export-post-markdown.mjs`
-via the predev/prebuild hooks). Read time is computed from word count.
+`/blog/<slug>.md` (copied to `public/blog/` by `scripts/export-post-markdown.mts`
+via the predev/prebuild hooks; the copy gains `author` and `canonical` and
+drops the three head-only fields of step 8). Read time is computed from word count.
 
 To publish:
 1. Drop the `.md` in `src/content/posts/`. Body is pure markdown, no h1 —
@@ -172,6 +177,15 @@ To publish:
    in a moderation queue, or behind a login, serves crawlers no canonical);
    Medium publications move the story to their own domain on acceptance, so
    list the publication URL. The old single `devto` field fails the build.
+8. Search and share copy (optional). The page and the feed always show
+   `title` and `excerpt`. Three fields feed the page's head only:
+   `metaTitle` is the search title (what the article answers in plain
+   words, as the slug does), `metaDescription` the summary for search
+   results and share cards (about 150 characters), `cardTitle` the title on
+   the share card. Without a `cardTitle` the card shows `title` when it is
+   70 characters or shorter and `metaTitle` otherwise
+   (`src/lib/cardTitle.ts`): a headline that fits the card is never swapped
+   for the search title. The JSON-LD `headline` stays `title`.
 
 ## The home page
 
@@ -181,11 +195,8 @@ as the spec; its copy is now `src/content/site.ts`). Sections, in order:
 `Hero`, `Engagements` (01, `src/components/pages/home/`), `Work` (02),
 `Testimonials` (03), `Writing` (04), `Review` (05: one intro line, the
 engagement panel on one rail and "Review in context"), then the shared
-`BookingBand` with `collaborationBand`. The `<title>` and the meta
-description are drafts composed for production (`site.title`,
-`site.description`; the reference carried a design-reference title); the
-description is the hero's lede in one piece, which `test/home.test.mjs`
-pins.
+`BookingBand` with `collaborationBand`. `site.title` and `site.description` are the search title and summary,
+written apart from the hero's copy (no test ties the two together).
 
 - **The hero fills the first screen** and leaves the head of section 01 in
   view. Its height and top padding are worked out from the viewport and a
@@ -202,6 +213,15 @@ pins.
   `aria-expanded`; the stylesheet shows or hides what it controls from that
   attribute (the note through `:has()`, the rail's rows only from 860px
   down, where the rail folds behind its toggle).
+- **The location line** (`hero.location`, "Based in …") is a paragraph of its
+  own under the lede, in the lede's type. The note sits between the two in
+  the document and opens there; one gap (`--para-gap`, 14px) separates the
+  lede, the note and the line. The line and its gap are part of the hero's
+  content height, which `--hero-core` counts: when this copy, the lede or
+  the gap changes, measure the content again at each breakpoint (the head of
+  `Hero.module.css` says why the figure must not fall short). The hero's
+  smallest top padding came down from 62px to 48px to pay for the gap, so
+  the head of section 01 still shows on an 800px-tall window.
 - One column from **860px** down, not the site's usual 800: with this title
   the two-column hero runs to five lines at iPad portrait widths. The
   header's links move into its menu at the same width. The hero has no CV
@@ -236,17 +256,16 @@ pins.
   Customer relations leads to `/customer-operations-review`; Finance leads
   to the booking section until its page exists (`TODO(finance)` in
   `site.ts`: flip the href, nothing else).
-- The page's JSON-LD adds a `Service` node (`/#service`) described by
-  `review.intro`; `/llms.txt` derives its lines from `hero`, `engagements`
-  and `review`.
-- The home page's social card (`homeOgImage`) still shows the review
-  positioning of 2026-11; it has no source file here and needs a new PNG.
+- The page's JSON-LD is a `ProfilePage` (`homePageSchema`) whose `mentions`
+  are the three engagement formats; the review format points at the
+  `Service` node of the customer-operations page. `/llms.txt` takes its
+  lines from `hero`, `collaborationBand`, the case studies, the sections of
+  the customer-operations page and `kept` (all in `src/content/`).
 
 ## The CV
 
 `public/dragos-bilaniuc-cv.pdf`, exposed as `site.cv` and linked from the
-header (the last link before the button; in the menu from 860px down) and
-from the /review reviewer card.
+header (the last link before the button; in the menu from 860px down).
 `hrefKind` calls it a `file`, so `ContentLink` opens it in a new tab with no
 `download` attribute: the browser's own viewer shows it and offers the
 download, under the file's name.
@@ -289,11 +308,14 @@ authoritative for copy, CSS values and interactions). Content:
 `types.ts`; sections in `src/components/pages/customer-operations/<Name>/`;
 the route composes them with the shared `BookingBand` and three JSON-LD
 objects (breadcrumb, `Service`, `FAQPage`) built from the same content.
-The page's `<title>` is a draft composed for production (the reference
-carried a design-reference title); the lede is the meta description.
+`hero.pageTitle` and `hero.metaDescription` are the search title and
+summary, written apart from the visible lede. This is the review's own page:
+/review was retired on 2026-12-20 and redirects here (see "The retired
+review offer page").
 
 - **Anchors** come from `anchors` and `customerOperationsPath` in the
-  content file, rendered with `HashLink`/`PillLink`, as on /review.
+  content file, rendered with `HashLink`/`PillLink`, so a link and its
+  target can't drift.
 - **Everything is in the HTML**: the collapsed steps (native `<details>`
   sharing one `name`, so one opens at a time), all five deliverable panels,
   the three gate files of the checks editor and the closed answers. Toggled
@@ -314,168 +336,94 @@ carried a design-reference title); the lede is the meta description.
   +/− accordion under 600px, where the selection may also be empty. A
   cross-reference opens its deliverable (and gate file) and hands focus to
   that deliverable's button, since the button it was pressed in just hid.
-- **Shared pieces** that came with the page: `QuestionList` (promoted from
-  /review; `visibleCount`/`moreLabel` optional) and `BookingBand`
-  (promoted from the home page; see "Contact booking").
+- **Shared pieces** that came with the page: `QuestionList`
+  (`visibleCount`/`moreLabel` optional) and `BookingBand` (promoted from
+  the home page; see "Contact booking").
 - The quoted testimonial is a verbatim cut of the first one in `site.ts`;
   `test/customer-operations.test.mjs` checks that and the page's links.
 
 
 ## Contact booking (Cal.com)
 
-The contact section (design: 3a in `../claude_websie/directions/brief.html`)
-is a server shell (`Contact`) slotting the heading into one client leaf
-(`BookingFlow`): format picker + optional note on the left, a paper card with
-the Cal.com inline embed (`@calcom/embed-react`) on the right. It renders on
-/review.
-
-The home page, /work and /customer-operations-review use `BookingBand`
-(`src/components/BookingBand`: server shell + `CalendarGate` client leaf),
-with no situation picker: the "Show available times" button is the
-visitor's request that loads Cal — the same click-to-load boundary as
-below, and /privacy describes both. The home page and /work share one
+Every booking section is a `BookingBand` (`src/components/BookingBand`: a
+server shell + the `CalendarGate` client leaf): the invitation on the left,
+a paper card on the right whose one button, "Show available times", loads
+the Cal.com inline embed (`@calcom/embed-react`). It closes the home page,
+/work and /customer-operations-review. The home page and /work share one
 invitation (`collaborationBand` in `site.ts`); the customer-operations page
-has its own over the same card strings (`bandCard`). Each page passes its
-own Cal namespace (`home`, `work`, `customer-operations-review`;
-`BookingFlow` keeps `booking`, so none hears another's events; the `cal("on", …)` listeners are never
-removed, so a shared namespace would double-fire across a client-side
-navigation) and the band uses the shared theme in `src/lib/calTheme.ts`.
-Once the booker is up, Cal's own event details show (with the timezone
-selector) and the site-authored card header leaves the card; a landed
-booking shows Cal's own confirmation screen, not the 5a scheduled card.
-Plausible events: `Booking Calendar Opened` (no props; needs a goal in the
-dashboard) and `Booking Confirmed` with `format: "none"`.
+has its own over the same card strings (`bandCard`).
 
-The Cal side is configuration the code depends on — breaking it fails
-silently:
-- Event: `dragosbln/30min` (30 min, Google Meet via the connected Google
-  Calendar).
-- Booking field on that event: select `format`, **optional + hidden**, with
-  option values exactly `live-misbehaving` / `live-unmeasured` / `pre-launch` /
-  `other` (mapped in `site.ts` `booking.formats[].value`; the picker asks for
-  the visitor's situation with their AI feature, not an engagement format). A required hidden field
-  would deadlock the booking; the visitor answers on-site instead. The
-  "What are you weighing?" question is a **visible** field inside Cal's own
-  booking form, not asked on-site.
+The Cal side is configuration the code depends on:
+- Event: `dragosbln/30min` (`calEvent` in `site.ts`; 30 min, Google Meet via
+  the connected Google Calendar). The "What are you weighing?" question is a
+  **visible** field inside Cal's own booking form, not asked on-site.
+- The event still has an optional, hidden select `format` from the retired
+  situation picker. Nothing on the site fills it now. It must stay optional
+  (a required hidden field would deadlock the booking) or be removed on
+  Cal's side.
 
-Interaction model (decided by Dragos, don't regress):
+Rules (decided by Dragos, don't regress):
 - **Click-to-load, and it is a privacy boundary — do not "optimize" it by
-  preloading.** Nothing is requested from Cal until the visitor picks a
-  format: no `embed.js`, no iframe, so scrolling past the section contacts
-  no third party and stores nothing on the device. The pick is the visitor's
-  explicit request for the booking service, which is what keeps this
-  defensible under ePrivacy without a consent banner (the site's only
-  analytics is Plausible — cookieless, nothing stored on the device, see
-  "Analytics" below — and the site sets no first-party cookies; keep both
-  true, or this calculus changes). The veil names Cal.com so the choice is
-  informed.
-- The booker renders veiled (blurred overlay + `inert`) until a format is
-  picked; the veil pill asks for one. Picking the first format boots Cal and
-  mounts the iframe with the prefill.
-- The boot is latched to run **once** (`booted` ref): `cal("on", …)` adds
-  window listeners that are never removed, so re-running on a later pick
-  would double-register the booking handlers and fire them twice per event.
-  Unpicking unmounts the iframe but leaves the boot latched, so re-picking
-  is instant.
-- Switching (or deselecting) the format after the visitor has clicked into
-  the booker opens a native `<dialog>` confirming the restart — the remount
-  throws away anything entered in Cal's form. A click inside the
-  cross-origin iframe is detected as the parent window's `blur` with
-  `document.activeElement` inside the embed wrapper.
+  preloading.** Nothing is requested from Cal until the visitor presses the
+  button: no `embed.js`, no iframe, no preconnect, so scrolling past the
+  section contacts no third party and stores nothing on the device. The
+  press is the visitor's explicit request for the booking service, which is
+  what keeps this defensible under ePrivacy without a consent banner (the
+  site's only analytics is Plausible — cookieless, nothing stored on the
+  device, see "Analytics" below — and the site sets no first-party cookies;
+  keep both true, or this calculus changes). The note under the button
+  names Cal.com so the choice is informed, and /privacy describes it.
+- Each page passes its own Cal namespace (`home`, `work`,
+  `customer-operations-review`): the `cal("on", …)` listeners are never
+  removed, so a shared namespace would double-fire across a client-side
+  navigation. For the same reason the boot is latched to run **once**
+  (`booted` ref).
 - No "book directly on Cal.com" link-out; the email link is the fallback
-  path.
-- Reschedule/Cancel reset the whole flow back to its resting state (veiled
-  picker, fresh embed, cleared storage) on click. Those flows happen in Cal's
-  own tab and fire no embed events here, so a cancelled booking would
-  otherwise leave a permanently false acknowledgement behind. Resetting
-  unmounts the link mid-click, which is safe: per HTML, a disconnected `<a>`
-  still navigates (the connectedness check in "cannot navigate" excludes
-  `a` elements) — verified in-browser, don't "fix" it with a setTimeout.
-- After a booking lands (design 5a): the left column swaps to the
-  acknowledgement (`booking.confirmed` in `site.ts`, heading slotted from
-  `Contact` like the resting one) and the card swaps to a **site-rendered
-  scheduled card** — the iframe unmounts entirely. Cal's own success screen
-  brings gutters, an inner scroll and a signup banner that cannot be styled
-  from outside, so we render the details ourselves and keep Cal
-  authoritative through links: `cal.com/reschedule/<uid>` and
-  `cal.com/booking/<uid>?cancel=true` (both also live in the invite email).
-- Confirmed-state data merges from both events, either order:
-  `bookingSuccessfulV2` (documented) carries uid + start/end; the deprecated
-  v1 `bookingSuccessful` carries the booking object. Real payloads are
-  messier than the types: response values can be strings, `{value,label}`
-  (selects) or `{firstName,lastName}` (name); notes may live in
-  `responses.notes` OR `booking.description`; the attendee in
-  `responses.name` OR `attendees[0].name`; times on the booking object OR
-  derived from the event root's `date`+`duration`. `asString`/
-  `extractBooking` in BookingFlow normalize all of these — extend them,
-  don't bypass them. The Focus echo falls back through Cal's record →
-  picker ref → `sessionStorage["dbln:booking-format"]` (written on every
-  pick, so it survives client-side navigation between pages). Both handlers
-  `console.debug("[dbln booking]", …)` the raw payload on purpose — a real
-  booking is diagnosable from the visitor console when Cal's shape drifts
-  again. Rows render only when their data arrived. State is per-session;
-  reload resets. To test without a real booking, dispatch the namespaced
-  CustomEvent (`CAL:booking:bookingSuccessfulV2` / `…:bookingSuccessful`)
-  on `window` — that is exactly how embed-core delivers them. Pick a format
-  first, or the handlers aren't registered yet and the events go nowhere.
+  path, and the card offers it when the booker is slow or fails to load.
+- Once the booker is up, Cal's own event details show (with the timezone
+  selector) and the site-authored card header leaves the card; a landed
+  booking shows Cal's own confirmation screen.
 
 Embed facts learned from the package source (do not "simplify" these away):
-- The embed reads `config` once at iframe creation and ignores prop changes,
-  so a format change remounts `<Cal>` via `key`.
-- `cal("ui", …)` (cssVarsPerTheme, hideEventTypeDetails) is a one-shot
-  postMessage, lost on remount — `BookingFlow` re-applies it on every
+- `cal("ui", …)` (cssVarsPerTheme, layout) is a one-shot postMessage, lost
+  when the iframe reloads — `CalendarGate` re-applies it on every
   `linkReady` event.
-- Theming is **colors only** (`cssVarsPerTheme`); the booker's fonts are
-  Cal's and will not match the site. The card header (event title, meta,
-  format chip) is site-authored because `hideEventTypeDetails` removes
-  Cal's own.
-- A skeleton holds the card's min-height while the picked booker loads, so
-  the card never collapses or shifts. (The old IntersectionObserver lazy
-  mount was removed when click-to-load landed: a pick already implies the
-  section is on screen, so the observer was dead weight.)
+- The embed reads `config` once at iframe creation and ignores prop changes;
+  a value that must change means remounting `<Cal>` under a new `key`.
+- Theming is **colors only** (`cssVarsPerTheme`, shared in
+  `src/lib/calTheme.ts`); the booker's fonts are Cal's and will not match
+  the site.
+- embed-core delivers its events as window CustomEvents named
+  `CAL:<namespace>:<action>` (`CAL:home:bookingSuccessfulV2`). Dispatch one
+  by hand to test a handler without a real booking; press the button first,
+  or the handlers aren't registered yet and the event goes nowhere.
 
-## The review offer page (/review)
+Plausible events: `Booking Calendar Opened` (no props) and `Booking
+Confirmed` with `format: "none"` (the prop dates from the situation picker
+and keeps old and new events comparable).
 
-Design: `../claude_websie/review-page-handover` (one `.dc.html` per section,
-authoritative for markup, CSS values and copy; `README.md` there explains
-the format). Content: `src/content/review.ts`, typed by the "review offer
-page" section of `types.ts`; sections in `src/components/pages/review/<Name>/`;
-the route composes them with the existing `Contact` and three JSON-LD
-objects (breadcrumb, `Service`, `FAQPage`) built from the same content.
+Until 2026-12-20 the /review page had a second booking section (`Contact` +
+`BookingFlow`: a situation picker that prefilled the hidden `format` field,
+a veiled booker, a site-rendered confirmation card). It left with that page
+(next section).
 
-- **Anchors.** Section ids and every in-page href come from `anchors` and
-  `reviewPath` in `review.ts` (`` `${reviewPath}#${anchors.contact}` ``),
-  rendered with `HashLink`/`PillLink`, so a link and its target can't drift.
-- **Everything is in the HTML.** Collapsed rows, the rail's inactive
-  reading, the four unselected sample documents, the late questions: all
-  rendered and toggled with the `hidden` attribute (`aria-expanded` /
-  `aria-controls` on the control). The page is a crawler surface; never
-  "optimise" that into conditional rendering.
-- **Situation cards prefill the booking** through `BookingLink` →
-  `src/lib/bookingPrefill.ts` → `BookingFlow`, never through the URL. The
-  value is a visitor's click on this site, which is what lets `BookingFlow`
-  treat it as the pick that loads Cal.com (the click-to-load boundary
-  above). A request outlives a client-side navigation for 10 s so a card on
-  another page can reach a freshly mounted booking section; a page that
-  renders its own booking section takes every request, so its cards must
-  target that section. Don't add a `?situation=` reader: a shared URL would
-  load Cal without a click.
-- **Sample documents** render through `DocumentPage` from the `DocBlock`
-  vocabulary in `types.ts` (kicker, meta, p, quote, answer, table, ol, ul,
-  kv, finding, code). Extend the vocabulary rather than adding markup to a
-  section; the renderer is meant to outlive this page.
-- **Shared primitives** that came with the page: `ChevronIcon`, `PillLink`
-  (the ink pill for any href kind; it composes `ContentLink`), `BookingLink`,
-  `DocumentPage`; `SectionHead` gained `asideTail` (an inline link inside
-  the aside sentence), `asideOnPhone` and `className`; `HashLink` composes a
-  caller's `onClick`. Reuse them before writing a new one.
-- **Testimonials** reuse `testimonials.items` from `site.ts`; a
-  `shortQuote` is a verbatim cut of `quote` for compact placements, never a
-  paraphrase.
-- **Open item marked in content:** `TODO(first-read)` (the guide sub-page
-  `/review/first-read` is designed separately). The link is off until the
-  page exists; flip the content, nothing else. The reviewer card's CV link
-  is on (`site.cv`, see "The CV").
+## The retired review offer page (/review)
+
+Retired on 2026-12-20 (Dragos's call: outdated).
+`/customer-operations-review` is the review's page now, and `firebase.json`
+redirects `/review`, `/review/` and `/review.html` to it with a 301.
+`scripts/check-metadata.mts` fails the build if that redirect goes or
+`/llms.txt` links the old URL. The app has no route for it, so `next dev`
+answers /review with the 404 page; check the redirect through the hosting
+emulator.
+
+Its sections, `src/content/review.ts`, the `Contact` + `BookingFlow` booking
+section, `BookingLink`, `DocumentPage` and their helpers were removed with
+it and are in git history (last present in commit `1db9d66`). Shared pieces
+that arrived with that page and are still used: `ChevronIcon`, `PillLink`,
+`QuestionList`. Three options only that page used are still in place:
+`SectionHead`'s `asideTail`, `HashLink`'s composed `onClick` and
+`Testimonial.shortQuote`.
 
 ## Analytics (Plausible)
 
@@ -497,10 +445,10 @@ a consent banner first.
   (`*.web.app`) never boot it: preview traffic can't pollute the stats, and
   previews contact no third party.
 - Pageviews (SPA navigations included), scroll depth, engagement time and
-  outbound link clicks are automatic. Custom events: `Booking Format
-  Picked` and `Booking Confirmed` (both carry a `format` prop) in
-  `BookingFlow`; the confirmed one is latched per booking because Cal fires
-  both the v1 and v2 success events for a single booking.
+  outbound link clicks are automatic. Custom events: `Booking Calendar
+  Opened` and `Booking Confirmed` (`format: "none"`) in `CalendarGate`, and
+  `Like` in `EngageBar`. `Booking Format Picked` went with the /review
+  picker; its goal in the dashboard can be archived.
 - Dashboard side: each custom event (plus `Outbound Link: Click`) needs a
   goal created once in Plausible under Site settings → Goals, or it won't
   surface there.
@@ -752,10 +700,9 @@ route /api correctly. Whenever the backend changes, run it again (CI won't).
 `src/content/privacy.ts` → `PrivacyNotice` component → `/privacy`, linked
 small under the copyright in the footer. The copy is **a description of what
 the code does**, not boilerplate: it states that the site sets no cookies,
-that the only device storage is the booking picker's `sessionStorage` key,
-that Plausible is cookieless and EU-hosted, and that Cal.com is contacted
-only after a format pick (/review) or the "Show available times" button
-(home page, /work, /customer-operations-review). Change any of those behaviours and this copy is
+what the browser keeps for likes and comments, that Plausible is cookieless
+and EU-hosted, and that Cal.com is contacted only after the "Show available
+times" button (home page, /work, /customer-operations-review). Change any of those behaviours and this copy is
 wrong — which is a compliance problem, not a stale-doc problem. Identity
 values interpolate from `site.ts`; bump `privacy.updated` (drives both the
 rendered date and the sitemap's `lastModified`) when the substance changes.
