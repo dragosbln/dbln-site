@@ -16,7 +16,7 @@ test("http(s) URLs are external", () => {
 });
 
 test("pages and sections of this site are internal", () => {
-  assert.equal(hrefKind("/review#contact"), "internal");
+  assert.equal(hrefKind("/work#contact"), "internal");
   assert.equal(hrefKind("/#contact"), "internal");
   assert.equal(hrefKind("#questions"), "internal");
   assert.equal(hrefKind("/work"), "internal");

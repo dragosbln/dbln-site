@@ -1,8 +1,6 @@
 import type {
   BookingBandContent,
   CodePeekContent,
-  Contact,
-  ContactBooking,
   DiscussionContent,
   EngagementsSection,
   Hero,
@@ -323,16 +321,9 @@ export const writing: WritingSection = {
   featuredCount: 3,
 };
 
-/** The booking band on /review (`Contact` + `BookingFlow`). */
-export const contact: Contact = {
-  label: "Book a call",
-  title: "Ready to find out where your AI product *breaks?*",
-  body: "Pick your situation, pick a time. The intro call is 30 minutes.",
-};
-
 /**
  * The booking card's own strings, the same in every `BookingBand`: one
- * button loads the Cal.com calendar for the event `booking.event` below.
+ * button loads the Cal.com calendar for the event `calEvent` below.
  * Each band names the conversation itself (`card.title`).
  */
 export const bandCard: Omit<BookingBandContent["card"], "title"> = {
@@ -430,82 +421,11 @@ export const codePeek: CodePeekContent = {
 };
 
 /**
- * The Cal.com booking flow (direction 3a in claude_websie/directions/brief.html),
- * shared by every page that renders Contact. `value` strings are the option
- * values of the hidden `format` booking field on the Cal event type; they must
- * match Cal's configuration exactly or the prefill silently no-ops. The
- * "What are you weighing?" question lives inside Cal's own booking form.
+ * The Cal.com event every `BookingBand` opens, as the link path of the event
+ * type. The event's own setup lives on Cal's side (AGENTS.md, "Contact
+ * booking").
  */
-export const booking: ContactBooking = {
-  formatStep: "01 · Where are you with your AI feature?",
-  timeStep: "02 · Pick a time",
-  formats: [
-    {
-      num: "01",
-      title: "Live, and misbehaving",
-      desc: "Users or support are flagging it.",
-      value: "live-misbehaving",
-      chip: "Misbehaving",
-    },
-    {
-      num: "02",
-      title: "Live, but unmeasured",
-      desc: "Nobody can say how often it fails.",
-      value: "live-unmeasured",
-      chip: "Unmeasured",
-    },
-    {
-      num: "03",
-      title: "Not shipped yet",
-      desc: "You want it reviewed before launch.",
-      value: "pre-launch",
-      chip: "Pre-launch",
-    },
-    {
-      num: "04",
-      title: "Something else",
-      desc: "Architecture, CTO work, or not sure.",
-      value: "other",
-      chip: "Other",
-    },
-  ],
-  emailHint: "Prefer email? That works too.",
-  veil: "Pick your situation to open the calendar",
-  veilNote: "The calendar loads from Cal.com.",
-  restart: {
-    title: "Switch your situation?",
-    body: "Switching restarts the booking. Anything you entered is lost.",
-    confirm: "Switch",
-    cancel: "Keep booking",
-  },
-  confirmed: {
-    label: "You're on the calendar",
-    title: "Talk soon. The *invite is in your inbox.*",
-    body: "The details are on the right and in your calendar invitation. Bring what you're seeing: the complaints, the odd outputs, the thing you can't measure. If something shifts, the invite has the links to move or cancel it.",
-    focusLabel: "Focus",
-    weighingLabel: "Weighing",
-    emailHint: "Something to send ahead? Email works.",
-    timeStep: "02 · Scheduled",
-    card: {
-      title: "This meeting is scheduled",
-      body: "A calendar invitation with all the details went to your email.",
-      whatLabel: "What",
-      whenLabel: "When",
-      whoLabel: "Who",
-      whereLabel: "Where",
-      what: "Intro call · 30 min",
-      where: "Google Meet",
-      reschedule: "Reschedule",
-      cancel: "Cancel",
-    },
-  },
-  event: {
-    title: "Intro call",
-    meta: "30 min · Google Meet",
-    calLink: "dragosbln/30min",
-    chipPrefix: "Situation: ",
-  },
-};
+export const calEvent = "dragosbln/30min";
 
 /** /404 page copy (src/app/not-found.tsx). */
 export const notFound: NotFound = {

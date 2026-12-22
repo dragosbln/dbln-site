@@ -61,8 +61,8 @@ type HashLinkProps = {
  *
  * `preferOnPage` widens "the page the href targets" to any page that has a
  * section with that id: `/#contact` in the header reaches the booking
- * section of /work or /review while the visitor is there, and the home
- * page's from everywhere else.
+ * section of /work or /customer-operations-review while the visitor is
+ * there, and the home page's from everywhere else.
  *
  * A caller's `onClick` runs first; if it calls `preventDefault()`, the click
  * is the caller's and HashLink does nothing more (no scroll here, and `Link`

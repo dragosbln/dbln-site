@@ -1,5 +1,5 @@
 import Reveal from "@/components/Reveal";
-import { booking, site } from "@/content/site";
+import { calEvent, site } from "@/content/site";
 import type { BookingBandContent } from "@/content/types";
 import { richText } from "@/lib/richText";
 import CalendarGate from "./CalendarGate";
@@ -12,7 +12,6 @@ type BookingBandProps = {
    * (`home`, `work`, `customer-operations-review`): `cal("on", …)` adds
    * window listeners that are never removed, so two pages on one namespace
    * would double-register the handlers across a client-side navigation.
-   * `BookingFlow` keeps `booking`.
    */
   namespace: string;
 };
@@ -22,9 +21,8 @@ type BookingBandProps = {
  * the customer-operations review page: the invitation on the left (one or
  * more body paragraphs, an optional small line under them), the paper card
  * with the click-to-load calendar on the right. The card is the client leaf
- * (`CalendarGate`); this shell stays a server component. The event is the
- * same Cal.com event as `BookingFlow`'s (`booking.event`), without the
- * situation picker.
+ * (`CalendarGate`); this shell stays a server component. Every band opens
+ * the same Cal.com event (`calEvent`).
  */
 export default function BookingBand({ content, namespace }: BookingBandProps) {
   return (
@@ -59,7 +57,7 @@ export default function BookingBand({ content, namespace }: BookingBandProps) {
           </div>
           <CalendarGate
             copy={content.card}
-            calLink={booking.event.calLink}
+            calLink={calEvent}
             email={site.email}
             namespace={namespace}
           />

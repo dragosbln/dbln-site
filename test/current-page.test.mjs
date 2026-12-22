@@ -23,7 +23,7 @@ test("a page link is not current elsewhere", () => {
 
 test("sections, files, the home page and other sites are never current", () => {
   assert.equal(currentPage("/#review", "/"), undefined);
-  assert.equal(currentPage("/review#contact", "/review"), undefined);
+  assert.equal(currentPage("/work#contact", "/work"), undefined);
   assert.equal(currentPage("/dragos-bilaniuc-cv.pdf", "/dragos-bilaniuc-cv.pdf"), undefined);
   assert.equal(currentPage("/", "/"), undefined);
   assert.equal(currentPage("https://example.com/work", "/work"), undefined);

@@ -47,7 +47,7 @@ test("hrefs without a section pass through", () => {
 
 test("hashId names the section whatever page the href sits on", () => {
   assert.equal(hashId("/#contact"), "contact");
-  assert.equal(hashId("/review#contact"), "contact");
+  assert.equal(hashId("/work#contact"), "contact");
   assert.equal(hashId("#contact"), "contact");
   assert.equal(hashId("/work"), null);
   assert.equal(hashId("/#"), null);

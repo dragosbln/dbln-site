@@ -5,10 +5,10 @@ import type { PrivacyNotice } from "./types";
  * /privacy page copy. This is a description of the code's actual behaviour,
  * so it is only true as long as that behaviour holds. The claims that carry
  * weight: no cookies, Plausible is cookieless and EU-hosted, and Cal.com is
- * contacted only after the visitor asks for the calendar: a format pick
- * (/review), or the "Show available times" button of the home page, /work
- * and the customer-operations review page (see AGENTS.md, "Contact booking"
- * and "Analytics"). Identity values interpolate from site.ts so they can't
+ * contacted only after the visitor asks for the calendar with the "Show
+ * available times" button of the home page, /work and the
+ * customer-operations review page (see AGENTS.md, "Contact booking" and
+ * "Analytics"). Identity values interpolate from site.ts so they can't
  * drift.
  */
 export const privacy: PrivacyNotice = {
@@ -19,7 +19,7 @@ export const privacy: PrivacyNotice = {
     metaDescription:
       "What dbln.me collects and what it doesn't. Cookieless analytics, no cross-site tracking, and a booking flow that contacts Cal.com only when you choose to.",
   },
-  updated: "2026-12-20",
+  updated: "2026-12-22",
   updatedLabel: "Last updated",
   sections: [
     {
@@ -34,8 +34,7 @@ export const privacy: PrivacyNotice = {
       title: "No cookies",
       body: [
         "This site sets no cookies. Nothing is stored on your device to track you, and there is no consent banner because there is nothing to consent to.",
-        "A few things are held in your browser, each tied to something you did. When you pick a call format in the contact section, that choice stays in session storage so the page can show it back to you after you book. The stored copy never leaves your browser and is gone when you close the tab. The choice itself goes to Cal.com with your booking.",
-        "When you like or comment, your browser keeps a random id, the list of articles you liked, the name you commented under, and the ids of comments you posted so you can delete them. The list keeps the button lit. The name saves you retyping it. The id travels with your likes and comments so one browser counts once. None of it says who you are unless your name does. Clear your browsing data and it is all gone.",
+        "A few things are held in your browser, each tied to something you did. When you like or comment, your browser keeps a random id, the list of articles you liked, the name you commented under, and the ids of comments you posted so you can delete them. The list keeps the button lit. The name saves you retyping it. The id travels with your likes and comments so one browser counts once. None of it says who you are unless your name does. Clear your browsing data and it is all gone.",
         "If you sign in to comment, your browser also remembers your name and account id so it can offer to sign you back in. It never keeps a password or a login token between visits.",
       ],
     },
@@ -71,8 +70,8 @@ export const privacy: PrivacyNotice = {
       num: "06",
       title: "Booking a call",
       body: [
-        "The booking section embeds Cal.com. Nothing is requested from Cal.com until you ask for the calendar: on the home page, the work page and the customer-operations review page by choosing to show available times, on the review page by picking a call format. Scroll past the section and no third party is contacted at all.",
-        "Once the calendar loads, the booking form is theirs. Your name, your email, the format you picked where the section asks for one, and your answer about what you are weighing go to Cal.com so the call can be scheduled, and they reach my calendar. Cal.com's own privacy policy covers their side of it.",
+        "The booking section embeds Cal.com. Nothing is requested from Cal.com until you ask for the calendar by choosing to show available times. Scroll past the section and no third party is contacted at all.",
+        "Once the calendar loads, the booking form is theirs. Your name, your email and your answer about what you are weighing go to Cal.com so the call can be scheduled, and they reach my calendar. Cal.com's own privacy policy covers their side of it.",
         "The legal basis is taking steps at your request before a contract.",
       ],
     },

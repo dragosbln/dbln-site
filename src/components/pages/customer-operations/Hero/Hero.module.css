@@ -1,6 +1,6 @@
 /* Design: H-Desktop / H-Phone in the customer-operations reference. Desktop
-   first, as the /review Landing: 980 (one column), 640 (phone paddings and
-   the stacked doors), 480 (eyebrow, the narrow "goes in" and lens rows). */
+   first: 980 (one column), 640 (phone paddings and the stacked doors), 480
+   (eyebrow, the narrow "goes in" and lens rows). */
 
 .hero {
   padding: 96px 0 64px;
