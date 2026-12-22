@@ -1,9 +1,34 @@
-/* Design: the approved homepage (2026-11-02), .hero / .profile rules.
-   Desktop first: 980 (narrower aside), 800 (one column, the profile as a
-   two-column card under a hairline), 640 (phone sizes, the profile stacked). */
+/* Design: the landing reference (2026-12-17), .hero-* rules. Desktop first:
+   980 (narrower rail), 955 (the lede and the location line each wrap once
+   more, so only --hero-core changes), 860 (one column, the rail folded
+   behind its toggle), 640 (phone sizes).
+
+   The first-screen fill: the hero is as tall as the screen minus the header
+   and minus the peek, the strip where the head of section 01 shows (that
+   section's top padding, its head row and 6px of air; `Engagements` and
+   `SectionHead` hold those values). It stops growing at 760px. On a screen
+   too short for the content the hero is its content plus the minimum
+   paddings, and less of section 01 shows.
+
+   The content is NOT centred by the layout: centring would re-centre it
+   every time the note opens. The top padding is half the room left over,
+   worked out from the screen height and --hero-core, the content's height at
+   rest, so the content keeps its place: the note opens into the room under
+   the actions, and the hero only grows once that room is used up.
+   --hero-core is a nominal figure per layout (on phones it follows the
+   width, since the text rewraps). A figure above the real height only lifts
+   the content a little above centre. One below it pushes the hero past its
+   box on a short screen and the head of section 01 off it, so when the copy
+   changes length, measure again and err on the high side. */
 
 .hero {
-  padding: 86px 0 72px;
+  --hero-peek: calc(30px + 1.6 * clamp(26px, 3.4vw, 38px));
+  --hero-box: min(calc(100svh - var(--header-h) - var(--hero-peek)), 760px);
+  --hero-core: calc(296px + 4.24 * clamp(40px, 4.7vw, 58px));
+  /* Between the lede, the note and the location line. */
+  --para-gap: 14px;
+  min-height: var(--hero-box);
+  padding: max(48px, calc((var(--hero-box) - var(--hero-core)) / 2)) 0 48px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -29,6 +54,7 @@
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.13em;
+  line-height: 1.6;
   text-transform: uppercase;
   color: var(--ink-faint);
 }
@@ -38,10 +64,10 @@
   white-space: nowrap;
 }
 
-/* Text left, profile right; one column below 800px. */
+/* Text left, rail right; one column from 860px down. */
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-columns: minmax(0, 1fr) 346px;
   gap: 70px;
   align-items: start;
 }
@@ -52,24 +78,97 @@
   font-size: clamp(40px, 4.7vw, 58px);
   line-height: 1.06;
   letter-spacing: -0.02em;
-  max-width: 19ch;
+  text-wrap: pretty;
 }
 
-/* The emphasised close ("handle next.") stays on one line. */
 .title em {
   font-style: italic;
   color: var(--teal-deep);
+}
+
+/* A hyphenated compound ("early-stage") never breaks at its hyphen. */
+.compound {
   white-space: nowrap;
+}
+
+.lede,
+.location {
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 52ch;
+  text-wrap: pretty;
 }
 
 .lede {
   margin-top: 26px;
-  font-size: 20px;
-  line-height: 1.55;
-  color: var(--ink-soft);
-  max-width: 50ch;
-  text-wrap: pretty;
 }
+
+/* The line under the lede ("Based in …"): a paragraph of its own in the
+   lede's type. The note opens between the two, at the same distance from
+   each. */
+.location {
+  margin-top: var(--para-gap);
+}
+
+/* ---------- The note: an inline disclosure inside the lede ---------- */
+
+.noteToggle {
+  appearance: none;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  font: inherit;
+  color: var(--teal-deep);
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.noteToggle:hover,
+.noteToggle[aria-expanded="true"] {
+  text-decoration-style: solid;
+}
+
+.note {
+  position: relative;
+  max-width: 57ch;
+  margin-top: var(--para-gap);
+  padding-left: 19px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* In the HTML at all times; shown while the lede's toggle is expanded. */
+.lede:has(.noteToggle[aria-expanded="false"]) + .note {
+  display: none;
+}
+
+.note::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--teal);
+}
+
+.note a {
+  color: var(--teal-deep);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--teal) 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.note a:hover {
+  text-decoration-color: var(--teal);
+}
+
+/* ---------- Actions ---------- */
 
 .actions {
   display: flex;
@@ -96,146 +195,167 @@
   background: var(--teal-deep);
 }
 
-/* ---------- Profile aside ---------- */
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink-soft);
+  transition: color 0.2s;
+}
 
-.profile {
+.ghost:hover {
+  color: var(--teal);
+}
+
+/* ---------- Technical-profile rail ---------- */
+
+.rail {
+  min-width: 0;
+  margin-top: 3px;
   padding-left: 32px;
   border-left: 1px solid var(--line);
-  margin-top: 3px;
 }
 
-.identity {
-  display: flex;
+/* Rendered from 860px down only (see that block). */
+.railToggle {
+  appearance: none;
+  display: none;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.portrait {
-  width: 68px;
-  height: 68px;
-  object-fit: cover;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-}
-
-.name {
-  font-family: var(--serif);
-  font-size: 25px;
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-}
-
-.role {
-  margin-top: 5px;
+  gap: 8px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font: inherit;
   font-size: 14px;
-  line-height: 1.4;
-  color: var(--ink-soft);
+  font-weight: 600;
+  color: var(--teal-deep);
+  cursor: pointer;
 }
 
-.bio {
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--ink-soft);
+.row {
+  padding: 22px 0;
 }
 
-.commitment {
-  margin-top: 18px;
-  font-size: 15px;
-  line-height: 1.6;
+.row:first-child {
+  padding-top: 6px;
 }
 
-.foot {
-  margin-top: 24px;
-  padding-top: 20px;
+.row:last-child {
+  padding-bottom: 6px;
+}
+
+.row + .row {
   border-top: 1px solid var(--line);
-  font-size: 13px;
+}
+
+.row dt {
+  margin-bottom: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--ink-faint);
 }
 
-.links {
-  display: flex;
-  gap: 20px;
-  margin-top: 10px;
+.row dd {
+  font-size: 16px;
+  line-height: 1.5;
   font-weight: 600;
+}
+
+.row dd span {
+  display: block;
+}
+
+.row dd span + span {
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 400;
   color: var(--ink-soft);
-}
-
-.links a {
-  border-bottom: 1px solid var(--line);
-  transition:
-    color 0.2s,
-    border-color 0.2s;
-}
-
-.links a:hover {
-  color: var(--teal-deep);
-  border-color: var(--teal);
 }
 
 @media (max-width: 980px) {
   .grid {
-    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-columns: minmax(0, 1fr) 310px;
     gap: 38px;
   }
 
-  .profile {
+  .rail {
     padding-left: 24px;
   }
 }
 
-/* One column: the profile becomes a two-column card under a hairline,
-   identity left, bio and commitment right, the foot across both. */
-@media (max-width: 800px) {
+/* Beside the narrower rail the lede runs to four lines and the location
+   line to two from here down (three and one above it, as on wider screens). */
+@media (max-width: 955px) {
+  .hero {
+    --hero-core: calc(358px + 4.24 * clamp(40px, 4.7vw, 58px));
+  }
+}
+
+/* One column: the rail drops under a hairline and folds behind its toggle.
+   860px, not the site's usual 800px: with this title the two-column hero
+   runs to five lines between 800 and 860, which is where iPads sit in
+   portrait (810, 820, 834). The header's links move into its menu at the
+   same width. */
+@media (max-width: 860px) {
+  .hero {
+    --hero-core: 522px;
+    padding-bottom: 40px;
+  }
+
   .grid {
-    grid-template-columns: 1fr;
-    gap: 42px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
   }
 
-  .title {
-    max-width: 22ch;
-  }
-
-  .profile {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
-    gap: 0 32px;
-    padding: 28px 0 0;
+  .rail {
+    margin-top: 0;
+    padding: 14px 0 0;
     border-left: 0;
     border-top: 1px solid var(--line);
   }
 
-  .identity {
-    grid-column: 1;
-    grid-row: 1 / 3;
-    margin: 0;
-    align-self: start;
+  .railToggle {
+    display: inline-flex;
   }
 
-  .bio,
-  .commitment {
-    grid-column: 2;
+  .railToggle svg {
+    transition: transform 0.2s;
   }
 
-  .foot {
-    grid-column: 1 / -1;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    margin-top: 24px;
-    padding-top: 16px;
+  .railToggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
   }
 
-  .links {
-    margin: 0;
+  .railToggle[aria-expanded="false"] + .rows {
+    display: none;
+  }
+
+  .rows {
+    margin-top: 8px;
+  }
+
+  .row:first-child {
+    padding-top: 12px;
+  }
+
+  .row:last-child {
+    padding-bottom: 12px;
   }
 }
 
 @media (max-width: 640px) {
   .hero {
-    padding: 54px 0;
+    --hero-peek: calc(24px + 1.6 * 26px);
+    --hero-core: calc(842px - 50vw);
+    padding-top: max(54px, calc((var(--hero-box) - var(--hero-core)) / 2));
+    padding-bottom: 32px;
   }
 
   .eyebrow {
@@ -252,19 +372,23 @@
     margin-top: 4px;
   }
 
+  /* A long title: it scales down with the viewport. */
   .title {
-    font-size: 42px;
+    font-size: clamp(34px, 9vw, 42px);
     line-height: 1.07;
-    max-width: 18ch;
+  }
+
+  .lede,
+  .location {
+    font-size: 18px;
   }
 
   .lede {
     margin-top: 23px;
-    font-size: 18px;
   }
 
   .actions {
-    gap: 22px;
+    gap: 6px 22px;
     margin-top: 28px;
   }
 
@@ -273,44 +397,14 @@
   }
 
   .grid {
-    gap: 38px;
-  }
-
-  .profile {
-    display: block;
-    padding-top: 25px;
-  }
-
-  .identity {
-    margin-bottom: 21px;
-  }
-
-  .portrait {
-    width: 62px;
-    height: 62px;
-  }
-
-  .bio {
-    font-size: 15px;
-  }
-
-  .commitment {
-    margin-top: 12px;
-  }
-
-  .foot {
-    display: block;
-    margin-top: 20px;
-  }
-
-  .links {
-    margin-top: 10px;
+    gap: 34px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .primary,
-  .links a {
+  .ghost,
+  .railToggle svg {
     transition: none;
   }
 }

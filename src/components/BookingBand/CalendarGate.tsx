@@ -92,7 +92,8 @@ export default function CalendarGate({
         });
         cal("on", {
           action: "bookingSuccessfulV2",
-          // No situation picker here, so the format prop names its absence.
+          // The band asks for no format. The prop stays so these events line
+          // up with the ones recorded while the site had a format picker.
           callback: () => track("Booking Confirmed", { format: "none" }),
         });
         setCalReady(true);

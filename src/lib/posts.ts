@@ -45,6 +45,15 @@ function requireString(
   return value;
 }
 
+/** A frontmatter field that may be absent; present, it must be a non-empty string. */
+function optionalString(
+  data: Record<string, unknown>,
+  field: string,
+  filename: string,
+): string | undefined {
+  return data[field] === undefined ? undefined : requireString(data, field, filename);
+}
+
 /**
  * Cross-posts become JSON-LD `sameAs`, a claim that each URL is this same
  * work. Only absolute https copies elsewhere qualify; a URL on this site
@@ -112,6 +121,9 @@ function parseFile(filename: string): { post: Post; body: string } {
       readTime: readTimeOf(content),
       tags,
       excerpt: requireString(data, "excerpt", filename),
+      metaTitle: optionalString(data, "metaTitle", filename),
+      cardTitle: optionalString(data, "cardTitle", filename),
+      metaDescription: optionalString(data, "metaDescription", filename),
       cover: requireString(data, "cover", filename),
       coverAlt: requireString(data, "coverAlt", filename),
       updated: data.updated,

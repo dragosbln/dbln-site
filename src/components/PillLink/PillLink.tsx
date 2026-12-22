@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import ArrowIcon from "@/components/ArrowIcon";
-import HashLink from "@/components/HashLink";
-import { hrefKind } from "@/lib/hrefKind";
+import ContentLink from "@/components/ContentLink";
 import styles from "./PillLink.module.css";
 
 type PillLinkProps = {
@@ -16,8 +15,9 @@ type PillLinkProps = {
 
 /**
  * The ink pill call to action (the hero's primary button), for any href in
- * content: a mailto or an external URL renders a plain anchor (external ones
- * in a new tab), a page or section of this site renders through `HashLink`.
+ * content: `ContentLink` renders it by kind (a mailto or an external URL as
+ * a plain anchor, external ones in a new tab; a page or section of this
+ * site through `HashLink`).
  */
 export default function PillLink({
   href,
@@ -29,36 +29,15 @@ export default function PillLink({
   const classes = [styles.pill, block ? styles.block : "", className ?? ""]
     .filter(Boolean)
     .join(" ");
-  const label = arrow ? (
-    <>
-      {children} <ArrowIcon />
-    </>
-  ) : (
-    children
+  return (
+    <ContentLink className={classes} href={href}>
+      {arrow ? (
+        <>
+          {children} <ArrowIcon />
+        </>
+      ) : (
+        children
+      )}
+    </ContentLink>
   );
-  switch (hrefKind(href)) {
-    case "mailto":
-      return (
-        <a className={classes} href={href}>
-          {label}
-        </a>
-      );
-    case "external":
-      return (
-        <a
-          className={classes}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {label}
-        </a>
-      );
-    case "internal":
-      return (
-        <HashLink className={classes} href={href}>
-          {label}
-        </HashLink>
-      );
-  }
 }

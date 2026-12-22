@@ -3,6 +3,8 @@ title: "Putting the trace before the loop"
 date: "2026-09-10"
 tags: ["ai", "agents", "observability", "architecture"]
 excerpt: "Observability is the bedrock of reliability, so I designed and implemented the full tracing layer for an AI agent before writing a single line of the agent loop. Three benefits, two drawbacks, and the span tree that turned out to be the loop's control flow."
+metaTitle: "Building an AI agent with observability from day one"
+metaDescription: "I built tracing before Kept’s agent loop. Here’s what the trace reveals about model decisions, tool calls and the actions a customer actually sees."
 cover: "/blog/covers/building-an-ai-agent-observability-first.svg"
 coverAlt: "An in-process trace sits at the centre, its rows reading turn, model call and tool. A solid teal arrow points left to evals, labelled machines and source. A dashed arrow crosses a red boundary line to the right, reaching Langfuse, labelled humans and sink. Below, an empty dashed box marked agent loop, annotated as not implemented and deliberately left for phase 2."
 syndication:

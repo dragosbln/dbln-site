@@ -3,7 +3,8 @@
  * of these so pages and components share a single contract.
  *
  * Strings marked "rich text" support the inline-markup subset rendered by
- * src/lib/richText.tsx: **text** -> <strong>, *text* -> <em>.
+ * src/lib/richText.tsx: **text** -> <strong>, *text* -> <em>,
+ * [label](href) -> a link.
  */
 
 export type NavItem = {
@@ -34,29 +35,44 @@ export type PageHero = {
   metaDescription: string;
 };
 
-/** The home hero's profile aside; the portrait is `site.portrait`, the name `site.name`. */
-export type HeroProfile = {
-  /** aria-label of the aside ("About Dragos"). */
+/**
+ * The home hero's inline disclosure: the lede's closing sentence carries a
+ * term ("I also work on [AI Reliability].") that opens a short note under
+ * the lede.
+ */
+export type HeroNote = {
+  /** The sentence around the term. */
+  before: string;
+  term: string;
+  /** Closes that sentence and the paragraph. */
+  after: string;
+  /** Rich text: the note itself. */
+  text: string;
+};
+
+/** A row of the home hero's technical-profile rail: a mono key over two lines. */
+export type HeroProfileRow = {
   label: string;
-  /** Under the name ("Software engineer & architect"). */
-  role: string;
-  bio: string;
-  /** The personal line ("I run every review myself…"). */
-  commitment: string;
-  /** Foot line ("Cluj-Napoca, Romania · Remote"). */
-  location: string;
-  /** Foot links: a section of this site, or a profile (opens in a new tab). */
-  links: NavItem[];
+  /** The bold line ("TypeScript · AWS · GCP"). */
+  primary: string;
+  /** The lighter line under it. */
+  secondary: string;
 };
 
 export type Hero = {
+  /** "·"-separated; each segment wraps as a unit. */
   eyebrow: string;
   /** Rich text. */
   title: string;
+  /** The lede up to the note's sentence, which closes the same paragraph. */
   lede: string;
-  /** The one call to action; leads to the booking section. */
-  cta: NavItem;
-  profile: HeroProfile;
+  note: HeroNote;
+  /** A line of its own under the lede; the note opens between the two. */
+  location: string;
+  /** The ink pill and the ghost link beside it. */
+  actions: { primary: NavItem; secondary: NavItem };
+  /** The rail beside the text; `label` names the aside and its phone toggle. */
+  profile: { label: string; rows: HeroProfileRow[] };
 };
 
 export type WorkItem = {
@@ -67,6 +83,17 @@ export type WorkItem = {
   /** Rich text — stats emphasized with **…**. */
   body: string;
   tags: string[];
+};
+
+/** One of the three ways of working together (home section 01). */
+export type Engagement = {
+  /** Single-letter index ("A"). */
+  id: string;
+  title: string;
+  /** Rich text: a card may close on a link to the section it summarises. */
+  body: string;
+  /** The foot line: who or what the format is for. */
+  when: string;
 };
 
 /** The home review section's engagement panel: three steps on one rail. */
@@ -121,6 +148,15 @@ export type Post = {
   readTime: number;
   tags: string[];
   excerpt: string;
+  /**
+   * Optional copy for search results and share cards. The page and the feed
+   * keep `title` and `excerpt`. `metaTitle` is the search title, `cardTitle`
+   * the share card's (see `articleCardTitle` in src/lib/cardTitle.ts for what
+   * the card shows without one).
+   */
+  metaTitle?: string;
+  cardTitle?: string;
+  metaDescription?: string;
   /** Cover figure, e.g. "/blog/covers/<slug>.svg". */
   cover: string;
   coverAlt: string;
@@ -139,29 +175,23 @@ export type PostWithBody = Post & {
   body: string;
 };
 
-export type CaseOutcome = {
-  /** Short figure, e.g. "150k+" or "OAuth". */
-  stat: string;
-  label: string;
-};
-
 export type CaseStudy = {
   /** Anchor id, jump-nav target and diagram-registry key. */
   id: string;
+  /** Short evidence summary shared by the portfolio schema and llms.txt. */
+  metaDescription: string;
   name: string;
   /** "Sector · qualifier" mono kicker. */
   sector: string;
   period: string;
   role: string;
   engagement: string;
-  tagline: string;
-  /** Rich text. The spine is fixed: situation → decision → approach. */
-  situation: string;
-  /** Rich text. */
-  decision: string;
-  /** Rich text. */
-  approach: string;
-  outcomes: CaseOutcome[];
+  /** Rich text: the role in two to four sentences, its figures in **bold**. */
+  intro: string;
+  /** Rich text, one entry per bullet. */
+  highlights: string[];
+  /** Rich text: the hardest problem of the engagement, the one the diagram shows. */
+  challenge: string;
   proof: Testimonial | null;
   stack: string[];
   /**
@@ -173,7 +203,10 @@ export type CaseStudy = {
 };
 
 export type WorkSection = SectionIntro & { items: WorkItem[]; cta?: NavItem };
+export type EngagementsSection = SectionIntro & { items: Engagement[] };
 export type ReviewSection = SectionIntro & {
+  /** One paragraph under the head: what the review is and who it is for. */
+  intro: string;
   panel: EngagementPanel;
   context: { label: string; items: ReviewContextItem[] };
 };
@@ -185,26 +218,20 @@ export type WritingSection = SectionIntro & {
   featuredCount: number;
 };
 
-export type Contact = {
-  label: string;
-  /** Rich text. */
-  title: string;
-  body: string;
-};
-
 /**
- * A booking band without the situation picker (`BookingBand`): one button
- * loads Cal.com (click-to-load, AGENTS.md "Contact booking"). The home page
- * and the customer-operations review page each have one; the event itself
- * is `booking.event`.
+ * The booking band (`BookingBand`): one button loads Cal.com (click-to-load,
+ * AGENTS.md "Contact booking"). The home page and /work share one; the
+ * customer-operations review page has its own. The event is `calEvent` in
+ * site.ts.
  */
 export type BookingBandContent = {
   label: string;
   /** Rich text. */
   title: string;
-  body: string;
+  /** One paragraph per entry. */
+  body: string[];
   /** The small line under the body ("No preparation or system access needed."). */
-  prep: string;
+  prep?: string;
   /** Above the email link. */
   mailPrompt: string;
   card: {
@@ -227,87 +254,6 @@ export type BookingBandContent = {
     slotLabel: string;
     /** title of the booker iframe once it has loaded. */
     iframeTitle: string;
-  };
-};
-
-/**
- * Option values of the hidden `format` booking field on the Cal.com event
- * type. Must match Cal's stored options exactly or the prefill silently
- * no-ops. Typed as a union so every site surface that prefills the booking
- * (the picker, `BookingLink`) is checked against the same four values.
- */
-export type BookingFormatValue =
-  | "live-misbehaving"
-  | "live-unmeasured"
-  | "pre-launch"
-  | "other";
-
-/** One row in the contact section's format picker (step 01). */
-export type BookingFormat = {
-  /** Two-digit index shown in the row ("01"). */
-  num: string;
-  title: string;
-  desc: string;
-  value: BookingFormatValue;
-  /** Short label for the card-header chip ("Advisory"). */
-  chip: string;
-};
-
-/** The Cal.com booking flow shared by every page that renders Contact. */
-export type ContactBooking = {
-  /** Step labels (mono, uppercase). */
-  formatStep: string;
-  timeStep: string;
-  formats: BookingFormat[];
-  /** Aside next to the email link. */
-  emailHint: string;
-  /** Pill over the blurred booker until a format is picked. */
-  veil: string;
-  /**
-   * Under the pill: names the third party the pick will contact, since that
-   * pick is what loads Cal (click-to-load). Keep it factual.
-   */
-  veilNote: string;
-  /** Confirmation shown when switching format would restart a started booking. */
-  restart: {
-    title: string;
-    body: string;
-    confirm: string;
-    cancel: string;
-  };
-  /** The section after Cal fires bookingSuccessful (design 5a). */
-  confirmed: {
-    label: string;
-    /** Rich text. */
-    title: string;
-    body: string;
-    /** Echo-row labels for the two answers. */
-    focusLabel: string;
-    weighingLabel: string;
-    emailHint: string;
-    timeStep: string;
-    /** The site-rendered scheduled card that replaces the embed. */
-    card: {
-      title: string;
-      body: string;
-      whatLabel: string;
-      whenLabel: string;
-      whoLabel: string;
-      whereLabel: string;
-      what: string;
-      where: string;
-      reschedule: string;
-      cancel: string;
-    };
-  };
-  event: {
-    /** Site-authored card header (Cal's own meta panel is hidden). */
-    title: string;
-    meta: string;
-    /** Cal.com link path ("dragosbln/30min"). */
-    calLink: string;
-    /** Chip prefix ("Format: "). */
-    chipPrefix: string;
   };
 };
 
@@ -416,245 +362,7 @@ export type PrivacyNotice = {
   contact: PrivacySection & { emailHint: string };
 };
 
-/* ---------- The review offer page (/review) ---------- */
-/*
- * Design source: ../claude_websie/review-page-handover (one component file
- * per section). Section ids and in-page hrefs come from `anchors` in
- * src/content/review.ts so links and targets can't drift.
- */
-
-/** A row of the landing panel's "Comes out" list; expands to one sentence and one excerpt. */
-export type GlanceDeliverable = {
-  /** "01" … "05" */
-  num: string;
-  title: string;
-  /** One sentence: what it is and who it is for. */
-  detail: string;
-  /** One line from the worked example, set in mono on a paper-2 chip. */
-  excerpt: string;
-};
-
-export type ReviewLanding = {
-  /** "·"-separated; each segment wraps as a unit (as the home Hero). */
-  eyebrow: string;
-  title: string;
-  lede: string;
-  /** Plain-text page summary for <meta name="description"> and og. */
-  metaDescription: string;
-  /** The three doors: primary pill, ghost text link, plain underline link. */
-  doors: { primary: NavItem; secondary: NavItem; tertiary: NavItem };
-  panel: {
-    title: string;
-    goesIn: { label: string; items: { title: string; body: string }[] };
-    lenses: {
-      label: string;
-      /** `bodyShort` replaces `body` under 480px, where two lenses share one row. */
-      items: { title: string; body: string; bodyShort?: string }[];
-      /** The line under the two lenses ("Each failure tied to a design decision"). */
-      bridge: string;
-    };
-    comesOut: { label: string; items: GlanceDeliverable[] };
-    /** The teal mono line at the foot of the rail ("Two to three weeks"). */
-    timeline: string;
-    /** Shown under the panel only while a deliverable row is open. */
-    excerptNote: string;
-  };
-};
-
-/** One of the three situation cards; each links to the booking step with its situation preselected. */
-export type Situation = {
-  /** Mono kicker ("A complaint"). */
-  kicker: string;
-  title: string;
-  body: string;
-  /** The card's own call to action, rendered with an arrow. */
-  cta: string;
-  /** What the card prefills in the booking picker (see `BookingLink`). */
-  situation: BookingFormatValue;
-};
-
-export type SituationsSection = SectionIntro & {
-  items: Situation[];
-  /** The booking section, as a "/review#contact" href rendered with `BookingLink`. */
-  bookingHref: string;
-  covers: {
-    label: string;
-    items: string[];
-    /** The starred line under the list. */
-    note: string;
-  };
-  notFit: { label: string; items: string[] };
-};
-
-/** The rail's two readings; the sticky switch flips every text at once. */
-export type RailReading = "happens" | "example";
-
-/** Glyphs drawn by the rail's icon set (RailIcon); one per chip. */
-export type RailChipIcon =
-  | "clock"
-  | "person"
-  | "key"
-  | "doc"
-  | "file"
-  | "note"
-  | "rule"
-  | "check"
-  | "enter"
-  | "play";
-
-export type RailChip = { icon: RailChipIcon; text: string };
-
-/** The four chip groups under an open stop, in render order. */
-export type RailGroups = {
-  need: RailChip[];
-  see: RailChip[];
-  rules: RailChip[];
-  checkpoint: RailChip[];
-};
-
-export type RailStop = {
-  /** "Stop 0" … "Stop 5" */
-  label: string;
-  /** The time, under the label ("Before", "Days 1 and 2", …). */
-  when: string;
-  title: string;
-  happens: { summary: string; prose: string; groups: RailGroups };
-  example: { summary: string; paragraphs: string[] };
-};
-
-/** The card that forks off the rail beside stops 2 and 3 ("Meanwhile"). */
-export type RailBranch = {
-  kicker: string;
-  /** Appended to the kicker in the example reading ("· Day four"). */
-  exampleKicker: string;
-  title: string;
-  happens: { note: string; groups: RailGroups };
-  example: { note: string; paragraphs: string[] };
-};
-
-export type RailSection = SectionIntro & {
-  /** Mono label before the reading switch ("Reading"). */
-  readingLabel: string;
-  readings: Record<RailReading, string>;
-  /** Above stop 0, on the dashed lead-in. */
-  pre: {
-    happens: { kicker: string; items: string[] };
-    example: { note: string; kicker: string; items: string[] };
-  };
-  stops: RailStop[];
-  branch: RailBranch;
-  groupLabels: Record<keyof RailGroups, string>;
-  /** After stop 5, on the dashed lead-out. */
-  post: {
-    happens: { kicker: string; items: string[]; close: string };
-    example: { kicker: string; items: string[] };
-  };
-};
-
-/** The five sample documents; also the silhouette drawn on each spine. */
-export type DocumentKey = "summary" | "findings" | "arch" | "roadmap" | "set";
-
-export type DocTableColumn = {
-  label: string;
-  /** Mono cells (ids, counts, days). */
-  mono?: boolean;
-  /** The column that must not collapse (the roadmap's "Change"). */
-  wide?: boolean;
-};
-
-/** A cell is plain text, or a mono id prefix + text ("R-1 Route side-effect…"). */
-export type DocTableCell = string | { id: string; text: string };
-
-export type DocCodeToken =
-  | string
-  | { text: string; tone: "comment" | "key" | "string" | "number" };
-
-/**
- * The block vocabulary of a sample document page. Rendered by
- * `DocumentPage`; a `kicker` labels the block(s) that follow it.
- */
-export type DocBlock =
-  | { kind: "kicker"; text: string }
-  /** Mono meta line under the title, separated by a hairline. */
-  | { kind: "meta"; text: string }
-  | { kind: "p"; text: string }
-  /** Serif italic pull line (the question the client asked). */
-  | { kind: "quote"; text: string }
-  /** Bold answer line. */
-  | { kind: "answer"; text: string }
-  | { kind: "table"; columns: DocTableColumn[]; rows: DocTableCell[][] }
-  | { kind: "ol"; items: string[] }
-  /** Hairline-separated list. */
-  | { kind: "ul"; items: string[] }
-  /** Label/value rows; `boxed` draws the paper-2 box (the method block). */
-  | {
-      kind: "kv";
-      boxed?: boolean;
-      rows: { label: string; value: string; mono?: boolean }[];
-    }
-  /** A bordered finding card: mono id, optional serif title, inner blocks. */
-  | { kind: "finding"; id: string; title?: string; blocks: DocBlock[] }
-  /** Dark code block; each line is a list of tokens. */
-  | { kind: "code"; lines: DocCodeToken[][] };
-
-export type SampleDocument = {
-  key: DocumentKey;
-  title: string;
-  /** Who it is for ("For whoever decides"): on the spine and above the page. */
-  audience: string;
-  blocks: DocBlock[];
-  /** Page footer ("Executive summary" · "Page 1 of 3"). */
-  foot?: { left: string; right: string };
-};
-
-/** A tier label over one or more spines ("What you read"). */
-export type DocumentTier = { label: string; docs: DocumentKey[] };
-
-export type DeliverablesSection = SectionIntro & {
-  /** Under the head ("Pages from a worked example…"). */
-  note: string;
-  /** aria-label of the document picker. */
-  pickerLabel: string;
-  tiers: DocumentTier[];
-  documents: SampleDocument[];
-  /** Closing paragraph under the page. */
-  close: string;
-};
-
-export type ReviewerSection = SectionIntro & {
-  portrait: { src: string; alt: string };
-  /** Mono lines under the name ("Cluj-Napoca, RO", "Remote · EU/US"). */
-  location: string[];
-  /** Rows of links separated by a middle dot ([work, writing], [LinkedIn, CV]). */
-  links: NavItem[][];
-  /** Two paragraphs. */
-  bio: string[];
-  depthLabel: string;
-  depth: string[];
-  /** The testimonial slider; quotes come from `testimonials` in site.ts. */
-  slider: {
-    label: string;
-    /** aria-labels: the dots group, prev/next buttons. */
-    chooseLabel: string;
-    prevLabel: string;
-    nextLabel: string;
-    /** `{n}`, `{total}`, `{name}` interpolate ("Review 1 of 3, Shilpi Reddy"). */
-    reviewLabel: string;
-  };
-};
-
-export type FirstReadSection = SectionIntro & {
-  lede: string;
-  waysLabel: string;
-  /** Rich text: the time it costs is **bold** inside the sentence. */
-  ways: { letter: string; body: string }[];
-  /** Primary button opening a prefilled mailto (site.email). */
-  cta: { label: string; subject: string; body: string };
-  /** The sub-page link; absent until /review/first-read exists. */
-  guide?: NavItem;
-  notLabel: string;
-  not: string;
-};
+/* ---------- Questions (`QuestionList`) ---------- */
 
 export type Question = {
   /** "01" … "14" */

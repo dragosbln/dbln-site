@@ -1,5 +1,6 @@
-/* Design: the approved homepage (2026-11-02), .he-* rules. Desktop first:
-   980 (tighter gap), 800 (one column), 640 (phone insets and sizes). */
+/* Design: the approved homepage (2026-11-02), .he-* rules; the intro line
+   came with the landing reference of 2026-12-17. Desktop first: 980 (tighter
+   gap), 800 (one column), 640 (phone insets and sizes). */
 
 .section {
   --section-pad: 78px;
@@ -8,6 +9,15 @@
 
 .head {
   --head-gap: 35px;
+}
+
+/* Writing's intro (size, colour, the pull-up under the head) with a reading
+   measure. */
+.intro {
+  margin: -15px 0 28px;
+  max-width: 70ch;
+  font-size: 16px;
+  color: var(--ink-soft);
 }
 
 .grid {
@@ -229,6 +239,10 @@
 }
 
 @media (max-width: 800px) {
+  .intro {
+    margin-top: -10px;
+  }
+
   .grid {
     grid-template-columns: 1fr;
     gap: 30px;
@@ -246,6 +260,10 @@
 
 /* The panel's inset narrows; rail, dots and chevron shift with it. */
 @media (max-width: 640px) {
+  .intro {
+    font-size: 15px;
+  }
+
   .panelTitle {
     padding: 12px 18px;
     font-size: 14px;

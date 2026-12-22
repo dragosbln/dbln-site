@@ -3,6 +3,8 @@ title: "Reliability at the core: five ground rules for building an agent loop"
 date: "2026-10-14"
 tags: ["ai", "agents", "reliability", "architecture"]
 excerpt: "Five ground rules for building an AI agent loop with reliability at its core, learned building Kept: lay down the state machine before the code, separate the loop runner from the host, turn errors into outcomes, keep the history atomic, and assert every transition three ways."
+metaTitle: "Five rules for building a reliable AI agent loop"
+metaDescription: "How I designed Kept’s agent loop in TypeScript, from the state machine and tool failures to tests for conversation history and traces."
 cover: "/blog/covers/5-rules-for-building-reliable-ai-agents.svg"
 coverAlt: "A host box labelled HTTP and eval, stamped one turn at a time, wraps a dark agent loop block that takes message and history and returns outcome and history. A customerInput message enters from the left. Three outcome pills exit on the right: replied in teal, failed in red, conversation_full dashed. Below the loop sit a history store and a trace. The caption reads: the loop assumes; the host guarantees."
 syndication:

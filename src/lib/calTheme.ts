@@ -1,9 +1,9 @@
 /**
- * Paper-token theme for the embedded Cal.com booker, shared by every booking
- * surface (`BookingFlow` on /review and /work, the home page's calendar
- * gate). Colors only — the booker's fonts are Cal's own and cannot be themed
- * from outside the iframe. Literal values, not `var(--…)`: they travel into
- * the iframe as a postMessage, where the site's tokens don't exist.
+ * Paper-token theme for the embedded Cal.com booker, shared by every
+ * `BookingBand`. Colors only — the booker's fonts are Cal's own and cannot
+ * be themed from outside the iframe. Literal values, not `var(--…)`: they
+ * travel into the iframe as a postMessage, where the site's tokens don't
+ * exist.
  */
 export const CAL_CSS_VARS: Record<string, string> = {
   "cal-brand": "#0c7b72",

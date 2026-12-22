@@ -7,6 +7,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/export-post-markdown.mts",
     "build": "next build",
+    "postbuild": "node scripts/check-metadata.mts",
     "lint": "eslint --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test 'test/**/*.test.mjs'",

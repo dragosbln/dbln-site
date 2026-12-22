@@ -54,4 +54,5 @@
   color: var(--ink-soft);
   max-width: 56ch;
   line-height: 1.55;
+  text-wrap: pretty;
 }

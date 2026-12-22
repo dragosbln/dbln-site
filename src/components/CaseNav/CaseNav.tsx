@@ -4,16 +4,18 @@ import { useEffect, useState } from "react";
 import styles from "./CaseNav.module.css";
 
 type CaseNavProps = {
+  /** aria-label of the nav ("Engagements"). */
+  label: string;
   /** Anchor targets in page order. */
   items: { id: string; label: string }[];
 };
 
 /**
- * Sticky jump-nav for the case studies. Progressive enhancement: the chips
+ * Sticky jump-nav for the portfolio entries. Progressive enhancement: the chips
  * are plain anchor links (smooth scroll + scroll-margin come from CSS);
  * JS only adds the scrollspy highlight.
  */
-export default function CaseNav({ items }: CaseNavProps) {
+export default function CaseNav({ label, items }: CaseNavProps) {
   const [activeId, setActiveId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -42,7 +44,7 @@ export default function CaseNav({ items }: CaseNavProps) {
 
   return (
     <div className={styles.controls}>
-      <nav className={styles.inner} aria-label="Case studies">
+      <nav className={styles.inner} aria-label={label}>
         {items.map((item) => (
           <a
             key={item.id}

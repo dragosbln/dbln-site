@@ -1,7 +1,8 @@
 /* Design: the approved homepage (2026-11-02) and the customer-operations
-   review page, .bk-* rules. The greys are the design's own values for text
-   on the ink surface (each clears AA there); the rest maps to the site
-   tokens. */
+   review page, .bk-* rules; several body paragraphs and the wider email
+   prompt came with the landing reference of 2026-12-17. The greys are the
+   design's own values for text on the ink surface (each clears AA there);
+   the rest maps to the site tokens. */
 
 .band {
   background: var(--ink);
@@ -61,6 +62,10 @@
   text-wrap: pretty;
 }
 
+.body + .body {
+  margin-top: 16px;
+}
+
 .prep {
   margin-top: 22px;
   color: #aeb1b0;
@@ -81,7 +86,8 @@
   color: #b9bdb9;
   font-size: 13px;
   line-height: 1.5;
-  max-width: 36ch;
+  max-width: 52ch;
+  text-wrap: pretty;
 }
 
 .mail a {

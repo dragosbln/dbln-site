@@ -1,4 +1,4 @@
-import HashLink from "@/components/HashLink";
+import ContentLink from "@/components/ContentLink";
 import Reveal from "@/components/Reveal";
 import type { NavItem } from "@/content/types";
 import styles from "./SectionHead.module.css";
@@ -9,7 +9,10 @@ type SectionHeadProps = {
   /** h2 id — the owning <section> points at it via aria-labelledby. */
   id: string;
   aside?: string;
-  /** Optional link appended after the aside text. */
+  /**
+   * Optional link appended after the aside text: a page or section of this
+   * site, or an external URL (new tab).
+   */
   asideLink?: NavItem;
   /**
    * Text right after the link. When set, the link renders inline (no arrow,
@@ -63,18 +66,18 @@ export default function SectionHead({
           {aside ? `${aside} ` : null}
           {asideLink && asideTail ? (
             <>
-              <HashLink className={styles.asideLink} href={asideLink.href}>
+              <ContentLink className={styles.asideLink} href={asideLink.href}>
                 {asideLink.label}
-              </HashLink>
+              </ContentLink>
               {asideTail}
             </>
           ) : asideLink ? (
-            <HashLink
+            <ContentLink
               className={`${styles.asideLink} ${styles.nowrap}`}
               href={asideLink.href}
             >
               {asideLink.label} <span aria-hidden="true">→</span>
-            </HashLink>
+            </ContentLink>
           ) : null}
         </p>
       ) : null}

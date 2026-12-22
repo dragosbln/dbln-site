@@ -10,7 +10,11 @@ type CaseArticleProps = {
   index: number;
 };
 
-/** One case study, "Casebook" layout: sticky meta rail + main column. */
+/**
+ * One portfolio entry, "Casebook" layout: sticky meta rail + main column.
+ * The main column's spine is fixed: intro, highlights, the toughest
+ * challenge, then the diagram and the testimonial when the entry has them.
+ */
 export default function CaseArticle({ caseStudy: c, index }: CaseArticleProps) {
   return (
     <Reveal as="article" id={c.id} className={styles.case}>
@@ -47,26 +51,18 @@ export default function CaseArticle({ caseStudy: c, index }: CaseArticleProps) {
         <div>
           <p className={styles.sector}>{c.sector}</p>
           <h2 className={styles.name}>{c.name}</h2>
-          <p className={styles.tagline}>{c.tagline}</p>
-          <div className={styles.stats}>
-            {c.outcomes.map((outcome) => (
-              <div className={styles.stat} key={outcome.label}>
-                <div className={styles.num}>{outcome.stat}</div>
-                <div className={styles.lbl}>{outcome.label}</div>
-              </div>
-            ))}
-          </div>
+          <p className={styles.intro}>{richText(c.intro)}</p>
           <div className={styles.spine}>
-            <h3>Context</h3>
-            <p>{richText(c.situation)}</p>
+            <h3>Highlights</h3>
+            <ul>
+              {c.highlights.map((highlight) => (
+                <li key={highlight}>{richText(highlight)}</li>
+              ))}
+            </ul>
           </div>
-          <div className={`${styles.spine} ${styles.decision}`}>
-            <h3>The decision that mattered</h3>
-            <p>{richText(c.decision)}</p>
-          </div>
-          <div className={styles.spine}>
-            <h3>Approach</h3>
-            <p>{richText(c.approach)}</p>
+          <div className={`${styles.spine} ${styles.challenge}`}>
+            <h3>The toughest challenge</h3>
+            <p>{richText(c.challenge)}</p>
           </div>
           {c.diagram ? (
             <CaseDiagram id={c.id} caption={c.diagram.caption} />

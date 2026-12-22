@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import BookingBand from "@/components/BookingBand";
 import JsonLd from "@/components/JsonLd";
 import Deliverables from "@/components/pages/customer-operations/Deliverables";
@@ -13,32 +12,20 @@ import {
   hero,
   questions,
 } from "@/content/customerOperations";
-import { site } from "@/content/site";
+import { cards } from "@/content/social";
+import { pageMetadata } from "@/lib/metadata";
 import {
   faqPageSchema,
   offerBreadcrumbSchema,
   offerServiceSchema,
 } from "@/lib/schema";
-import { siteOgImage } from "@/lib/urls";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: customerOperationsPath,
   title: hero.pageTitle,
   description: hero.metaDescription,
-  alternates: {
-    canonical: customerOperationsPath,
-  },
-  // Set per page: openGraph merges shallowly with the layout, which would
-  // otherwise leave this page sharing the homepage's og:url and og:title.
-  openGraph: {
-    type: "website",
-    url: customerOperationsPath,
-    siteName: site.name,
-    locale: "en_US",
-    images: [siteOgImage],
-    title: hero.pageTitle,
-    description: hero.metaDescription,
-  },
-};
+  image: cards.customerOperations,
+});
 
 /** This page's Cal.com namespace (see `BookingBand`). */
 const CAL_NAMESPACE = "customer-operations-review";

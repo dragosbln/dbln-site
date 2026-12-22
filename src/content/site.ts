@@ -1,10 +1,9 @@
 import type {
-  CodePeekContent,
-  Contact,
-  ContactBooking,
-  DiscussionContent,
-  Hero,
   BookingBandContent,
+  CodePeekContent,
+  DiscussionContent,
+  EngagementsSection,
+  Hero,
   NavItem,
   NotFound,
   ReviewSection,
@@ -16,26 +15,34 @@ import type {
 /**
  * Single source of truth for site-wide content and identity.
  * Components render this content; they must not contain copy of their own.
- * Inline emphasis: **text** -> <strong>, *text* -> <em> (src/lib/richText.tsx).
+ * Inline markup: **text** -> <strong>, *text* -> <em>, [label](href) -> a
+ * link (src/lib/richText.tsx).
  */
 
 export const site = {
   url: "https://dbln.me",
   name: "Dragos Bilaniuc",
+  alternateName: "Dragoș Bilaniuc",
   company: "Luckylabs Software SRL",
   /** Short brand form, e.g. the header's "/ Luckylabs". */
   companyShort: "Luckylabs",
-  role: "Independent AI Reliability Reviews · Software Architect",
-  title: "Dragos Bilaniuc · AI reliability & system design",
+  role: "Senior Software Engineer & Architect · Independent Consultant",
+  title: "Dragos Bilaniuc · Senior Software Engineer & Architect",
   description:
-    "Independent reviews of AI workflows, grounded in agent behaviour and system design. Evidence, priorities and runnable checks for your next rollout.",
+    "I build greenfield products and modernize enterprise systems with TypeScript, Node.js, AWS and GCP. I also work on AI reliability in agentic products and AI-assisted software delivery. Based in Cluj-Napoca, Romania. Open to remote contracts (EU/US).",
   email: "dragos@dbln.me",
   location: "Cluj-Napoca, Romania",
   /** Structured halves of `location`, for the Person schema's PostalAddress. */
   locality: "Cluj-Napoca",
   countryCode: "RO",
-  /** The portrait in public/: the home hero and the review page's reviewer card. */
+  /** The portrait used on the review page, profile schema and home card. */
   portrait: "/images/dragos-640.jpg",
+  /**
+   * The CV, a PDF in public/. Links to it open the browser's own viewer in a
+   * new tab (`hrefKind` "file"); to publish a new version, replace the file.
+   */
+  cv: "/dragos-bilaniuc-cv.pdf",
+  kept: "https://github.com/dragosbln/kept",
   socials: {
     devto: "https://dev.to/dragosbln",
     github: "https://github.com/dragosbln",
@@ -43,6 +50,24 @@ export const site = {
     x: "https://twitter.com/dragosbln",
   },
 } as const;
+
+/**
+ * Kept, the open-source agent the two agent articles are about, as /llms.txt
+ * lists it. The lines follow the repository's README (a working prototype
+ * over simulated orders and payments); keep them true to it.
+ */
+export const kept = {
+  label: "Kept",
+  href: site.kept,
+  summary:
+    "My open-source e-commerce support agent prototype uses simulated orders and payments. The model identifies the item and quantity. TypeScript enforces refund limits and approval rules.",
+  evaluations: {
+    label: "Kept evaluations",
+    href: `${site.kept}#evaluations-and-simulation`,
+    summary:
+      "Trace-based tests and fault injection check replies, tool calls, retrieved policies and refund ledger entries.",
+  },
+};
 
 /** Ordered social links for display (schema.ts reads site.socials directly). */
 export const socialLinks: NavItem[] = [
@@ -53,64 +78,168 @@ export const socialLinks: NavItem[] = [
 ];
 
 /**
- * Hrefs are "/#…" (not "#…") so they work from non-home pages too. Render
- * them with `HashLink`, which relativizes them on the page they target.
+ * The header. Work and Writing lead to their own pages, the review to its
+ * section of the home page, and the CV (last, before the button) opens the
+ * PDF. Section hrefs are "/#…" (not "#…") so they work from every page;
+ * `ContentLink` renders each link by its kind.
  */
-export const nav: { links: NavItem[]; cta: NavItem } = {
+export const nav: { links: NavItem[]; cta: NavItem; menuLabel: string } = {
   links: [
-    { label: "The review", href: "/#review" },
-    { label: "Work", href: "/#work" },
-    { label: "Writing", href: "/#writing" },
+    { label: "Work", href: "/work" },
+    { label: "Writing", href: "/blog" },
+    { label: "AI Reliability Review", href: "/#review" },
+    { label: "CV", href: site.cv },
   ],
-  cta: { label: "Book a call", href: "/#contact" },
+  // The header reaches the current page's own booking section when it has
+  // one (HashLink `preferOnPage`), and the home page's from everywhere else.
+  cta: { label: "Let’s talk", href: "/#contact" },
+  // Names the button that opens the links from 860px down, where they
+  // leave the bar for the menu panel.
+  menuLabel: "Menu",
 };
 
-/** The home hero (design: the approved homepage of 2026-11-02): one CTA, the profile aside. */
+/**
+ * The home hero (design: the landing reference of 2026-12-17): the lede ends
+ * on a term that opens a short note, two actions, and the technical-profile
+ * rail beside the text. The CV link is the header's alone (in the bar, and
+ * in its menu from 860px down).
+ */
 export const hero: Hero = {
-  eyebrow: "AI reliability & system design",
-  title: "I help teams establish what their AI is ready to *handle next.*",
-  lede: "Independent reviews for teams preparing to release or expand AI workflows. I examine agent behaviour and system design to establish what needs to change and how to verify it.",
-  cta: { label: "Let's discuss your next rollout", href: "/#contact" },
+  eyebrow: site.role,
+  title:
+    "I bring *startup pragmatism* to enterprise projects and *enterprise rigor* to early-stage products.",
+  lede: "Since 2019, I’ve been taking greenfield products from zero to launch and growth, and modernizing systems inside large enterprise platforms.",
+  note: {
+    before: "I also work on ",
+    term: "AI Reliability",
+    after: ".",
+    text: "My AI work focuses on two questions. How can we ship AI-assisted code reliably? And when an agent acts inside a product, how do we know it took the right action? Read about it on [my blog](/blog?tag=ai).",
+  },
+  location: "Based in Cluj-Napoca, Romania. Working remotely (EU/US).",
+  actions: {
+    primary: { label: "Let’s talk", href: "/#contact" },
+    secondary: { label: "See selected work", href: "/#work" },
+  },
   profile: {
-    label: "About Dragos",
-    role: "Software engineer & architect",
-    bio: "Over nine years in software delivery, across engineering, architecture and technical leadership.",
-    commitment: "I run every review myself, from the first conversation to the handoff.",
-    location: "Cluj-Napoca, Romania · Remote",
-    links: [
-      { label: "Selected work", href: "/#work" },
-      { label: "LinkedIn", href: site.socials.linkedin },
+    label: "Technical profile",
+    rows: [
+      {
+        label: "Core stack",
+        primary: "TypeScript · AWS · GCP",
+        secondary: "Node.js · Next.js · Postgres",
+      },
+      {
+        label: "Architecture depth",
+        primary: "Microservices · Auth · Observability",
+        secondary: "DDD · Security · Event-Driven",
+      },
+      {
+        label: "AI Engineering",
+        primary: "AI Agents · Tool Design · MCP",
+        secondary: "Agent Tracing · RAG · Evals",
+      },
     ],
   },
+};
+
+/** Landing section 01: the three formats of working together. */
+export const engagements: EngagementsSection = {
+  num: "01",
+  title: "How I engage",
+  aside: "Three formats for working together.",
+  items: [
+    {
+      id: "A",
+      title: "Hands-on engineering & architecture",
+      body: "I join your team to build a new product or feature, or modernize an existing system. I can lead the project or own a piece of it alongside your engineers, from the first design decisions through rollout.",
+      when: "For a single project or a long-term engagement",
+    },
+    {
+      id: "B",
+      title: "Technical product advisory",
+      body: "I help you weigh the engineering trade-offs behind a product idea, decide what belongs in the next release, and turn those decisions into a development brief or roadmap your team can use.",
+      when: "For founders and product leads deciding what to build next",
+    },
+    {
+      id: "C",
+      title: "Fixed-scope AI reliability review",
+      body: "I review one AI workflow before you launch it or give it more autonomy. You get findings, recommended changes, and checks your team can rerun. [See what the review covers](/#review).",
+      when: "For teams building agents that take action",
+    },
+  ],
 };
 
 export const work: WorkSection = {
   num: "02",
   title: "Selected work",
-  aside: "Experience in architecture and delivery.",
-  asideLink: { label: "Explore the case studies", href: "/work" },
-  cta: { label: "Explore the case studies", href: "/work" },
+  asideLink: { label: "Full case studies", href: "/work" },
+  cta: { label: "Read all six case studies, in depth", href: "/work" },
   items: [
     {
       period: "2025–26",
-      title: "Authentication re-architecture",
-      role: "Senior Software Engineer · Pie Insurance",
-      body: "Owned the authentication track of a unified frontend re-architecture for a Partner Portal backed by **100+ microservices**. Wrote the architecture decisions and migrated the legacy Amplify/SRP flow to OAuth on Cognito Managed Login.",
-      tags: ["Cognito", "OAuth", "Managed Login", "ADRs", "Multi-pool"],
+      title: "Auth system re-architecture",
+      role: "Lead Architect & Engineer · Pie Insurance",
+      body: "Owned the authentication track of a unified frontend re-architecture across a Partner Portal with **7 micro-frontends** and **50+ backend microservices and BFFs**. Wrote the ADRs (framework, token storage, OAuth, multi-pool Cognito) and migrated the legacy Amplify/SRP auth to a modern OAuth flow on Cognito Managed Login.",
+      tags: [
+        "AWS",
+        "OAuth2",
+        "Cognito",
+        "Security",
+        "TypeScript",
+        "Node.js",
+        "Next.js",
+        "Vercel",
+        "Modernization",
+      ],
+    },
+    {
+      period: "2025",
+      title: "Notifications & self-serve documents",
+      role: "System Design · Pie Insurance",
+      body: "Designed a generic notification system that works with **50+ services**, and applied it to ship a self-serve document-generation feature that cut manual support requests for document tracking by **roughly 80%** for over **20,000 insurance agents**.",
+      tags: [
+        "AWS",
+        "Lambda",
+        "CDK",
+        "SNS",
+        "SQS",
+        "Microservices",
+        "BFFs",
+        "DynamoDB",
+        "TypeScript",
+        "Node.js",
+        "Next.js",
+      ],
     },
     {
       period: "2024–25",
-      title: "Backend architecture for two new products",
-      role: "Lead Backend Architect & Developer · Bullseye Web3 Studio",
-      body: "Architected and led the backend for two products, including A1X, a platform for creating and running AI agents. The work supported **150,000+ registered users**, with GCP costs under **$500/month** across 10+ services.",
-      tags: ["AI agents", "Microservices", "GCP", "Cost efficiency"],
+      title: "Event-driven microservices backend",
+      role: "Lead Backend Architect · Bullseye Web3 Studio",
+      body: "Architected and led the event-driven microservices backend for a greenfield gaming project with an in-game economy, real-time interactions and social features, from zero to **150,000+ registered users**. GCP stayed **under $500/month** across 10+ services, mostly by deciding what not to build before product-market fit.",
+      tags: [
+        "GCP",
+        "Cloud Run",
+        "Pub/Sub",
+        "MongoDB",
+        "Microservices",
+        "Modular Monoliths",
+        "AI integrations",
+        "Blockchain",
+      ],
     },
     {
       period: "2020–25",
-      title: "Technical leadership from idea to production",
+      title: "Healthtech, zero to one",
       role: "Fractional CTO · Parentool",
-      body: "Owned architecture and delivery for a health-tech product, including a production LLM chatbot. The product reached **10,000+ users** and peaked at **#3 in App Store Health & Fitness**.",
-      tags: ["LLM chatbot", "OpenAI", "Fractional CTO", "0→1"],
+      body: "Acted as fractional CTO of a health-tech startup. Over 5 years, we took the product from idea to **12,000+ users** and **4,000 paid in-app conversations** across 50+ specialists, fully organic. Peaked at **#3 in App Store Health & Fitness**. Owned stack, team and delivery end to end.",
+      tags: [
+        "GCP",
+        "Firebase",
+        "TypeScript",
+        "React Native",
+        "Node.js",
+        "Project Management",
+      ],
     },
   ],
 };
@@ -119,13 +248,15 @@ export const work: WorkSection = {
 export const customerOperationsPath = "/customer-operations-review";
 
 /**
- * Landing section 01: the engagement at a glance, beside the contexts the
+ * Landing section 05: the engagement at a glance, beside the contexts the
  * review is read in. Each context links to its own page once that page
  * exists; until then it leads to the booking section, as Finance does.
  */
 export const review: ReviewSection = {
-  num: "01",
+  num: "05",
   title: "The AI Reliability Review",
+  intro:
+    "An independent review for teams preparing to release or expand AI agents or workflows. I examine agent behaviour and system design to establish what needs to change and how to verify it.",
   panel: {
     title: "The engagement, at a glance",
     bring: {
@@ -168,6 +299,10 @@ export const testimonials: TestimonialsSection = {
   num: "03",
   title: "What teams say",
   aside: "From the people I’ve worked with.",
+  asideLink: {
+    label: "More on LinkedIn",
+    href: `${site.socials.linkedin}/details/recommendations/`,
+  },
   items: [
     {
       quote:
@@ -201,41 +336,43 @@ export const writing: WritingSection = {
   num: "04",
   title: "Writing",
   asideLink: { label: "Read the blog", href: "/blog" },
-  intro: "Research and practical work on AI reliability and system design.",
+  intro: "Research and practical work on software architecture and AI reliability.",
   featuredCount: 3,
 };
 
-/** The booking band on /review and /work (`Contact` + `BookingFlow`). */
-export const contact: Contact = {
-  label: "Book a call",
-  title: "Ready to find out where your AI product *breaks?*",
-  body: "Pick your situation, pick a time. The intro call is 30 minutes.",
+/**
+ * The booking card's own strings, the same in every `BookingBand`: one
+ * button loads the Cal.com calendar for the event `calEvent` below.
+ * Each band names the conversation itself (`card.title`).
+ */
+export const bandCard: Omit<BookingBandContent["card"], "title"> = {
+  meta: "30 min · Google Meet",
+  button: "Show available times",
+  note: "The calendar loads from Cal.com when you click.",
+  privacyLabel: "Privacy notice",
+  loading: "Loading available times…",
+  slow: "The calendar is taking longer than expected.",
+  failed: "The calendar couldn’t load.",
+  emailFallback: "Arrange a time by email.",
+  slotLabel: "Choose a time with Dragos",
+  iframeTitle: "Book a 30-minute conversation with Dragos",
 };
 
 /**
- * The home page's booking band (`BookingBand`): one button loads the Cal.com
- * calendar; the event is `booking.event` below. The customer-operations
- * review page's band differs in its body only (customerOperations.ts).
+ * The booking band that closes the home page and /work (`BookingBand`). The
+ * customer-operations review page has its own invitation over the same card
+ * (customerOperations.ts).
  */
-export const homeBooking: BookingBandContent = {
+export const collaborationBand: BookingBandContent = {
   label: "Let’s talk",
-  title: "What do you want your agent to *handle next?*",
-  body: "Let’s discuss your AI workflow, what your team is preparing to change, and where confidence is missing. We’ll work out whether a review would help and what it should focus on.",
-  prep: "No preparation or system access needed.",
-  mailPrompt: "Prefer email? Send me a sentence about the workflow.",
-  card: {
-    title: "Discuss your AI workflow",
-    meta: "30 min · Google Meet",
-    button: "Show available times",
-    note: "The calendar loads from Cal.com when you click.",
-    privacyLabel: "Privacy notice",
-    loading: "Loading available times…",
-    slow: "The calendar is taking longer than expected.",
-    failed: "The calendar couldn’t load.",
-    emailFallback: "Arrange a time by email.",
-    slotLabel: "Choose a time with Dragos",
-    iframeTitle: "Book a 30-minute conversation with Dragos",
-  },
+  title: "Interested in *collaborating?*",
+  body: [
+    "I’m open to remote engineering contracts (EU/US), either project-based or long-term engagements, where I can shape the architecture and build alongside your team.",
+    "I’m also available for technical product advisory and AI reliability reviews.",
+  ],
+  mailPrompt:
+    "Prefer email? Send me a few lines about the project or a link to the role. Expected weekly commitment would be helpful too.",
+  card: { ...bandCard, title: "Intro call" },
 };
 
 /**
@@ -303,82 +440,11 @@ export const codePeek: CodePeekContent = {
 };
 
 /**
- * The Cal.com booking flow (direction 3a in claude_websie/directions/brief.html),
- * shared by every page that renders Contact. `value` strings are the option
- * values of the hidden `format` booking field on the Cal event type; they must
- * match Cal's configuration exactly or the prefill silently no-ops. The
- * "What are you weighing?" question lives inside Cal's own booking form.
+ * The Cal.com event every `BookingBand` opens, as the link path of the event
+ * type. The event's own setup lives on Cal's side (AGENTS.md, "Contact
+ * booking").
  */
-export const booking: ContactBooking = {
-  formatStep: "01 · Where are you with your AI feature?",
-  timeStep: "02 · Pick a time",
-  formats: [
-    {
-      num: "01",
-      title: "Live, and misbehaving",
-      desc: "Users or support are flagging it.",
-      value: "live-misbehaving",
-      chip: "Misbehaving",
-    },
-    {
-      num: "02",
-      title: "Live, but unmeasured",
-      desc: "Nobody can say how often it fails.",
-      value: "live-unmeasured",
-      chip: "Unmeasured",
-    },
-    {
-      num: "03",
-      title: "Not shipped yet",
-      desc: "You want it reviewed before launch.",
-      value: "pre-launch",
-      chip: "Pre-launch",
-    },
-    {
-      num: "04",
-      title: "Something else",
-      desc: "Architecture, CTO work, or not sure.",
-      value: "other",
-      chip: "Other",
-    },
-  ],
-  emailHint: "Prefer email? That works too.",
-  veil: "Pick your situation to open the calendar",
-  veilNote: "The calendar loads from Cal.com.",
-  restart: {
-    title: "Switch your situation?",
-    body: "Switching restarts the booking. Anything you entered is lost.",
-    confirm: "Switch",
-    cancel: "Keep booking",
-  },
-  confirmed: {
-    label: "You're on the calendar",
-    title: "Talk soon. The *invite is in your inbox.*",
-    body: "The details are on the right and in your calendar invitation. Bring what you're seeing: the complaints, the odd outputs, the thing you can't measure. If something shifts, the invite has the links to move or cancel it.",
-    focusLabel: "Focus",
-    weighingLabel: "Weighing",
-    emailHint: "Something to send ahead? Email works.",
-    timeStep: "02 · Scheduled",
-    card: {
-      title: "This meeting is scheduled",
-      body: "A calendar invitation with all the details went to your email.",
-      whatLabel: "What",
-      whenLabel: "When",
-      whoLabel: "Who",
-      whereLabel: "Where",
-      what: "Intro call · 30 min",
-      where: "Google Meet",
-      reschedule: "Reschedule",
-      cancel: "Cancel",
-    },
-  },
-  event: {
-    title: "Intro call",
-    meta: "30 min · Google Meet",
-    calLink: "dragosbln/30min",
-    chipPrefix: "Situation: ",
-  },
-};
+export const calEvent = "dragosbln/30min";
 
 /** /404 page copy (src/app/not-found.tsx). */
 export const notFound: NotFound = {

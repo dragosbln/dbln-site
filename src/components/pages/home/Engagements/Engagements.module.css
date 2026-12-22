@@ -1,0 +1,110 @@
+/* Design: the landing reference (2026-12-17), .eng-* rules. */
+
+/* The short top padding puts the head right under the hero, where it shows
+   on the first screen; the hero's --hero-peek counts on these two values. */
+.section {
+  --section-pad: 78px;
+  --section-pad-phone: 54px;
+  --section-pad-top: 24px;
+  --section-pad-top-phone: 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  list-style: none;
+}
+
+/* Each card spans four subgrid rows, so the three titles, bodies and foot
+   lines sit level whatever the length of a title. */
+.card {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  padding: 36px 32px;
+  border-right: 1px solid var(--line);
+  transition: background 0.25s;
+}
+
+.card:last-child {
+  border-right: none;
+}
+
+.card:hover {
+  background: var(--accent-wash);
+}
+
+.num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--teal);
+  margin-bottom: 24px;
+}
+
+.title {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+}
+
+.body {
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.body a {
+  color: var(--teal-deep);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--teal) 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.body a:hover {
+  text-decoration-color: var(--teal);
+}
+
+.when {
+  margin-top: 22px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  font-weight: 600;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 820px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    display: block;
+    grid-row: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .card:last-child {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 28px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

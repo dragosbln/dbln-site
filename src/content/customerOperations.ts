@@ -1,6 +1,6 @@
 import {
+  bandCard,
   customerOperationsPath,
-  homeBooking,
   site,
   testimonials,
 } from "./site";
@@ -43,12 +43,9 @@ export const hero: CustomerOperationsHero = {
   eyebrow: "For teams building customer-service AI",
   title: "Know what your AI agent is ready to *handle next*.",
   lede,
-  // DRAFT for Dragos: the reference carries a design-reference <title>, not
-  // a production one. Composed from the home page's offer name and this
-  // page's eyebrow.
-  pageTitle: "The AI Reliability Review for customer-service AI",
-  /** The lede, verbatim; the design has no separate summary. */
-  metaDescription: lede,
+  pageTitle: "AI Agent Reliability Review for Customer Service",
+  metaDescription:
+    "Independent AI system review for customer service. I check agent actions and handoffs before launch or expansion and deliver findings, a roadmap and runnable tests.",
   doors: {
     primary: {
       label: "See what you get",
@@ -479,7 +476,7 @@ export const reviewer: ReviewerCard = {
   role: "Software engineer & architect",
   location: "Cluj-Napoca, RO · Remote",
   bio: [
-    "Over nine years in software delivery, across engineering, architecture and technical leadership.",
+    "In software delivery since 2019, across engineering, architecture and technical leadership.",
     "My work on AI reliability looks at how agent behaviour, system design and testing fit together to reveal failures and establish what’s ready to roll out.",
   ],
   commitment: "I run every review myself, from the first call to the handoff.",
@@ -556,8 +553,14 @@ export const questions: QuestionsSection = {
   ],
 };
 
-/** The booking band: the home page's, with this page's invitation. */
+/** The booking band: this page's invitation over the shared card. */
 export const bookingBand: BookingBandContent = {
-  ...homeBooking,
-  body: "Let’s discuss your customer-service workflow, what your team is preparing to change, and where confidence is missing. We’ll work out whether a review would help and what it should focus on.",
+  label: "Let’s talk",
+  title: "What do you want your agent to *handle next?*",
+  body: [
+    "Let’s discuss your customer-service workflow, what your team is preparing to change, and where confidence is missing. We’ll work out whether a review would help and what it should focus on.",
+  ],
+  prep: "No preparation or system access needed.",
+  mailPrompt: "Prefer email? Send me a sentence about the workflow.",
+  card: { ...bandCard, title: "Discuss your AI workflow" },
 };

@@ -6,10 +6,11 @@ import { review } from "@/content/site";
 import styles from "./Review.module.css";
 
 /**
- * Landing section 01: the engagement panel (three steps on one rail, the
- * scope line at its end) beside the contexts the review is read in. Both
- * columns come from `review` in site.ts; the context hrefs render through
- * `HashLink`, so an entry may point at a page or at the booking section.
+ * Landing section 05: one line on what the review is, then the engagement
+ * panel (three steps on one rail, the scope line at its end) beside the
+ * contexts the review is read in. All of it comes from `review` in site.ts;
+ * the context hrefs render through `HashLink`, so an entry may point at a
+ * page or at the booking section.
  */
 export default function Review() {
   const { panel, context } = review;
@@ -26,6 +27,9 @@ export default function Review() {
           id="review-title"
           className={styles.head}
         />
+        <Reveal as="p" className={styles.intro}>
+          {review.intro}
+        </Reveal>
         <div className={styles.grid}>
           <Reveal className={styles.cell}>
             <div

@@ -1,26 +1,31 @@
-import { hero, review, site } from "@/content/site";
-import type { Post, Question, ReviewLanding } from "@/content/types";
+import { customerOperationsPath, hero as customerOperationsHero } from "@/content/customerOperations";
+import { engagements, site } from "@/content/site";
+import type { Post, Question } from "@/content/types";
+import { caseStudies, workHero } from "@/content/work";
 import { coverOgImage, postUrl } from "@/lib/urls";
 
-/**
- * schema.org JSON-LD objects, rendered by <JsonLd /> in the root layout.
- * Structured data is the primary machine-readable surface for search
- * engines and AI crawlers. Identity values are referenced from
- * src/content/site.ts, never restated, so they cannot drift.
- */
-
-export const personSchema = {
-  "@context": "https://schema.org",
+// Each page links back to the same Person and WebSite nodes in the layout.
+// Keep name and URL on author references for standalone article readers.
+const author = {
   "@type": "Person",
   "@id": `${site.url}/#person`,
   name: site.name,
+  url: site.url,
+};
+const webSite = { "@id": `${site.url}/#website` };
+
+export const personSchema = {
+  "@context": "https://schema.org",
+  ...author,
+  alternateName: site.alternateName,
   jobTitle: site.role,
   description: site.description,
-  url: site.url,
+  image: `${site.url}${site.portrait}`,
   email: `mailto:${site.email}`,
   worksFor: {
     "@type": "Organization",
     name: site.company,
+    alternateName: site.companyShort,
   },
   address: {
     "@type": "PostalAddress",
@@ -29,25 +34,108 @@ export const personSchema = {
   },
   sameAs: Object.values(site.socials),
   knowsAbout: [
-    "AI reliability",
-    "AI reliability reviews",
-    "AI agents",
-    "Agent behaviour",
-    "System design",
-    "LLM applications",
     "Software architecture",
-    "Authentication and security",
-    "Event-driven systems",
+    "Backend engineering",
+    "Enterprise modernization",
     "Microservices",
-    "Legacy modernization",
-    "AWS",
-    "Google Cloud Platform",
+    "System design",
+    "Technical leadership",
     "TypeScript",
     "Node.js",
     "Next.js",
+    "React Native",
+    "AWS",
+    "Google Cloud Platform",
     "PostgreSQL",
-    "Agentic AI development",
+    "Event-driven systems",
+    "Authentication and security",
+    "Observability",
+    "AI integrations",
+    "AI agents",
+    "LLM applications",
+    "Retrieval-augmented generation",
+    "Agent tracing and evaluation",
+    "AI reliability reviews",
   ],
+};
+
+export const webSiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  ...webSite,
+  url: site.url,
+  name: site.name,
+  description: site.description,
+  inLanguage: "en",
+  publisher: author,
+};
+
+// Strip the inline link and emphasis syntax rendered by richText().
+function plainText(text: string) {
+  return text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*/g, "");
+}
+
+const reviewType = "AI reliability review";
+
+// The three engagement formats are visible on the home page. The review
+// references the same Service as its detail page, which supplies the full
+// name and description. The other services share the engagement section.
+export const homePageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${site.url}/#profile`,
+  name: site.title,
+  description: site.description,
+  url: site.url,
+  inLanguage: "en",
+  isPartOf: webSite,
+  mainEntity: author,
+  mentions: engagements.items.map((item) => {
+    const isReview = item.id === "C";
+    const url = isReview ? `${site.url}${customerOperationsPath}` : `${site.url}/#engage`;
+    return {
+      "@type": "Service",
+      "@id": isReview ? `${url}#service` : `${site.url}/#service-${item.id}`,
+      url,
+      provider: author,
+      name: isReview ? customerOperationsHero.pageTitle : item.title,
+      serviceType: isReview ? reviewType : item.title,
+      ...(isReview ? { alternateName: item.title } : { description: plainText(item.body) }),
+    };
+  }),
+};
+
+const workUrl = `${site.url}/work`;
+
+// The portfolio is one page. Case URLs point at the actual article anchors,
+// never at standalone pages or employment records inferred from client work.
+export const workPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": workUrl,
+  url: workUrl,
+  name: plainText(workHero.title),
+  description: workHero.metaDescription,
+  inLanguage: "en",
+  isPartOf: webSite,
+  author,
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: caseStudies.length,
+    itemListElement: caseStudies.map((entry, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "CreativeWork",
+        "@id": `${workUrl}#${entry.id}`,
+        url: `${workUrl}#${entry.id}`,
+        name: entry.name,
+        description: `${entry.role} (${entry.period}). ${entry.metaDescription}`,
+        keywords: entry.stack,
+        author,
+      },
+    })),
+  },
 };
 
 // Home is spelled `site.url` (no trailing slash) everywhere: canonical,
@@ -57,7 +145,7 @@ export const workBreadcrumbSchema = {
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-    { "@type": "ListItem", position: 2, name: "Work", item: `${site.url}/work` },
+    { "@type": "ListItem", position: 2, name: "Work", item: workUrl },
   ],
 };
 
@@ -84,45 +172,6 @@ export const privacyBreadcrumbSchema = {
   ],
 };
 
-// The review's builders take its content as arguments (no import of
-// @/content/review here), so the page passes exactly what it renders and
-// the structured data can't describe a different offer than the page.
-export function reviewBreadcrumbSchema(landing: ReviewLanding) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: landing.title,
-        item: `${site.url}/review`,
-      },
-    ],
-  };
-}
-
-export function reviewServiceSchema(landing: ReviewLanding) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "@id": `${site.url}/review#service`,
-    name: landing.title,
-    description: landing.metaDescription,
-    url: `${site.url}/review`,
-    provider: { "@id": `${site.url}/#person` },
-    serviceType: "AI reliability review",
-    inLanguage: "en",
-  };
-}
-
-/**
- * An offer page's breadcrumb and Service node, built from what the page
- * renders (its path, the offer's name, its summary) so the structured data
- * can't describe a different offer than the page. First used by
- * /customer-operations-review; /review keeps its own builders above.
- */
 export function offerBreadcrumbSchema(path: string, name: string) {
   return {
     "@context": "https://schema.org",
@@ -142,9 +191,8 @@ export function offerServiceSchema(path: string, name: string, description: stri
     name,
     description,
     url: `${site.url}${path}`,
-    provider: { "@id": `${site.url}/#person` },
-    serviceType: "AI reliability review",
-    inLanguage: "en",
+    provider: author,
+    serviceType: reviewType,
   };
 }
 
@@ -177,14 +225,22 @@ export function postBreadcrumbSchema(post: Post) {
   };
 }
 
+// Both articles describe Kept and link to its implementation. Keep the
+// software separate from the author's profiles and commercial engagements.
+const keptArticles = new Set([
+  "5-rules-for-building-reliable-ai-agents",
+  "building-an-ai-agent-observability-first",
+]);
+
 export function techArticleSchema(post: Post) {
   return {
     "@context": "https://schema.org",
     // BlogPosting keeps Google Article rich-result eligibility (TechArticle
     // alone is outside its supported set); TechArticle keeps the precision.
     "@type": ["TechArticle", "BlogPosting"],
+    "@id": `${postUrl(post.slug)}#article`,
     headline: post.title,
-    description: post.excerpt,
+    description: post.metaDescription ?? post.excerpt,
     url: postUrl(post.slug),
     mainEntityOfPage: { "@type": "WebPage", "@id": postUrl(post.slug) },
     datePublished: post.date,
@@ -192,38 +248,20 @@ export function techArticleSchema(post: Post) {
     keywords: post.tags.join(", "),
     image: `${site.url}${coverOgImage(post.cover)}`,
     inLanguage: "en",
-    author: { "@id": `${site.url}/#person` },
-    publisher: { "@id": `${site.url}/#person` },
-    isPartOf: { "@id": `${site.url}/#website` },
+    author,
+    publisher: author,
+    isPartOf: webSite,
+    ...(keptArticles.has(post.slug) && {
+      mentions: {
+        "@type": "SoftwareSourceCode",
+        "@id": site.kept,
+        name: "Kept",
+        codeRepository: site.kept,
+        programmingLanguage: "TypeScript",
+        author,
+      },
+    }),
     // cross-posts that declare this page canonical: same work, other homes
     ...(post.syndication.length > 0 ? { sameAs: post.syndication } : {}),
   };
 }
-
-/**
- * The offer as the home page presents it (section 01). Its own node: the
- * /review page describes the full engagement under `/review#service`, and
- * the two must not claim one @id with two descriptions.
- */
-export const homeServiceSchema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "@id": `${site.url}/#service`,
-  name: review.title,
-  description: hero.lede,
-  url: `${site.url}/#review`,
-  provider: { "@id": `${site.url}/#person` },
-  serviceType: "AI reliability review",
-  inLanguage: "en",
-};
-
-export const webSiteSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": `${site.url}/#website`,
-  url: site.url,
-  name: site.name,
-  description: site.description,
-  inLanguage: "en",
-  publisher: { "@id": `${site.url}/#person` },
-};
