@@ -230,7 +230,7 @@ export const work: WorkSection = {
       period: "2020–25",
       title: "Healthtech, zero to one",
       role: "Fractional CTO · Parentool",
-      body: "Acted as fractional CTO of a health-tech startup. Over 4 years, we took the product from idea to **12,000+ users** and **4,000 paid in-app conversations** across 50+ specialists, fully organic. Peaked at **#3 in App Store Health & Fitness**. Owned stack, team and delivery end to end.",
+      body: "Acted as fractional CTO of a health-tech startup. Over 5 years, we took the product from idea to **12,000+ users** and **4,000 paid in-app conversations** across 50+ specialists, fully organic. Peaked at **#3 in App Store Health & Fitness**. Owned stack, team and delivery end to end.",
       tags: [
         "GCP",
         "Firebase",

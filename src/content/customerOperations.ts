@@ -476,7 +476,7 @@ export const reviewer: ReviewerCard = {
   role: "Software engineer & architect",
   location: "Cluj-Napoca, RO · Remote",
   bio: [
-    "Over nine years in software delivery, across engineering, architecture and technical leadership.",
+    "In software delivery since 2019, across engineering, architecture and technical leadership.",
     "My work on AI reliability looks at how agent behaviour, system design and testing fit together to reveal failures and establish what’s ready to roll out.",
   ],
   commitment: "I run every review myself, from the first call to the handoff.",
