@@ -1,7 +1,6 @@
 // Content contract of the home page: the numbered sections run in page
-// order, the meta description is the hero's lede, the CV is a real PDF that
-// links render as a file, and the links written inside rich text lead
-// somewhere. Imports the TS modules directly — Node strips types natively.
+// order, the CV is a real PDF that links render as a file, and the links
+// written inside rich text lead somewhere. Imports the TS modules directly — Node strips types natively.
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -35,11 +34,6 @@ test("the numbered sections run 01 to 05 in page order", () => {
     [engagements, work, testimonials, writing, review].map((section) => section.num),
     ["01", "02", "03", "04", "05"],
   );
-});
-
-test("the site description is the hero's lede in one piece", () => {
-  const { note } = hero;
-  assert.equal(site.description, `${hero.lede} ${note.before}${note.term}${note.after}`);
 });
 
 test("the CV is a PDF in public/ and renders as a file link", () => {

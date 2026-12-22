@@ -3,9 +3,13 @@ title: "I designed an AI auth-auditing tool around honesty. On its first real ru
 date: "2026-06-25"
 tags: ["ai", "agents", "auth"]
 excerpt: "The tool was built to detect what it can verify and refuse to guess at the rest. On its first real run it confidently got the basics wrong. The fix had little to do with the prompt and almost everything to do with the structure around it."
+metaTitle: "Why my AI authentication audit got the basics wrong"
+cardTitle: "I designed an AI tool around honesty. On its first run, it lied to me."
+metaDescription: "An AI tool confidently misread the first codebase I gave it. I changed how it gathers evidence, flags gaps and asks engineers for missing context."
 cover: "/blog/covers/designing-honest-ai-tools.svg"
 coverAlt: "An audit report whose claims are tethered to lines of code; one teal tether pins a claim to its exact evidence, while one dashed claim ends in air with no anchor"
-# TODO(dragos): add the dev.to URL of this article's cross-post (syndication: ["…"])
+syndication:
+  - "https://dev.to/dragosbln/i-designed-an-ai-auth-auditing-tool-around-honesty-on-its-first-real-run-it-confidently-lied-to-e3g"
 ---
 
 _How I rebuilt it so honesty and reliability were a structural constraint, not just a prompt request._

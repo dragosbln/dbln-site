@@ -3,8 +3,13 @@ title: "Sketching out the extremes: an approach to designing software architectu
 date: "2024-08-18"
 tags: ["architecture", "microservices"]
 excerpt: "When requirements are genuinely unknowable, picking an architecture up front is a guess. Sketching the two extreme designs first turns that guess into a decision you can defend."
+metaTitle: "Designing software architecture when requirements are uncertain"
+cardTitle: "Sketching out the extremes: architecture for unpredictable projects"
+metaDescription: "When requirements can change overnight, sketch a monolith and a distributed system first. See how the trade-offs shaped one product’s architecture."
 cover: "/blog/covers/software-architecture-in-unpredictable-projects.svg"
 coverAlt: "A spectrum axis between a monolith and distributed services"
+syndication:
+  - "https://dev.to/dragosbln/sketching-out-the-extremes-an-approach-to-designing-software-architectures-in-highly-unpredictable-projects-1hd5"
 ---
 
 Imagine a scenario: a fresh, ambitious project with enormous potential but limited resources. The stakes are high, and the product needs to hit the market as soon as possible to validate its potential and seize the opportunity. The roadmap is hazy, making flexibility crucial.

@@ -43,12 +43,9 @@ export const hero: CustomerOperationsHero = {
   eyebrow: "For teams building customer-service AI",
   title: "Know what your AI agent is ready to *handle next*.",
   lede,
-  // DRAFT for Dragos: the reference carries a design-reference <title>, not
-  // a production one. Composed from the home page's offer name and this
-  // page's eyebrow.
-  pageTitle: "The AI Reliability Review for customer-service AI",
-  /** The lede, verbatim; the design has no separate summary. */
-  metaDescription: lede,
+  pageTitle: "AI Agent Reliability Review for Customer Service",
+  metaDescription:
+    "Independent AI system review for customer service. I check agent actions and handoffs before launch or expansion and deliver findings, a roadmap and runnable tests.",
   doors: {
     primary: {
       label: "See what you get",

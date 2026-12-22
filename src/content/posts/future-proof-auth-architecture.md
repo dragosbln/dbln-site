@@ -3,6 +3,8 @@ title: "Keep the steering wheel: 3 ways to future-proof your auth"
 date: "2026-06-09"
 tags: ["architecture", "security", "auth"]
 excerpt: "Vendor auth libraries quietly become load-bearing architecture nobody chose. Three practices that keep an auth system migratable — and why coding agents make the resilient version nearly free to build."
+metaTitle: "Three ways to future-proof your authentication architecture"
+metaDescription: "How to keep a sign-in system portable by owning the integration boundary, understanding vendor defaults and controlling token refresh."
 cover: "/blog/covers/future-proof-auth-architecture.svg"
 coverAlt: "A radial control-wheel diagram with a locked teal ring"
 syndication:

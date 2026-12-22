@@ -15,9 +15,8 @@ export const workHero: PageHero = {
   eyebrow: "Selected work",
   title: "*Greenfield* products and enterprise *modernization*.",
   lede: "At Parentool, a healthtech startup, I started with the founders’ Figma designs. At Pie Insurance, 5,000 agencies already relied on the portal we were changing. In both roles, I made architecture decisions and wrote the code that put them into production. More of my work below.",
-  // DRAFT: the lede without its closing line, which points down the page.
   metaDescription:
-    "At Parentool, a healthtech startup, I started with the founders’ Figma designs. At Pie Insurance, 5,000 agencies already relied on the portal we were changing. In both roles, I made architecture decisions and wrote the code that put them into production.",
+    "Six engineering case studies, including authentication at Pie Insurance, an event-driven backend at Bullseye and technical leadership at Parentool.",
 };
 
 /** aria-label of the sticky jump-nav over the entries. */
@@ -26,6 +25,8 @@ export const caseNavLabel = "Engagements";
 export const caseStudies: CaseStudy[] = [
   {
     id: "pie",
+    metaDescription:
+      "Redesigned Partner Portal authentication on AWS Cognito and led the team that shipped self-service documents. Manual requests to track documents fell by roughly 80%.",
     name: "Pie Insurance",
     sector: "Insurance · enterprise platform",
     period: "2025 — 2026",
@@ -75,6 +76,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "bullseye",
+    metaDescription:
+      "Built and operated the event-driven GCP backend for AI Nexus, which reached roughly 150,000 registered users. Integrated third-party AI tools for chat, image generation and speech across two products.",
     name: "Bullseye Web3 Studio",
     sector: "Web3 · AI agents & gaming",
     period: "2024 — 2025",
@@ -114,6 +117,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "parentool",
+    metaDescription:
+      "Led a React Native and Firebase healthtech product from idea to 12,000+ users and 4,000+ paid consultations across 50+ specialists.",
     name: "Parentool",
     sector: "Healthtech · 0→1",
     period: "2020 — 2025",
@@ -153,6 +158,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "reach",
+    metaDescription:
+      "Co-designed the AWS backend and led full-stack delivery of a financial planning app.",
     name: "Reach Finance",
     sector: "Fintech",
     period: "2022 — 2023",
@@ -181,6 +188,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "glede",
+    metaDescription:
+      "Stabilized a live mobile app and shipped Apple Wallet and B2B features.",
     name: "Glede",
     sector: "Consumer · production rescue",
     period: "2021 — 2022",
@@ -210,6 +219,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "equinet",
+    metaDescription:
+      "Implemented collaborative features and conflict handling for an offline-first React Native app.",
     name: "Equinet — by Mustad",
     sector: "Field service · offline-first",
     period: "2021",

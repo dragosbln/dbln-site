@@ -3,6 +3,9 @@ title: "Securing auth in a large-scale production system: three industry-standar
 date: "2026-05-14"
 tags: ["architecture", "aws", "nextjs", "auth"]
 excerpt: "Evaluating the auth layer for a Partner Portal of 100+ microservices. Three textbook architectures each looked right on the whiteboard and fell apart on contact with the constraints — here's the one that survived."
+metaTitle: "Choosing an authentication architecture for a production portal"
+cardTitle: "Three textbook auth architectures, and why none survived a closer look"
+metaDescription: "I compared a Next.js proxy, a token broker and an AWS API Gateway authorizer for a portal using Cognito. Deployment constraints changed the decision."
 cover: "/blog/covers/securing-auth-large-scale-production-system.svg"
 coverAlt: "A mesh of service nodes with a highlighted auth boundary"
 syndication:

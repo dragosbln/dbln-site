@@ -145,6 +145,15 @@ export type Post = {
   readTime: number;
   tags: string[];
   excerpt: string;
+  /**
+   * Optional copy for search results and share cards. The page and the feed
+   * keep `title` and `excerpt`. `metaTitle` is the search title, `cardTitle`
+   * the share card's (see `articleCardTitle` in src/lib/cardTitle.ts for what
+   * the card shows without one).
+   */
+  metaTitle?: string;
+  cardTitle?: string;
+  metaDescription?: string;
   /** Cover figure, e.g. "/blog/covers/<slug>.svg". */
   cover: string;
   coverAlt: string;
@@ -166,6 +175,8 @@ export type PostWithBody = Post & {
 export type CaseStudy = {
   /** Anchor id, jump-nav target and diagram-registry key. */
   id: string;
+  /** Short evidence summary shared by the portfolio schema and llms.txt. */
+  metaDescription: string;
   name: string;
   /** "Sector · qualifier" mono kicker. */
   sector: string;

@@ -26,11 +26,9 @@ export const site = {
   /** Short brand form, e.g. the header's "/ Luckylabs". */
   companyShort: "Luckylabs",
   role: "Senior Software Engineer & Architect · Independent Consultant",
-  // DRAFT, composed for production: the design reference carried no page
-  // title. The description is the home hero's lede, in one piece.
   title: "Dragos Bilaniuc · Senior Software Engineer & Architect",
   description:
-    "Since 2019, I’ve been taking greenfield products from zero to launch and growth, and modernizing systems inside large enterprise platforms. I also work on AI Reliability.",
+    "I build greenfield products and modernize enterprise systems with TypeScript, Node.js, AWS and GCP. I also work on AI reliability in agentic products and AI-assisted software delivery. Based in Cluj-Napoca, Romania. Open to remote contracts (EU/US).",
   email: "dragos@dbln.me",
   location: "Cluj-Napoca, Romania",
   /** Structured halves of `location`, for the Person schema's PostalAddress. */

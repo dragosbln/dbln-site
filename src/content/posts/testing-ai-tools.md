@@ -3,6 +3,9 @@ title: "Did it check, or did it guess? Testing a tool whose output is written by
 date: "2026-07-19"
 tags: ["ai", "agents", "testing"]
 excerpt: "My first AI tool worked, or at least the output looked right when I ran it. Then I pictured a client asking what makes it trustworthy: did it check, or did it guess? This is how I built a real answer, and how designing the output for testing made the tool harder to lie with."
+metaTitle: "Did it check or guess? Testing an LLM audit tool"
+cardTitle: "Did it check, or did it guess? Testing LLM-written output"
+metaDescription: "How I test an AI tool’s findings against the code it inspected, catch invented evidence and run four layers of checks before paying for another model call."
 cover: "/blog/covers/testing-ai-tools.svg"
 coverAlt: "An AI tool writes audit.json, and two markdown reports derive from that json. The json enters a panel of mechanical tests, free and about two seconds: shape passes, invariants fails in red, expectations and agreement still pending. A teal thread carries on to the paid live run, three dollars and eight minutes, which ends in a check mark."
 syndication:
