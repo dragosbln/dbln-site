@@ -178,7 +178,7 @@ export const work: WorkSection = {
     {
       period: "2025–26",
       title: "Auth system re-architecture",
-      role: "Lead Architect & Engineer · Pie Insurance",
+      role: "Senior Software Engineer · Pie Insurance",
       body: "Owned the authentication track of a unified frontend re-architecture across a Partner Portal with **7 micro-frontends** and **50+ backend microservices and BFFs**. Wrote the ADRs (framework, token storage, OAuth, multi-pool Cognito) and migrated the legacy Amplify/SRP auth to a modern OAuth flow on Cognito Managed Login.",
       tags: [
         "AWS",
@@ -195,7 +195,7 @@ export const work: WorkSection = {
     {
       period: "2025",
       title: "Notifications & self-serve documents",
-      role: "System Design · Pie Insurance",
+      role: "Senior Software Engineer · Pie Insurance",
       body: "Designed a generic notification system that works with **50+ services**, and applied it to ship a self-serve document-generation feature that cut manual support requests for document tracking by **roughly 80%** for over **20,000 insurance agents**.",
       tags: [
         "AWS",
@@ -214,8 +214,8 @@ export const work: WorkSection = {
     {
       period: "2024–25",
       title: "Event-driven microservices backend",
-      role: "Lead Backend Architect · Bullseye Web3 Studio",
-      body: "Architected and led the event-driven microservices backend for a greenfield gaming project with an in-game economy, real-time interactions and social features, from zero to **150,000+ registered users**. GCP stayed **under $500/month** across 10+ services, mostly by deciding what not to build before product-market fit.",
+      role: "Lead Backend Architect & Developer · Bullseye Web3 Studio",
+      body: "Architected and led the event-driven microservices backend for a greenfield gaming project with an in-game economy, real-time interactions and social features, from zero to **roughly 150,000 users**. GCP stayed **under $500/month** across 10+ services, mostly by deciding what not to build before product-market fit.",
       tags: [
         "GCP",
         "Cloud Run",

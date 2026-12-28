@@ -270,15 +270,15 @@ header (the last link before the button; in the menu from 860px down).
 `download` attribute: the browser's own viewer shows it and offers the
 download, under the file's name.
 
-The public copy is not the CV sent to companies: it carries the site's
-address (`site.email`) in place of the personal one, and keeps the phone
-number (Dragos's call, 2026-12-20). It is exported from the CV editor
-(`../tools/cv-editor`, "Export PDF"); the editable copy it was exported from
-sits beside the other CVs as
-`../docs/CVs/Dragos_Bilaniuc_Resume_Dec(site).json` ("Document files → Open
-editable copy" loads it). To publish a new version, export with that
-address and replace the file here under the same name (the PDF's own Title
-metadata is what the tab shows).
+The public copy is the plain CV of a release, with no highlighted entry. It
+carries the site's address (`site.email`), as every CV does since
+2026-12-24, and keeps the phone number (Dragos's call, 2026-12-20). CVs come
+from the CV editor (`../tools/cv-editor`): "Document files → Save release"
+writes a dated folder into `../docs/CVs/` from the one editable source,
+`../docs/CVs/master.json` (that folder's README has the routine). To publish
+a new version, copy that release's plain PDF
+(`Dragos_Bilaniuc_Resume_<date>.pdf`) here under this file's name (the PDF's
+own Title metadata is what the tab shows).
 
 `firebase.json` serves every root-level PDF with `X-Robots-Tag: noindex`,
 and `/llms.txt` does not list it: the document carries a phone number, so it
