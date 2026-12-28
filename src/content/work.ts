@@ -133,7 +133,7 @@ export const caseStudies: CaseStudy[] = [
       "Coordinated conversations with external collaborators across finance, UI/UX, marketing and business. Decided which features to build, presented technical tradeoffs, measured outcomes and integrated them into development roadmaps.",
     ],
     challenge:
-      "Parentool was bootstrapped, so the backend had to stay small. For everyday use the React Native app talks to Firebase directly, with no server of ours in between. Anything that involves money goes through Cloud Functions: paying to unlock a specialist is checked on the server before anything is written. A chatbot prototype took the same route, with a function calling OpenAI and the app’s own articles as context.",
+      "Parentool was bootstrapped, so the backend had to stay small. For everyday use the React Native app talks to Firebase directly, with no server of ours in between. Anything that involves money goes through Cloud Functions: paying to unlock a specialist is checked on the server before anything is written. A simple production LLM chatbot took the same route, with a function calling OpenAI and the app’s own articles as context.",
     proof: {
       quote:
         "He delivered a highly functional, almost bugless solution in the exact timeline we agreed — and could explain to us, non-technical people, everything happening in the backend.",
